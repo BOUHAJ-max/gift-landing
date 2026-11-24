@@ -61,16 +61,17 @@ def render(text, skip_title=True):
 
 def words(text): return len(re.findall(r'\w+', text))
 
+TITLES = json.load(open(f'{HERE}/titles.json', encoding='utf-8'))
+AMAZON = 'https://www.amazon.com/author/bouhaj'
+
 def sections():
-    files = sorted(glob.glob(f'{HERE}/en/[0-9][0-9]-*.txt'))
     secs = []
-    for f in files:
-        slug = os.path.basename(f)[:-4]
-        if slug.startswith('00-'): continue
+    for slug in TITLES:
         n = int(slug[:2])
         kind = 'chapter' if 'chapter' in slug else slug.split('-', 1)[1]
         url = f'chapter-{n}' if kind == 'chapter' else kind
-        secs.append(dict(slug=slug, n=n, kind=kind, url=url))
+        pub = all(os.path.exists(f'{HERE}/{lg}/{slug}.txt') for lg in LANGS)
+        secs.append(dict(slug=slug, n=n, kind=kind, url=url, pub=pub))
     return secs
 
 def label(s, lang):
@@ -80,8 +81,7 @@ def label(s, lang):
             'epilogue': {'ar': 'الخاتمة', 'en': 'Epilogue', 'fr': 'Épilogue'}}[s['kind']][lang]
 
 def title(s, lang):
-    t = read(lang, s['slug']) or read('en', s['slug'])
-    return paras(t)[0]
+    return TITLES[s['slug']][lang]
 
 def head(page_title, desc, url, img):
     return f'''<!doctype html>
@@ -144,6 +144,13 @@ def main():
     extra = [['آخر المتمردين: ماروداي | محمد بوهاج', 'The Last Rebel: Marudai | Mohamed Bouhaj', 'Le Dernier Rebelle : Marudai | Mohamed Bouhaj']]
     for p in parts.values(): extra.append([p['title']['ar'], p['title']['en'], p['title']['fr']])
     # ---------- chapter pages
+    allsecs = secs
+    secs = [s for s in allsecs if s['pub']]
+    import shutil
+    for d in glob.glob(f'{OUT}/*/'):
+        if os.path.basename(d.rstrip('/')) not in {s['url'] for s in secs}: shutil.rmtree(d)
+    for f in glob.glob(f'{ROOT}/i18n/marudai--*.json'):
+        if f.split('marudai--')[1][:-5] not in {s['url'] for s in secs}: os.remove(f)
     for i, s in enumerate(secs):
         en = read('en', s['slug']); mins = max(1, round(words(en) / 220))
         prev, nxt = (secs[i-1] if i else None), (secs[i+1] if i+1 < len(secs) else None)
@@ -151,7 +158,8 @@ def main():
         page_title = f'{lab_ar}: {t_ar} | آخر المتمردين: ماروداي'
         rows = list(extra) + [[t_ar, title(s, 'en'), title(s, 'fr')], [lab_ar, label(s, 'en'), label(s, 'fr')],
                 [page_title, f'{label(s,"en")}: {title(s,"en")} | The Last Rebel: Marudai', f'{label(s,"fr")} : {title(s,"fr")} | Le Dernier Rebelle : Marudai'],
-                [f'{mins} دقيقة قراءة', f'{mins} min read', f'{mins} min de lecture']]
+                [f'{mins} دقيقة قراءة', f'{mins} min read', f'{mins} min de lecture'],
+                ['أكمل الرواية', 'Continue the novel', 'Poursuivre le roman'], ['اقرأ بقية الفصول على Amazon', 'Read the remaining chapters on Amazon', 'Lire les chapitres suivants sur Amazon']]
         part_html = ''
         for pk, p in parts.items():
             if p['before_chapter'] == s['n'] and s['kind'] == 'chapter':
@@ -164,7 +172,7 @@ def main():
             arts.append(f'<article class="mr-text" lang="{lg}" dir="{"rtl" if lg=="ar" else "ltr"}" data-no-i18n{" hidden" if lg!="ar" else ""}>\n<h1>{html.escape(paras(txt)[0])}</h1>\n{render(txt)}\n</article>')
         nav = '<nav class="mr-nav" aria-label="التنقل بين الفصول">'
         nav += f'<a class="mr-prev" href="/marudai/{prev["url"]}/"><small>الفصل السابق</small><span>{html.escape(title(prev,"ar"))}</span></a>' if prev else '<span></span>'
-        nav += f'<a class="mr-next" href="/marudai/{nxt["url"]}/"><small>الفصل التالي</small><span>{html.escape(title(nxt,"ar"))}</span></a>' if nxt else '<a class="mr-next" href="/marudai/"><small>العودة إلى الفهرس</small><span>آخر المتمردين: ماروداي</span></a>'
+        nav += f'<a class="mr-next" href="/marudai/{nxt["url"]}/"><small>الفصل التالي</small><span>{html.escape(title(nxt,"ar"))}</span></a>' if nxt else f'<a class="mr-next mr-amazon" href="{AMAZON}" target="_blank" rel="noopener noreferrer"><small>أكمل الرواية</small><span>اقرأ بقية الفصول على Amazon</span></a>'
         nav += '</nav>'
         if prev: rows.append([title(prev,'ar'), title(prev,'en'), title(prev,'fr')])
         if nxt: rows.append([title(nxt,'ar'), title(nxt,'en'), title(nxt,'fr')])
@@ -183,20 +191,22 @@ def main():
     # ---------- index page
     toc = []
     rows = list(extra)
-    for s in secs:
+    for s in allsecs:
         for pk, p in parts.items():
             if p['before_chapter'] == s['n'] and s['kind'] == 'chapter':
                 toc.append(f'<li class="mr-toc-part"><span>{html.escape(p["label"]["ar"])}</span>{html.escape(p["title"]["ar"])}</li>')
                 rows.append([p['label']['ar'], p['label']['en'], p['label']['fr']])
-        toc.append(f'<li><a href="/marudai/{s["url"]}/"><span class="mr-num">{label(s,"ar")}</span><span>{html.escape(title(s,"ar"))}</span></a></li>')
+        if s['pub']:
+            toc.append(f'<li><a href="/marudai/{s["url"]}/"><span class="mr-num">{label(s,"ar")}</span><span>{html.escape(title(s,"ar"))}</span><em class="mr-free">مجاني</em></a></li>')
+        else:
+            toc.append(f'<li><a class="mr-locked" href="{AMAZON}" target="_blank" rel="noopener noreferrer"><span class="mr-num">{label(s,"ar")}</span><span>{html.escape(title(s,"ar"))}</span><em>على Amazon</em></a></li>')
         rows += [[label(s,'ar'), label(s,'en'), label(s,'fr')], [title(s,'ar'), title(s,'en'), title(s,'fr')]]
     fronts = []
     for lg in LANGS:
         txt = read(lg, '00-front')
         fronts.append(f'<section class="mr-text mr-front" lang="{lg}" dir="{"rtl" if lg=="ar" else "ltr"}" data-no-i18n{" hidden" if lg!="ar" else ""}>\n<h2>{html.escape(paras(txt)[0])}</h2>\n{render(txt)}\n</section>')
     first = secs[0]['url']
-    total_words = sum(words(read('en', s['slug'])) for s in secs)
-    hours = round(total_words / 220 / 60, 1)
+    npub = len(secs)
     body = f'''<main class="mr-main mr-index">
 <section class="mr-hero">
 <img class="mr-cover" src="{COVER}" alt="غلاف رواية آخر المتمردين: ماروداي" width="600" height="900" fetchpriority="high">
@@ -204,8 +214,8 @@ def main():
 <span class="mr-eyebrow">الرواية الكاملة</span>
 <h1>آخر المتمردين: ماروداي</h1>
 <p class="mr-by">رواية بقلم محمد بوهاج</p>
-<p class="mr-stats"><span>{len([s for s in secs if s["kind"]=="chapter"])} فصلاً</span><span>·</span><span>5 أجزاء</span><span>·</span><span>{hours} ساعات قراءة</span></p>
-<div class="mr-actions"><a class="ds-btn ds-btn-primary" href="/marudai/{first}/">ابدأ القراءة</a><a class="ds-btn ds-btn-ghost" href="#toc">فصول الرواية</a></div>
+<p class="mr-stats"><span>25 فصلاً</span><span>·</span><span>5 أجزاء</span><span>·</span><span>{npub} فصول مجانية للقراءة</span></p>
+<div class="mr-actions"><a class="ds-btn ds-btn-primary" href="/marudai/{first}/">اقرأ مجاناً</a><a class="ds-btn ds-btn-ghost" href="{AMAZON}" target="_blank" rel="noopener noreferrer">الرواية كاملة على Amazon</a></div>
 <p class="mr-note">لغة النص الأصلية: الإنجليزية. الترجمة العربية والفرنسية من إعداد الموقع.</p>
 </div>
 </section>
@@ -213,15 +223,15 @@ def main():
 <section class="mr-toc" id="toc"><h2>فصول الرواية</h2><ol>{"".join(toc)}</ol></section>
 </main>
 '''
-    nchap = len([s for s in secs if s['kind'] == 'chapter'])
-    rows += [[f'{nchap} فصلاً', f'{nchap} chapters', f'{nchap} chapitres'], ['5 أجزاء', '5 parts', '5 parties'],
-             [f'{hours} ساعات قراءة', f'{hours} hours of reading', f'{hours} heures de lecture'], ['فصول الرواية', 'Chapters', 'Chapitres'], ['التنقل بين الفصول', 'Chapter navigation', 'Navigation entre les chapitres']]
+    rows += [['25 فصلاً', '25 chapters', '25 chapitres'], ['5 أجزاء', '5 parts', '5 parties'],
+             [f'{npub} فصول مجانية للقراءة', f'{npub} free chapters to read', f'{npub} chapitres gratuits à lire'], ['فصول الرواية', 'Chapters', 'Chapitres'], ['التنقل بين الفصول', 'Chapter navigation', 'Navigation entre les chapitres'],
+             ['اقرأ مجاناً', 'Read for free', 'Lire gratuitement'], ['الرواية كاملة على Amazon', 'The full novel on Amazon', 'Le roman complet sur Amazon'], ['مجاني', 'Free', 'Gratuit'], ['على Amazon', 'On Amazon', 'Sur Amazon'],
+             ['أكمل الرواية', 'Continue the novel', 'Poursuivre le roman'], ['اقرأ بقية الفصول على Amazon', 'Read the remaining chapters on Amazon', 'Lire les chapitres suivants sur Amazon']]
     desc = 'رواية «آخر المتمردين: ماروداي» لمحمد بوهاج كاملة بالعربية والإنجليزية والفرنسية: رحلة في الوعي والتمرد والعوالم الخفية.'
     rows.append([desc, 'The complete novel “The Last Rebel: Marudai” by Mohamed Bouhaj in Arabic, English and French: a journey through consciousness, rebellion and hidden worlds.', 'Le roman complet « Le Dernier Rebelle : Marudai » de Mohamed Bouhaj en arabe, anglais et français : un voyage à travers la conscience, la rébellion et les mondes cachés.'])
     open(f'{OUT}/index.html', 'w', encoding='utf-8').write(head('آخر المتمردين: ماروداي | محمد بوهاج', desc, '/marudai/', COVER) + body + FOOT)
     write_i18n('marudai', i18n_rows(rows))
-    done = {lg: len([s for s in secs if read(lg, s['slug'])]) for lg in LANGS}
-    print('built', len(secs), 'sections; translated:', done)
+    print('published', [s['url'] for s in secs], 'of', len(allsecs))
 
 if __name__ == '__main__':
     main()

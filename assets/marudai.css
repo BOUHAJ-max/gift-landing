@@ -53,3 +53,8 @@
 }
 .mr-page .top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
 .mr-page .top .brand{margin-inline-end:auto}
+.mr-toc a em{margin-inline-start:auto;flex:none;font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.mr-free{color:var(--ds-accent);background:var(--ds-accent-soft)}
+.mr-locked{opacity:.72}
+.mr-locked em{color:#f5b971;background:rgba(245,185,113,.1)}
+.mr-amazon{border-color:rgba(245,185,113,.45)!important;background:linear-gradient(120deg,rgba(245,185,113,.1),var(--ds-surface))!important}
