@@ -38,205 +38,204 @@
     {
      "locked": true,
      "title": {
+      "en": "The Book of Movements — Why the Body is an Antenna",
       "ar": "كتاب الحركات: لماذا الجسد هوائي استقبال",
-      "en": "The Book of Movements: Why the Body Is a Receiving Antenna",
-      "fr": "Le Livre des mouvements : pourquoi le corps est une antenne"
+      "fr": "Le Livre des mouvements — pourquoi le corps est une antenne"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "First Departure — The Mountains of Nowhere",
       "ar": "الخروج الأول: جبال اللامكان",
-      "en": "The First Exit: The Mountains of Nowhere",
-      "fr": "La première sortie : les montagnes du Nulle-part"
+      "fr": "Premier départ — les montagnes de nulle part"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Galaxy at His Feet",
       "ar": "المجرة تحت قدميه",
-      "en": "The Galaxy Beneath His Feet",
-      "fr": "La galaxie sous ses pieds"
+      "fr": "La galaxie à ses pieds"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "A Flood Fifty Kilometers Away",
       "ar": "سيل على بعد خمسين كيلومتراً",
-      "en": "A Flood Fifty Kilometres Away",
       "fr": "Une crue à cinquante kilomètres"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Village That Will Be Ruins",
       "ar": "القرية التي ستصير أطلالاً",
-      "en": "The Village That Would Become Ruins",
-      "fr": "Le village qui deviendrait ruines"
+      "fr": "Le village qui sera en ruines"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Mad Sage at the Gate of Three Trenches",
       "ar": "الحكيم المجذوب عند بوابة الخنادق الثلاثة",
-      "en": "The Enraptured Sage at the Gate of the Three Trenches",
-      "fr": "Le sage ravi à la porte des trois tranchées"
+      "fr": "Le sage fou à la porte des trois tranchées"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Coffee House of the Ecstatics",
       "ar": "مقهى المجاذيب",
-      "en": "The Café of the Enraptured",
-      "fr": "Le café des ravis"
+      "fr": "Le café des extatiques"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Dragon Speaks to Itself",
       "ar": "التنين يحدّث نفسه",
-      "en": "The Dragon Talks to Itself",
       "fr": "Le dragon se parle à lui-même"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "Forces of Light, Forces of Darkness",
       "ar": "قوى النور وقوى الظلمات",
-      "en": "Forces of Light and Forces of Darkness",
-      "fr": "Forces de lumière et forces des ténèbres"
+      "fr": "Forces de lumière, forces des ténèbres"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "العالم الخيالي والعالم الحقيقي",
       "en": "The Imaginal World and the Real World",
+      "ar": "العالم الخيالي والعالم الحقيقي",
       "fr": "Le monde imaginal et le monde réel"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "ما يعرفه الأبدال",
       "en": "What the Abdal Know",
+      "ar": "ما يعرفه الأبدال",
       "fr": "Ce que savent les Abdal"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "Yin and Yang — The War That Never Ends",
       "ar": "الين واليانغ: الحرب التي لا تنتهي",
-      "en": "Yin and Yang: The War That Never Ends",
-      "fr": "Yin et yang : la guerre sans fin"
+      "fr": "Le yin et le yang — la guerre sans fin"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Last Rebel Has No Final Victory",
       "ar": "لا نصر نهائياً لآخر المتمردين",
-      "en": "No Final Victory for the Last Rebel",
-      "fr": "Pas de victoire finale pour le dernier rebelle"
+      "fr": "Le dernier rebelle n’a pas de victoire finale"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "الليلة التي ذابت فيها الذات",
       "en": "The Night the Self Dissolved",
+      "ar": "الليلة التي ذابت فيها الذات",
       "fr": "La nuit où le moi s’est dissous"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "رسائل إلى المستحيل",
       "en": "Letters to the Impossible",
+      "ar": "رسائل إلى المستحيل",
       "fr": "Lettres à l’impossible"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "On Human Beings and the Habit of Smallness",
       "ar": "عن البشر وعادة الصِّغَر",
-      "en": "On People and the Habit of Smallness",
-      "fr": "Des humains et de l’habitude de la petitesse"
+      "fr": "Des êtres humains et de l’habitude de la petitesse"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "الحلم داخل الحلم",
       "en": "The Dream Within the Dream",
+      "ar": "الحلم داخل الحلم",
       "fr": "Le rêve dans le rêve"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Science of What Cannot Be Measured",
       "ar": "علم ما لا يُقاس",
-      "en": "The Science of the Unmeasurable",
-      "fr": "La science de l’incommensurable"
+      "fr": "La science de ce qui ne se mesure pas"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Night He Called for the Devil",
       "ar": "الليلة التي نادى فيها الشيطان",
-      "en": "The Night the Devil Called",
-      "fr": "La nuit où le diable appela"
+      "fr": "La nuit où il appela le diable"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Complete Human Being",
       "ar": "الإنسان الكامل",
-      "en": "The Perfect Human",
-      "fr": "L’Homme parfait"
+      "fr": "L’Homme accompli"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "What I Would Tell the Beginner",
       "ar": "ما كنت سأقوله للمبتدئ",
-      "en": "What I Would Have Told the Beginner",
-      "fr": "Ce que j’aurais dit au débutant"
+      "fr": "Ce que je dirais au débutant"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "The Philosophy of the Rebel",
       "ar": "فلسفة المتمرد",
-      "en": "The Rebel’s Philosophy",
       "fr": "La philosophie du rebelle"
      }
     },
     {
      "locked": true,
      "title": {
+      "en": "Gifts from the Deep",
       "ar": "هدايا من الأعماق",
-      "en": "Gifts from the Depths",
-      "fr": "Cadeaux des profondeurs"
+      "fr": "Présents des profondeurs"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "الملحق: ملاحظات حول الممارسة ومصطلحات أساسية ومعجم العالم الباطني",
-      "en": "Appendix: Notes on Practice, Key Terms and a Glossary of the Inner World",
-      "fr": "Annexe : notes sur la pratique, termes clés et glossaire du monde intérieur"
+      "en": "Notes on the Practice, Key Terms & a Glossary of the Inner World",
+      "ar": "ملاحظات حول الممارسة ومصطلحات أساسية ومعجم العالم الباطني",
+      "fr": "Notes sur la pratique, termes clés et glossaire du monde intérieur"
      }
     },
     {
      "locked": true,
      "title": {
-      "ar": "الخاتمة: ماروداي يمضي",
-      "en": "Epilogue: Marudai Walks On",
-      "fr": "Épilogue : Marudai poursuit sa route"
+      "en": "Marudai Walks On",
+      "ar": "ماروداي يمضي",
+      "fr": "Marudai poursuit sa route"
      }
     }
-   ],
-   "page": "/marudai/"
+   ]
   },
   {
    "id": "rebellious",
@@ -316,8 +315,7 @@
      },
      "i18n": "rebellious-novel--ghabira-memory"
     }
-   ],
-   "page": "/rebellious-novel/"
+   ]
   },
   {
    "id": "wadi",
@@ -370,8 +368,244 @@
      },
      "i18n": "wadi-al-aql--hadatha-dhata-laylah"
     }
-   ],
-   "page": "/wadi-al-aql/"
+   ]
+  },
+  {
+   "id": "beyond",
+   "cover": "/assets/beyond-the-body-cover.jpg",
+   "accent": "#8ea2ff",
+   "title": {
+    "ar": "ما وراء الجسد",
+    "en": "Beyond the Body",
+    "fr": "Au-delà du corps"
+   },
+   "desc": {
+    "ar": "شهادة عن خمس سنوات من رحلات الخروج الواعي من الجسد.",
+    "en": "A testimony of five years of conscious out-of-body journeys.",
+    "fr": "Un témoignage de cinq années de voyages hors du corps conscients."
+   },
+   "more": "https://www.amazon.com/dp/B0H2W87Y74",
+   "chapters": [
+    {
+     "url": "/beyond-the-body/note/",
+     "title": {
+      "ar": "تنويه قبل الرحلة",
+      "en": "A Note Before the Journey",
+      "fr": "Une note avant le voyage"
+     },
+     "marudai": true
+    },
+    {
+     "url": "/beyond-the-body/preface/",
+     "title": {
+      "ar": "تمهيد: لماذا كتبتُ هذا الكتاب",
+      "en": "Preface: Why I Wrote This Book",
+      "fr": "Préface : pourquoi j’ai écrit ce livre"
+     },
+     "marudai": true
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "الحركات والوضعيات والجسد كهوائي",
+      "en": "Movements, Positions and the Body as Antenna",
+      "fr": "Mouvements, positions et le corps comme antenne"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "الخيال بوّابةً",
+      "en": "The Imagination as Gateway",
+      "fr": "L’imagination comme passage"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "بين النوم واليقظة",
+      "en": "Between Sleep and Awakening",
+      "fr": "Entre sommeil et éveil"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "ما الحلم الواضح؟",
+      "en": "What Is a Lucid Dream?",
+      "fr": "Qu’est-ce qu’un rêve lucide ?"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "داخل الحلم: إدراك بلا حدود",
+      "en": "Inside the Dream: Perception Without Limits",
+      "fr": "Dans le rêve : une perception sans limites"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "تقنيات وأفخاخ وسينما العقل",
+      "en": "Techniques, Traps and the Cinema of the Mind",
+      "fr": "Techniques, pièges et le cinéma de l’esprit"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "ما يقوله العلم عن هذه الحالات",
+      "en": "What Science Says About These States",
+      "fr": "Ce que la science dit de ces états"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "ما الإسقاط النجمي؟",
+      "en": "What Is Astral Projection?",
+      "fr": "Qu’est-ce que la projection astrale ?"
+     }
+    },
+    {
+     "url": "/beyond-the-body/experience-i/",
+     "title": {
+      "ar": "التجربة الأولى: الطيرانات الأولى والأماكن البعيدة",
+      "en": "Experience I: First Flights and Distant Places",
+      "fr": "Expérience I : premiers envols et lieux lointains"
+     },
+     "marudai": true
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة الثانية: نحو الفضاء الخارجي",
+      "en": "Experience II: Toward Outer Space",
+      "fr": "Expérience II : vers l’espace"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة الثالثة: مشاهدة حدث حقيقي بعيد",
+      "en": "Experience III: Witnessing a Real Event Far Away",
+      "fr": "Expérience III : témoin d’un événement réel lointain"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة الرابعة: الانتقال الفوري",
+      "en": "Experience IV: The Instantaneous Transfer",
+      "fr": "Expérience IV : le transfert instantané"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة الخامسة: مئة عام في المستقبل",
+      "en": "Experience V: One Hundred Years Into the Future",
+      "fr": "Expérience V : cent ans dans le futur"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة السادسة: مهمّة مواجهة الشر",
+      "en": "Experience VI: The Mission to Confront Evil",
+      "fr": "Expérience VI : la mission d’affronter le mal"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "التجربة السابعة: ظاهرة شلل النوم",
+      "en": "Experience VII: The Sleep Paralysis Phenomenon",
+      "fr": "Expérience VII : le phénomène de la paralysie du sommeil"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "دليل هادئ إلى شلل النوم",
+      "en": "A Calm Guide to Sleep Paralysis",
+      "fr": "Un guide apaisé de la paralysie du sommeil"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "الخيالي والحقيقي: ما يعرفه العارفون",
+      "en": "The Imaginal and the Real: What the Mystics Know",
+      "fr": "L’imaginal et le réel : ce que savent les mystiques"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "العلم الباطني الديني والعالم الباطني الحقّ",
+      "en": "Religious Esoteric Science and the True Inner World",
+      "fr": "La science ésotérique religieuse et le vrai monde intérieur"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "المخاطر والتحذيرات ولماذا توقّفت",
+      "en": "Dangers, Warnings and Why I Stopped",
+      "fr": "Dangers, avertissements et pourquoi j’ai arrêté"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "الخاتمة: رحلة جديدة تبدأ",
+      "en": "Epilogue: A New Journey Begins",
+      "fr": "Épilogue : un nouveau voyage commence"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "ملحق: رحلات الليل عبر الثقافات",
+      "en": "Appendix: Night Journeys Across Cultures",
+      "fr": "Annexe : les voyages nocturnes à travers les cultures"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "أسئلة يطرحها القرّاء",
+      "en": "Questions Readers Ask",
+      "fr": "Questions que posent les lecteurs"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "مسرد المصطلحات",
+      "en": "Glossary",
+      "fr": "Glossaire"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "المصادر وقراءات إضافية",
+      "en": "Sources and Further Reading",
+      "fr": "Sources et lectures complémentaires"
+     }
+    },
+    {
+     "locked": true,
+     "title": {
+      "ar": "عن المؤلف",
+      "en": "About the Author",
+      "fr": "À propos de l’auteur"
+     }
+    }
+   ]
   }
  ]
 }

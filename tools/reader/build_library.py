@@ -33,6 +33,17 @@ def page_book(urls):
 titles = json.load(open(f'{ROOT}/tools/marudai/titles.json', encoding='utf-8'))
 mar_pub = [k for k in titles if all(os.path.exists(f'{ROOT}/tools/marudai/{lg}/{k}.txt') for lg in ('ar', 'en', 'fr'))]
 marudai = [{'url': f'/marudai/chapter-{int(k[:2])}/', 'title': titles[k], 'marudai': True} for k in mar_pub]
+marudai += [{'locked': True, 'title': titles[k]} for k in titles if k not in set(mar_pub)]
+
+# Beyond the Body: free sample sections + the rest locked (from tools/beyond/book.json)
+bb = json.load(open(f'{ROOT}/tools/beyond/book.json', encoding='utf-8'))
+def _bslug(sid): return re.sub(r'^\d+-', '', sid)
+beyond_ch = []
+for sec in bb['sections']:
+    if sec.get('free'):
+        beyond_ch.append({'url': bb['path'] + _bslug(sec['id']) + '/', 'title': sec['title'], 'marudai': True})
+    else:
+        beyond_ch.append({'locked': True, 'title': sec['title']})
 
 library = {'version': 1, 'books': [
  {'id': 'marudai', 'cover': '/assets/marudai-cover-v2.jpg', 'accent': '#b06cff',
@@ -47,6 +58,10 @@ library = {'version': 1, 'books': [
   'title': {'ar': 'رواية وادي العقل', 'en': 'Wadi Al-Aql', 'fr': 'Wadi Al-Aql'},
   'desc': {'ar': 'أسد يحرس بوابة الصحراء؛ حيث تتواجه الحكمة والتناقض.', 'en': 'A lion guards the desert gate, where wisdom meets contradiction.', 'fr': 'Un lion garde la porte du désert, là où la sagesse affronte la contradiction.'},
   'chapters': page_book(['/wadi-al-aql/one-day/', '/wadi-al-aql/al-qadar-al-mahtum/', '/wadi-al-aql/ashbah-al-wafaa/', '/wadi-al-aql/hadatha-dhata-laylah/'])},
+ {'id': 'beyond', 'cover': bb['cover'], 'accent': '#8ea2ff',
+  'title': bb['title'],
+  'desc': {'ar': 'شهادة عن خمس سنوات من رحلات الخروج الواعي من الجسد.', 'en': 'A testimony of five years of conscious out-of-body journeys.', 'fr': 'Un témoignage de cinq années de voyages hors du corps conscients.'},
+  'more': bb['kindle'], 'chapters': beyond_ch},
 ]}
 json.dump(library, open(f'{ROOT}/reader/library.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print({b['id']: len(b['chapters']) for b in library['books']})

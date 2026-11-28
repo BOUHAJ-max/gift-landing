@@ -1,0 +1,55 @@
+{
+  "id": "beyond",
+  "path": "/beyond-the-body/",
+  "cover": "/assets/beyond-the-body-cover.jpg",
+  "kindle": "https://www.amazon.com/dp/B0H2W87Y74",
+  "title": { "ar": "ما وراء الجسد", "en": "Beyond the Body", "fr": "Au-delà du corps" },
+  "subtitle": {
+    "ar": "رحلاتي الشخصية عبر الإسقاط النجمي والحلم الواضح والأبعاد الخفية للوعي",
+    "en": "My Personal Journeys Through Astral Projection, Lucid Dreaming & the Hidden Dimensions of Consciousness",
+    "fr": "Mes voyages personnels à travers la projection astrale, le rêve lucide et les dimensions cachées de la conscience"
+  },
+  "by": { "ar": "بقلم محمد بوهاج", "en": "by Mohamed Bouhaj", "fr": "par Mohamed Bouhaj" },
+  "eyebrow": { "ar": "شهادة شخصية", "en": "A personal testimony", "fr": "Un témoignage personnel" },
+  "desc": {
+    "ar": "خمس سنوات من رحلات الخروج الواعي من الجسد، يوثّقها محمد بوهاج من داخل التراث الباطني المغربي والصوفي، إلى جانب علم النوم الحديث. اقرأ المقدّمة والتمهيد والتجربة الأولى مجاناً بالعربية والإنجليزية والفرنسية.",
+    "en": "Five years of conscious out-of-body journeys, recorded by Mohamed Bouhaj from within the Moroccan and Sufi esoteric tradition, set beside modern sleep science. Read the note, the preface and the first experience free in Arabic, English and French.",
+    "fr": "Cinq années de voyages hors du corps conscients, consignés par Mohamed Bouhaj depuis la tradition ésotérique marocaine et soufie, aux côtés de la science du sommeil moderne. Lisez la note, la préface et la première expérience gratuitement en arabe, anglais et français."
+  },
+  "parts": {
+    "P1": { "label": { "ar": "الجزء الأول", "en": "Part One", "fr": "Première partie" }, "title": { "ar": "معمار العوالم الخفية", "en": "The Architecture of Invisible Worlds", "fr": "L’architecture des mondes invisibles" } },
+    "P2": { "label": { "ar": "الجزء الثاني", "en": "Part Two", "fr": "Deuxième partie" }, "title": { "ar": "الحلم الواضح: أول الحدود", "en": "Lucid Dreaming, the First Frontier", "fr": "Le rêve lucide, la première frontière" } },
+    "P3": { "label": { "ar": "الجزء الثالث", "en": "Part Three", "fr": "Troisième partie" }, "title": { "ar": "مغادرة الجسد: العالم النجمي", "en": "Leaving the Body, the Astral Realm", "fr": "Quitter le corps, le royaume astral" } },
+    "P4": { "label": { "ar": "الجزء الرابع", "en": "Part Four", "fr": "Quatrième partie" }, "title": { "ar": "الرحلات السبع", "en": "The Seven Journeys", "fr": "Les sept voyages" } },
+    "P5": { "label": { "ar": "الجزء الخامس", "en": "Part Five", "fr": "Cinquième partie" }, "title": { "ar": "تحليل وتأمّل والإطار الروحي", "en": "Analysis, Reflection and the Spiritual Framework", "fr": "Analyse, réflexion et cadre spirituel" } }
+  },
+  "sections": [
+    { "id": "01-note", "free": true, "label": { "ar": "تنويه", "en": "A Note", "fr": "Note" }, "title": { "ar": "تنويه قبل الرحلة", "en": "A Note Before the Journey", "fr": "Une note avant le voyage" } },
+    { "id": "02-preface", "free": true, "label": { "ar": "تمهيد", "en": "Preface", "fr": "Préface" }, "title": { "ar": "تمهيد: لماذا كتبتُ هذا الكتاب", "en": "Preface: Why I Wrote This Book", "fr": "Préface : pourquoi j’ai écrit ce livre" } },
+    { "part": "P1", "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الحركات والوضعيات والجسد كهوائي", "en": "Movements, Positions and the Body as Antenna", "fr": "Mouvements, positions et le corps comme antenne" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الخيال بوّابةً", "en": "The Imagination as Gateway", "fr": "L’imagination comme passage" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "بين النوم واليقظة", "en": "Between Sleep and Awakening", "fr": "Entre sommeil et éveil" } },
+    { "part": "P2", "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "ما الحلم الواضح؟", "en": "What Is a Lucid Dream?", "fr": "Qu’est-ce qu’un rêve lucide ?" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "داخل الحلم: إدراك بلا حدود", "en": "Inside the Dream: Perception Without Limits", "fr": "Dans le rêve : une perception sans limites" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "تقنيات وأفخاخ وسينما العقل", "en": "Techniques, Traps and the Cinema of the Mind", "fr": "Techniques, pièges et le cinéma de l’esprit" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "ما يقوله العلم عن هذه الحالات", "en": "What Science Says About These States", "fr": "Ce que la science dit de ces états" } },
+    { "part": "P3", "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "ما الإسقاط النجمي؟", "en": "What Is Astral Projection?", "fr": "Qu’est-ce que la projection astrale ?" } },
+    { "id": "03-experience-i", "free": true, "part": "P4", "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة الأولى: الطيرانات الأولى والأماكن البعيدة", "en": "Experience I: First Flights and Distant Places", "fr": "Expérience I : premiers envols et lieux lointains" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة الثانية: نحو الفضاء الخارجي", "en": "Experience II: Toward Outer Space", "fr": "Expérience II : vers l’espace" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة الثالثة: مشاهدة حدث حقيقي بعيد", "en": "Experience III: Witnessing a Real Event Far Away", "fr": "Expérience III : témoin d’un événement réel lointain" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة الرابعة: الانتقال الفوري", "en": "Experience IV: The Instantaneous Transfer", "fr": "Expérience IV : le transfert instantané" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة الخامسة: مئة عام في المستقبل", "en": "Experience V: One Hundred Years Into the Future", "fr": "Expérience V : cent ans dans le futur" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة السادسة: مهمّة مواجهة الشر", "en": "Experience VI: The Mission to Confront Evil", "fr": "Expérience VI : la mission d’affronter le mal" } },
+    { "label": { "ar": "تجربة", "en": "Experience", "fr": "Expérience" }, "title": { "ar": "التجربة السابعة: ظاهرة شلل النوم", "en": "Experience VII: The Sleep Paralysis Phenomenon", "fr": "Expérience VII : le phénomène de la paralysie du sommeil" } },
+    { "label": { "ar": "دليل", "en": "Guide", "fr": "Guide" }, "title": { "ar": "دليل هادئ إلى شلل النوم", "en": "A Calm Guide to Sleep Paralysis", "fr": "Un guide apaisé de la paralysie du sommeil" } },
+    { "part": "P5", "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الخيالي والحقيقي: ما يعرفه العارفون", "en": "The Imaginal and the Real: What the Mystics Know", "fr": "L’imaginal et le réel : ce que savent les mystiques" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "العلم الباطني الديني والعالم الباطني الحقّ", "en": "Religious Esoteric Science and the True Inner World", "fr": "La science ésotérique religieuse et le vrai monde intérieur" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "المخاطر والتحذيرات ولماذا توقّفت", "en": "Dangers, Warnings and Why I Stopped", "fr": "Dangers, avertissements et pourquoi j’ai arrêté" } },
+    { "label": { "ar": "خاتمة", "en": "Epilogue", "fr": "Épilogue" }, "title": { "ar": "الخاتمة: رحلة جديدة تبدأ", "en": "Epilogue: A New Journey Begins", "fr": "Épilogue : un nouveau voyage commence" } },
+    { "label": { "ar": "ملحق", "en": "Appendix", "fr": "Annexe" }, "title": { "ar": "ملحق: رحلات الليل عبر الثقافات", "en": "Appendix: Night Journeys Across Cultures", "fr": "Annexe : les voyages nocturnes à travers les cultures" } },
+    { "label": { "ar": "أسئلة", "en": "FAQ", "fr": "FAQ" }, "title": { "ar": "أسئلة يطرحها القرّاء", "en": "Questions Readers Ask", "fr": "Questions que posent les lecteurs" } },
+    { "label": { "ar": "مسرد", "en": "Glossary", "fr": "Glossaire" }, "title": { "ar": "مسرد المصطلحات", "en": "Glossary", "fr": "Glossaire" } },
+    { "label": { "ar": "مصادر", "en": "Sources", "fr": "Sources" }, "title": { "ar": "المصادر وقراءات إضافية", "en": "Sources and Further Reading", "fr": "Sources et lectures complémentaires" } },
+    { "label": { "ar": "المؤلف", "en": "Author", "fr": "Auteur" }, "title": { "ar": "عن المؤلف", "en": "About the Author", "fr": "À propos de l’auteur" } }
+  ]
+}

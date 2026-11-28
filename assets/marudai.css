@@ -31,6 +31,7 @@
 .mr-eyebrow{font-size:13px;font-weight:600;color:#7cc4ff}
 .mr-hero h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:8px 0 10px}
 .mr-by{font-size:18px;color:var(--ds-text-2);margin:0}
+.mr-sub{font-size:clamp(15px,2.2vw,18px);line-height:1.55;color:var(--ds-text-2);margin:0 0 10px;font-style:italic}
 .mr-stats{display:flex;flex-wrap:wrap;gap:8px;color:var(--ds-muted);font-size:14px;margin:14px 0 0}
 .mr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .mr-note{margin-top:16px;font-size:13px;color:var(--ds-muted)}
