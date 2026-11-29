@@ -1,0 +1,604 @@
+<!doctype html>
+<!--
+  👋 أهلاً يا من تقرأ المصدر. أنا محمد بوهاج.
+  إن وجدت ثغرة، كن بطلاً وأبلغني: wa.me/212618439834 · /.well-known/security.txt
+-->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سكريبتات وأتمتة مجانية | الفصل الأول: PowerShell - BOUHAJ TECH</title>
+<meta name="description" content="دورة مجانية في السكريبتات والأتمتة. الفصل الأول PowerShell: ماسح أمني وصيّاد تهديدات، محرِّر مساحة ذكي، ومُثبِّت ومُحدِّث برامج تلقائي — بكتل كود ملوّنة قابلة للنسخ والتنزيل.">
+<link rel="canonical" href="https://go.bouhaj.com/academy/scripts-automation/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="سكريبتات وأتمتة مجانية | PowerShell"><meta property="og:description" content="ثلاثة سكريبتات PowerShell قوية: تأمين، تنظيف، وأتمتة — جاهزة للنسخ والتنزيل."><meta property="og:url" content="https://go.bouhaj.com/academy/scripts-automation/"><meta name="theme-color" content="#070c14">
+<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5006130101466731" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:dark;--bg:#070c14;--panel:#0e1626;--panel2:#111c30;--line:#22314d;--ink:#eaf1fb;--mut:#92a3bd;--accent:#38bdf8;--accent2:#7c5cff;--gold:#ffd76a;--code:#0b1220}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13203a,transparent 46%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9}
+.wrap{width:min(920px,calc(100% - 28px));margin:auto;padding:18px 0 70px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px}
+.brand{font:800 14px "JetBrains Mono";color:var(--accent);text-decoration:none;direction:ltr}
+.back{color:#cfe0f5;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12px}
+.hero{padding:46px 8px 8px;text-align:center}
+.pill{color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:11px "JetBrains Mono";direction:ltr;display:inline-block}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.3;margin:15px 0 8px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;color:var(--mut);margin:auto}
+.meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;color:#b6c8e0;font-size:12px;margin-top:14px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.toc{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
+.toc a{text-decoration:none;color:#d6e4f7;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;font-size:13px}
+.toc a:hover{border-color:var(--accent)}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0}
+.l-head{display:flex;gap:14px;align-items:flex-start}
+.l-num{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:800 18px "JetBrains Mono";background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04121f}
+.l-head h2{margin:2px 0 6px;font-size:21px}
+.l-tag{margin:0;color:var(--mut);font-size:14.5px}
+.l-feats{margin:16px 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.l-feats li{position:relative;padding-inline-start:22px;font-size:13.5px;color:#cfdcef}
+.l-feats li::before{content:"▸";position:absolute;inset-inline-start:0;color:var(--accent)}
+.run{margin:14px 0}
+.run-h{display:inline-block;font:700 11px "JetBrains Mono";color:var(--gold);margin-bottom:6px}
+.run-pre{margin:0;background:#0a1322;border:1px dashed var(--line);border-radius:11px;padding:11px 13px;overflow:auto}
+.run-pre code{font:500 13px/1.8 "JetBrains Mono";color:#ffe9a8;background:none}
+figure.code{margin:16px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d1626;border-bottom:1px solid var(--line);padding:9px 13px}
+.fname{font:700 12px "JetBrains Mono";color:#9fd0ff;direction:ltr}
+.cbtns{display:flex;gap:8px}
+.cbtns .dl,.cbtns .copy{font:600 12px "IBM Plex Sans Arabic";border:1px solid var(--line);background:#132037;color:#dce9fb;border-radius:9px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.cbtns .copy:hover,.cbtns .dl:hover{border-color:var(--accent)}
+.cbtns .copy.done{background:#123a2a;border-color:#2a7;color:#7df0b8}
+figure.code .code-scroll{max-height:480px;overflow:auto}
+figure.code .pyhl{margin:0;background:transparent}
+figure.code .pyhl pre{margin:0;padding:16px;font:400 12.5px/1.75 "JetBrains Mono";background:transparent!important;white-space:pre;border:0}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.pyhl .hll { background-color: #ffffcc }
+.pyhl { background: #282C34; color: #ABB2BF }
+.pyhl .c { color: #7F848E } /* Comment */
+.pyhl .err { color: #ABB2BF } /* Error */
+.pyhl .esc { color: #ABB2BF } /* Escape */
+.pyhl .g { color: #ABB2BF } /* Generic */
+.pyhl .k { color: #C678DD } /* Keyword */
+.pyhl .l { color: #ABB2BF } /* Literal */
+.pyhl .n { color: #E06C75 } /* Name */
+.pyhl .o { color: #56B6C2 } /* Operator */
+.pyhl .x { color: #ABB2BF } /* Other */
+.pyhl .p { color: #ABB2BF } /* Punctuation */
+.pyhl .ch { color: #7F848E } /* Comment.Hashbang */
+.pyhl .cm { color: #7F848E } /* Comment.Multiline */
+.pyhl .cp { color: #7F848E } /* Comment.Preproc */
+.pyhl .cpf { color: #7F848E } /* Comment.PreprocFile */
+.pyhl .c1 { color: #7F848E } /* Comment.Single */
+.pyhl .cs { color: #7F848E } /* Comment.Special */
+.pyhl .gd { color: #E06C75 } /* Generic.Deleted */
+.pyhl .ge { color: #ABB2BF; font-style: italic } /* Generic.Emph */
+.pyhl .ges { color: #ABB2BF } /* Generic.EmphStrong */
+.pyhl .gr { color: #E06C75 } /* Generic.Error */
+.pyhl .gh { color: #ABB2BF; font-weight: bold } /* Generic.Heading */
+.pyhl .gi { color: #98C379 } /* Generic.Inserted */
+.pyhl .go { color: #E06C75 } /* Generic.Output */
+.pyhl .gp { color: #ABB2BF } /* Generic.Prompt */
+.pyhl .gs { color: #ABB2BF; font-weight: bold } /* Generic.Strong */
+.pyhl .gu { color: #ABB2BF; font-weight: bold } /* Generic.Subheading */
+.pyhl .gt { color: #E06C75 } /* Generic.Traceback */
+.pyhl .kc { color: #E5C07B } /* Keyword.Constant */
+.pyhl .kd { color: #C678DD } /* Keyword.Declaration */
+.pyhl .kn { color: #C678DD } /* Keyword.Namespace */
+.pyhl .kp { color: #C678DD } /* Keyword.Pseudo */
+.pyhl .kr { color: #C678DD } /* Keyword.Reserved */
+.pyhl .kt { color: #E5C07B } /* Keyword.Type */
+.pyhl .ld { color: #ABB2BF } /* Literal.Date */
+.pyhl .m { color: #D19A66 } /* Literal.Number */
+.pyhl .s { color: #98C379 } /* Literal.String */
+.pyhl .na { color: #E06C75 } /* Name.Attribute */
+.pyhl .nb { color: #E5C07B } /* Name.Builtin */
+.pyhl .nc { color: #E5C07B } /* Name.Class */
+.pyhl .no { color: #E06C75 } /* Name.Constant */
+.pyhl .nd { color: #61AFEF } /* Name.Decorator */
+.pyhl .ni { color: #E06C75 } /* Name.Entity */
+.pyhl .ne { color: #E06C75 } /* Name.Exception */
+.pyhl .nf { color: #61AFEF; font-weight: bold } /* Name.Function */
+.pyhl .nl { color: #E06C75 } /* Name.Label */
+.pyhl .nn { color: #E06C75 } /* Name.Namespace */
+.pyhl .nx { color: #E06C75 } /* Name.Other */
+.pyhl .py { color: #E06C75 } /* Name.Property */
+.pyhl .nt { color: #E06C75 } /* Name.Tag */
+.pyhl .nv { color: #E06C75 } /* Name.Variable */
+.pyhl .ow { color: #56B6C2 } /* Operator.Word */
+.pyhl .pm { color: #ABB2BF } /* Punctuation.Marker */
+.pyhl .w { color: #ABB2BF } /* Text.Whitespace */
+.pyhl .mb { color: #D19A66 } /* Literal.Number.Bin */
+.pyhl .mf { color: #D19A66 } /* Literal.Number.Float */
+.pyhl .mh { color: #D19A66 } /* Literal.Number.Hex */
+.pyhl .mi { color: #D19A66 } /* Literal.Number.Integer */
+.pyhl .mo { color: #D19A66 } /* Literal.Number.Oct */
+.pyhl .sa { color: #98C379 } /* Literal.String.Affix */
+.pyhl .sb { color: #98C379 } /* Literal.String.Backtick */
+.pyhl .sc { color: #98C379 } /* Literal.String.Char */
+.pyhl .dl { color: #98C379 } /* Literal.String.Delimiter */
+.pyhl .sd { color: #98C379 } /* Literal.String.Doc */
+.pyhl .s2 { color: #98C379 } /* Literal.String.Double */
+.pyhl .se { color: #98C379 } /* Literal.String.Escape */
+.pyhl .sh { color: #98C379 } /* Literal.String.Heredoc */
+.pyhl .si { color: #98C379 } /* Literal.String.Interpol */
+.pyhl .sx { color: #98C379 } /* Literal.String.Other */
+.pyhl .sr { color: #98C379 } /* Literal.String.Regex */
+.pyhl .s1 { color: #98C379 } /* Literal.String.Single */
+.pyhl .ss { color: #98C379 } /* Literal.String.Symbol */
+.pyhl .bp { color: #E5C07B } /* Name.Builtin.Pseudo */
+.pyhl .fm { color: #56B6C2; font-weight: bold } /* Name.Function.Magic */
+.pyhl .vc { color: #E06C75 } /* Name.Variable.Class */
+.pyhl .vg { color: #E06C75 } /* Name.Variable.Global */
+.pyhl .vi { color: #E06C75 } /* Name.Variable.Instance */
+.pyhl .vm { color: #E06C75 } /* Name.Variable.Magic */
+.pyhl .il { color: #D19A66 } /* Literal.Number.Integer.Long */
+.l-note{margin:6px 0 0;font-size:13px;color:#ffd9b0;border-inline-start:3px solid var(--gold);padding-inline-start:12px;background:#1a150a;border-radius:0 10px 10px 0;padding-block:8px}
+.intro-note{margin:22px 0;padding:14px 17px;border:1px solid #2a4a6b;background:#0c1a2b;border-radius:13px;color:#cfe4fb;font-size:13.5px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:34px}
+::-webkit-scrollbar{height:9px;width:9px}::-webkit-scrollbar-thumb{background:#28405f;border-radius:9px}
+@media(max-width:620px){.l-feats{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="/">BOUHAJ_TECH</a><nav><a class="back" href="/academy/">← الأكاديمية</a></nav></header>
+
+<section class="hero">
+  <span class="pill">COURSE · FREE</span>
+  <h1>سكريبتات وأتمتة <span>مجانية</span></h1>
+  <p>دورة عملية تتعلّم فيها كتابة سكريبتات حقيقية تحلّ مشاكل يومية. نبدأ بأقوى أدوات ويندوز: <b>PowerShell</b>.</p>
+  <div class="meta"><span>الفصل الأول · PowerShell</span><span>٣ سكريبتات جاهزة</span><span>انسخ أو نزّل</span><span>Windows 10/11</span></div>
+</section>
+
+<div class="intro-note">كل كتلة أدناه كاملة وجاهزة: اضغط <b>نسخ</b> للصقها في ملف <code>.ps1</code>، أو <b>تنزيل</b> لحفظها مباشرة. إن منعك ويندوز أول مرة، شغّل في PowerShell: <code dir="ltr">Set-ExecutionPolicy -Scope Process RemoteSigned</code></div>
+
+<nav class="toc"><a href="#s01">🛡️ الماسح الأمني وصيّاد التهديدات</a><a href="#s02">🧹 محرِّر المساحة الذكي</a><a href="#s03">⚙️ مُثبِّت ومُحدِّث البرامج التلقائي</a></nav>
+
+<section class="lesson" id="s01">
+  <div class="l-head"><span class="l-num">01</span><div><h2>🛡️ الماسح الأمني وصيّاد التهديدات</h2><p class="l-tag">«أشعّة سينية» لجهازك: يفحص عشرات نقاط الأمان ويمنحك تقرير HTML بدرجة خطورة لكل بند.</p></div></div>
+  <ul class="l-feats"><li>حالة Defender والحماية اللحظية وعمر التعريفات</li><li>الجدار الناري، حسابات المدراء، حساب الضيف</li><li>برامج الإقلاع المشبوهة، المنافذ المفتوحة، ملف hosts</li><li>RDP وSMBv1 ومحاولات الدخول الفاشلة</li></ul>
+  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Invoke-SecurityAudit.ps1          # فحص كامل (يُفضّل كمسؤول)</code></pre></div>
+  <figure class="code">
+    <figcaption><span class="fname">Invoke-SecurityAudit.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-SecurityAudit.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">  الماسح الأمني وصيّاد التهديدات  —  Security Audit &amp; Threat Hunter</span>
+<span class="cm">  by Mohamed Bouhaj / BOUHAJ TECH</span>
+
+<span class="cm">  ماذا يفعل؟</span>
+<span class="cm">    "أشعّة سينية" لجهازك: يفحص عشرات نقاط الأمان التي يغفلها أغلب المستخدمين،</span>
+<span class="cm">    ويمنحك تقرير HTML أنيقاً بدرجة خطورة لكل بند. إنه يُكمل مضاد الفيروسات</span>
+<span class="cm">    ولا يحلّ محلّه: مهمّته الكشف والتنبيه، لا الحجب اللحظي.</span>
+
+<span class="cm">  يفحص: حالة Windows Defender وتحديثاته، الجدار الناري، حسابات المدراء،</span>
+<span class="cm">    برامج الإقلاع التلقائي، المنافذ المفتوحة، العمليات المشبوهة من مجلدات مؤقتة،</span>
+<span class="cm">    ملف hosts، RDP، SMBv1، حساب الضيف، ومحاولات الدخول الفاشلة.</span>
+
+<span class="cm">  التشغيل (يُفضّل كمسؤول للحصول على فحص كامل):</span>
+<span class="cm">    انقر يمين &gt;&gt; Run with PowerShell، أو:</span>
+<span class="cm">      Set-ExecutionPolicy -Scope Process RemoteSigned</span>
+<span class="cm">      .\Invoke-SecurityAudit.ps1</span>
+
+<span class="cm">  آمن تماماً: قراءة فقط. لا يحذف ولا يغيّر أي شيء.</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">#&gt;</span>
+
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$ReportPath</span> <span class="p">=</span> <span class="s2">"$env:USERPROFILE\Desktop\SecurityAudit.html"</span><span class="p">)</span>
+
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+<span class="nv">$findings</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Collections</span><span class="p">.</span><span class="n">Generic</span><span class="p">.</span><span class="n">List</span><span class="no">[object]</span>
+
+<span class="c"># سجّل نتيجة: المستوى (ok / warn / risk)، البند، والتفصيل</span>
+<span class="k">function</span> <span class="nb">Add-Finding</span><span class="p">(</span><span class="nv">$level</span><span class="p">,</span> <span class="nv">$area</span><span class="p">,</span> <span class="nv">$detail</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$findings</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Level</span> <span class="p">=</span> <span class="nv">$level</span><span class="p">;</span> <span class="n">Area</span> <span class="p">=</span> <span class="nv">$area</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$detail</span> <span class="p">})</span>
+<span class="p">}</span>
+
+<span class="nv">$IsAdmin</span> <span class="p">=</span> <span class="p">(</span><span class="no">[Security.Principal.WindowsPrincipal]</span><span class="p">`</span>
+    <span class="no">[Security.Principal.WindowsIdentity]</span><span class="p">::</span><span class="n">GetCurrent</span><span class="p">()</span>
+    <span class="p">).</span><span class="n">IsInRole</span><span class="p">(</span><span class="no">[Security.Principal.WindowsBuiltinRole]</span><span class="p">::</span><span class="n">Administrator</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$IsAdmin</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'الصلاحيات'</span> <span class="s1">'لم يُشغَّل كمسؤول؛ بعض الفحوص محدودة. أعِد التشغيل بـ Run as administrator لفحص كامل.'</span> <span class="p">}</span>
+
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  جارٍ الفحص الأمني..."</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
+
+<span class="c"># 1) Windows Defender</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$mp</span> <span class="p">=</span> <span class="nb">Get-MpComputerStatus</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$mp</span><span class="p">.</span><span class="n">AntivirusEnabled</span><span class="p">)</span>            <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'الحماية'</span> <span class="s1">'مضاد الفيروسات Defender مُفعّل.'</span> <span class="p">}</span>
+    <span class="k">else</span>                                 <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'الحماية'</span> <span class="s1">'مضاد الفيروسات غير مُفعّل!'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$mp</span><span class="p">.</span><span class="n">RealTimeProtectionEnabled</span><span class="p">)</span>   <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'الحماية'</span> <span class="s1">'الحماية اللحظية مُفعّلة.'</span> <span class="p">}</span>
+    <span class="k">else</span>                                 <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'الحماية'</span> <span class="s1">'الحماية اللحظية مُعطّلة!'</span> <span class="p">}</span>
+    <span class="nv">$age</span> <span class="p">=</span> <span class="p">(</span><span class="nb">New-TimeSpan</span> <span class="n">-Start</span> <span class="nv">$mp</span><span class="p">.</span><span class="n">AntivirusSignatureLastUpdated</span> <span class="n">-End</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$age</span> <span class="o">-le</span> <span class="n">3</span><span class="p">)</span>  <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'التحديثات'</span> <span class="s2">"تعريفات الفيروسات حديثة (منذ $age يوم)."</span> <span class="p">}</span>
+    <span class="k">else</span>             <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'التحديثات'</span> <span class="s2">"تعريفات الفيروسات قديمة (منذ $age يوماً). حدّثها."</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'الحماية'</span> <span class="s1">'تعذّر قراءة حالة Defender (قد يكون مضاد آخر مُثبّتاً).'</span> <span class="p">}</span>
+
+<span class="c"># التهديدات التي رصدها Defender سابقاً</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$threats</span> <span class="p">=</span> <span class="nb">Get-MpThreatDetection</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">InitialDetectionTime</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$threats</span><span class="p">)</span> <span class="p">{</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$t</span> <span class="k">in</span> <span class="nv">$threats</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'تهديد سابق'</span> <span class="s2">"رصد Defender تهديداً: </span><span class="p">$(</span><span class="nv">$t</span><span class="p">.</span><span class="n">ThreatID</span><span class="p">)</span><span class="s2"> بتاريخ </span><span class="p">$(</span><span class="nv">$t</span><span class="p">.</span><span class="n">InitialDetectionTime</span><span class="p">)</span><span class="s2">."</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">else</span>          <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span> <span class="s1">'تهديد سابق'</span> <span class="s1">'لا تهديدات مسجّلة حديثاً.'</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{}</span>
+
+<span class="c"># 2) الجدار الناري</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$p</span> <span class="k">in</span> <span class="nb">Get-NetFirewallProfile</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Enabled</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'الجدار الناري'</span> <span class="s2">"ملف </span><span class="p">$(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">: مُفعّل."</span> <span class="p">}</span>
+        <span class="k">else</span>            <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'الجدار الناري'</span> <span class="s2">"ملف </span><span class="p">$(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">: مُعطّل!"</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'الجدار الناري'</span> <span class="s1">'تعذّر قراءة حالة الجدار الناري.'</span> <span class="p">}</span>
+
+<span class="c"># 3) حسابات المدراء المحليين</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$admins</span> <span class="p">=</span> <span class="nb">Get-LocalGroupMember</span> <span class="n">-SID</span> <span class="s1">'S-1-5-32-544'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Expand</span> <span class="n">Name</span>
+    <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'الحسابات'</span> <span class="s2">"أعضاء مجموعة المدراء: </span><span class="p">$(</span><span class="nv">$admins</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2"> — تأكّد أنك تعرف كل اسم."</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+    <span class="nv">$raw</span> <span class="p">=</span> <span class="p">(</span><span class="n">net</span> <span class="n">localgroup</span> <span class="n">administrators</span><span class="p">)</span> <span class="n">2</span><span class="p">&gt;</span><span class="nv">$null</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$raw</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'الحسابات'</span> <span class="s1">'راجع أعضاء مجموعة Administrators يدوياً عبر: net localgroup administrators'</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># حساب الضيف</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$guest</span> <span class="p">=</span> <span class="nb">Get-LocalUser</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">SID</span> <span class="o">-like</span> <span class="s1">'*-501'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$guest</span><span class="p">.</span><span class="n">Enabled</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'الحسابات'</span> <span class="s1">'حساب الضيف (Guest) مُفعّل — يُفضّل تعطيله.'</span> <span class="p">}</span>
+    <span class="k">else</span>                <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'الحسابات'</span> <span class="s1">'حساب الضيف مُعطّل.'</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{}</span>
+
+<span class="c"># 4) برامج الإقلاع التلقائي (مصدر شائع للبرمجيات الخبيثة)</span>
+<span class="nv">$runKeys</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="s1">'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'</span><span class="p">,</span>
+    <span class="s1">'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'</span><span class="p">,</span>
+    <span class="s1">'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce'</span>
+<span class="p">)</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$k</span> <span class="k">in</span> <span class="nv">$runKeys</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$k</span><span class="p">)</span> <span class="p">{</span>
+        <span class="p">(</span><span class="nb">Get-Item</span> <span class="nv">$k</span><span class="p">).</span><span class="n">Property</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+            <span class="nv">$val</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="nv">$k</span><span class="p">).</span><span class="nv">$_</span>
+            <span class="nv">$suspicious</span> <span class="p">=</span> <span class="nv">$val</span> <span class="o">-match</span> <span class="s1">'\\Temp\\|\\AppData\\Local\\Temp|powershell.*-enc|\.vbs|\.js(\s|$)|cmd /c'</span>
+            <span class="nb">Add-Finding</span> <span class="p">($(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$suspicious</span><span class="p">)</span> <span class="p">{</span><span class="s1">'risk'</span><span class="p">}</span> <span class="k">else</span> <span class="p">{</span><span class="s1">'ok'</span><span class="p">}))</span> <span class="s1">'إقلاع تلقائي'</span> <span class="s2">"$_ -&gt; $val"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># 5) المنافذ المفتوحة (المنصتة) ومن يملكها</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Listen</span> <span class="p">|</span>
+        <span class="nb">Sort-Object</span> <span class="n">LocalPort</span> <span class="n">-Unique</span> <span class="p">|</span>
+        <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+            <span class="nv">$proc</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Process</span> <span class="n">-Id</span> <span class="nv">$_</span><span class="p">.</span><span class="n">OwningProcess</span><span class="p">).</span><span class="n">ProcessName</span>
+            <span class="nv">$risky</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LocalPort</span> <span class="n">-in</span> <span class="n">23</span><span class="p">,</span><span class="n">135</span><span class="p">,</span><span class="n">139</span><span class="p">,</span><span class="n">445</span><span class="p">,</span><span class="n">3389</span><span class="p">,</span><span class="n">5900</span>
+            <span class="nb">Add-Finding</span> <span class="p">($(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$risky</span><span class="p">)</span> <span class="p">{</span><span class="s1">'warn'</span><span class="p">}</span> <span class="k">else</span> <span class="p">{</span><span class="s1">'ok'</span><span class="p">}))</span> <span class="s1">'منفذ مفتوح'</span> <span class="s2">"المنفذ </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">LocalPort</span><span class="p">)</span><span class="s2"> ← $proc"</span>
+        <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{}</span>
+
+<span class="c"># 6) عمليات تعمل من مجلدات مؤقتة أو غير موقّعة (مؤشّر خطر)</span>
+<span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Path</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Path</span> <span class="o">-match</span> <span class="s1">'\\Temp\\|\\AppData\\Local\\Temp|\\Downloads\\'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'عملية مشبوهة'</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">ProcessName</span><span class="p">)</span><span class="s2"> يعمل من مجلد مؤقت: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="s2">"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># 7) ملف hosts (يُستخدم للتصيّد وإعادة توجيه المواقع)</span>
+<span class="nv">$hosts</span> <span class="p">=</span> <span class="s2">"$env:WINDIR\System32\drivers\etc\hosts"</span>
+<span class="nv">$bad</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="nv">$hosts</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^\s*[0-9]'</span> <span class="o">-and</span> <span class="nv">$_</span> <span class="o">-notmatch</span> <span class="s1">'^\s*#'</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$bad</span><span class="p">)</span> <span class="p">{</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$line</span> <span class="k">in</span> <span class="nv">$bad</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'ملف hosts'</span> <span class="s2">"إدخال: </span><span class="p">$(</span><span class="nv">$line</span><span class="p">.</span><span class="n">Trim</span><span class="p">())</span><span class="s2"> — تأكّد أنه مشروع."</span> <span class="p">}</span> <span class="p">}</span>
+<span class="k">else</span>      <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span> <span class="s1">'ملف hosts'</span> <span class="s1">'ملف hosts نظيف (بلا إعادة توجيه).'</span> <span class="p">}</span>
+
+<span class="c"># 8) سطح الهجوم: RDP و SMBv1</span>
+<span class="nv">$rdp</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="s1">'HKLM:\System\CurrentControlSet\Control\Terminal Server'</span> <span class="n">-Name</span> <span class="n">fDenyTSConnections</span><span class="p">).</span><span class="n">fDenyTSConnections</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$rdp</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'سطح الهجوم'</span> <span class="s1">'سطح المكتب البعيد (RDP) مُفعّل — عرّضه للإنترنت بحذر شديد.'</span> <span class="p">}</span>
+<span class="k">else</span>            <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span>   <span class="s1">'سطح الهجوم'</span> <span class="s1">'سطح المكتب البعيد (RDP) مُعطّل.'</span> <span class="p">}</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">((</span><span class="nb">Get-SmbServerConfiguration</span><span class="p">).</span><span class="n">EnableSMB1Protocol</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'risk'</span> <span class="s1">'سطح الهجوم'</span> <span class="s1">'بروتوكول SMBv1 القديم مُفعّل — عطّله فوراً (ثغرة WannaCry).'</span> <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span> <span class="s1">'سطح الهجوم'</span> <span class="s1">'بروتوكول SMBv1 مُعطّل.'</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{}</span>
+
+<span class="c"># 9) محاولات الدخول الفاشلة (قد تدلّ على هجوم تخمين كلمة المرور)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$IsAdmin</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$fails</span> <span class="p">=</span> <span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4625</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">200</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span> <span class="o">-gt</span> <span class="n">10</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'warn'</span> <span class="s1">'محاولات دخول'</span> <span class="s2">"عدد محاولات الدخول الفاشلة خلال 24 ساعة: </span><span class="p">$(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> — مرتفع."</span> <span class="p">}</span>
+        <span class="k">else</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span> <span class="s1">'محاولات دخول'</span> <span class="s2">"محاولات الدخول الفاشلة خلال 24 ساعة: </span><span class="p">$(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">."</span> <span class="p">}</span>
+    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nb">Add-Finding</span> <span class="s1">'ok'</span> <span class="s1">'محاولات دخول'</span> <span class="s1">'لا محاولات دخول فاشلة مسجّلة.'</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># ---------- بناء تقرير HTML ----------</span>
+<span class="nv">$counts</span> <span class="p">=</span> <span class="nv">$findings</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">Level</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="p">@{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Count</span> <span class="p">}</span> <span class="p">}</span>
+<span class="nv">$nRisk</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$findings</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Level</span> <span class="o">-eq</span> <span class="s1">'risk'</span><span class="p">).</span><span class="n">Count</span>
+<span class="nv">$nWarn</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$findings</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Level</span> <span class="o">-eq</span> <span class="s1">'warn'</span><span class="p">).</span><span class="n">Count</span>
+<span class="nv">$score</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Max</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="n">100</span> <span class="p">-</span> <span class="p">(</span><span class="nv">$nRisk</span> <span class="p">*</span> <span class="n">15</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nv">$nWarn</span> <span class="p">*</span> <span class="n">4</span><span class="p">))</span>
+<span class="nv">$verdict</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">-ge</span> <span class="n">85</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'ممتاز'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">-ge</span> <span class="n">60</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'جيّد'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'يحتاج انتباهاً'</span> <span class="p">}</span>
+
+<span class="nv">$rowsHtml</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$findings</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nv">$cls</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Level</span>
+    <span class="s2">"&lt;tr class='$cls'&gt;&lt;td class='lvl'&gt;&lt;/td&gt;&lt;td&gt;</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Area</span><span class="p">)</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="p">$(</span><span class="no">[System.Web.HttpUtility]</span><span class="p">::</span><span class="n">HtmlEncode</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Detail</span><span class="p">))</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;"</span>
+<span class="p">})</span> <span class="n">-join</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">"</span>
+
+<span class="nb">Add-Type</span> <span class="n">-AssemblyName</span> <span class="n">System</span><span class="p">.</span><span class="n">Web</span>
+<span class="nv">$html</span> <span class="p">=</span> <span class="sh">@"</span>
+<span class="sh">&lt;!doctype html&gt;&lt;html lang="ar" dir="rtl"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;</span>
+<span class="sh">&lt;title&gt;تقرير الفحص الأمني&lt;/title&gt;&lt;style&gt;</span>
+<span class="sh">:root{--bg:#0e1116;--card:#171b22;--line:#273040;--ink:#eef2f8;--mut:#93a0b4;--ok:#39d98a;--warn:#ffc14d;--risk:#ff5c6c}</span>
+<span class="sh">*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}</span>
+<span class="sh">.wrap{max-width:920px;margin:auto;padding:28px 18px}</span>
+<span class="sh">h1{margin:0 0 4px}.sub{color:var(--mut);margin:0 0 22px}</span>
+<span class="sh">.score{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}</span>
+<span class="sh">.ring{--v:$score;width:110px;height:110px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:30px;font-weight:800;</span>
+<span class="sh">  background:conic-gradient(var(--ok) calc(var(--v)*1%),#2a3340 0)}</span>
+<span class="sh">.ring span{background:var(--card);width:86px;height:86px;border-radius:50%;display:grid;place-items:center}</span>
+<span class="sh">.sc-meta b{font-size:20px}.sc-meta p{margin:4px 0;color:var(--mut)}</span>
+<span class="sh">.pills{display:flex;gap:10px;margin:8px 0 0;flex-wrap:wrap}</span>
+<span class="sh">.pill{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}</span>
+<span class="sh">.pill.r{background:rgba(255,92,108,.15);color:var(--risk)}.pill.w{background:rgba(255,193,77,.15);color:var(--warn)}</span>
+<span class="sh">table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}</span>
+<span class="sh">th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}</span>
+<span class="sh">th{background:#1d2430;color:var(--mut);font-weight:600}</span>
+<span class="sh">.lvl{width:6px;padding:0}</span>
+<span class="sh">tr.ok .lvl{background:var(--ok)}tr.warn .lvl{background:var(--warn)}tr.risk .lvl{background:var(--risk)}</span>
+<span class="sh">tr.risk td{color:#ffd0d5}.foot{color:var(--mut);font-size:12px;margin-top:16px;text-align:center}</span>
+<span class="sh">&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="wrap"&gt;</span>
+<span class="sh">&lt;h1&gt;تقرير الفحص الأمني&lt;/h1&gt;</span>
+<span class="sh">&lt;p class="sub"&gt;BOUHAJ TECH · </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm'</span><span class="p">)</span><span class="sh"> · $env:COMPUTERNAME&lt;/p&gt;</span>
+<span class="sh">&lt;div class="score"&gt;&lt;div class="ring"&gt;&lt;span&gt;$score&lt;/span&gt;&lt;/div&gt;</span>
+<span class="sh">&lt;div class="sc-meta"&gt;&lt;b&gt;التقييم: $verdict&lt;/b&gt;&lt;p&gt;كلّما ارتفعت النتيجة كان جهازك أكثر أماناً.&lt;/p&gt;</span>
+<span class="sh">&lt;div class="pills"&gt;&lt;span class="pill r"&gt;$nRisk خطر&lt;/span&gt;&lt;span class="pill w"&gt;$nWarn تنبيه&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span class="sh">&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class="lvl"&gt;&lt;/th&gt;&lt;th&gt;البند&lt;/th&gt;&lt;th&gt;التفصيل&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span>
+<span class="sh">$rowsHtml</span>
+<span class="sh">&lt;/tbody&gt;&lt;/table&gt;</span>
+<span class="sh">&lt;p class="foot"&gt;هذا التقرير للكشف والتوعية؛ لا يحذف ولا يغيّر شيئاً. يُكمل مضاد الفيروسات ولا يحلّ محلّه.&lt;/p&gt;</span>
+<span class="sh">&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</span>
+<span class="sh">"@</span>
+
+<span class="nv">$html</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-FilePath</span> <span class="nv">$ReportPath</span> <span class="n">-Encoding</span> <span class="n">UTF8</span>
+<span class="nb">Write-Host</span> <span class="s2">"  اكتمل الفحص. النتيجة: $score/100 ($verdict)"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="nb">Write-Host</span> <span class="s2">"  التقرير: $ReportPath</span><span class="se">`n</span><span class="s2">"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="nb">Start-Process</span> <span class="nv">$ReportPath</span>
+</pre></div>
+</div>
+  </figure>
+  <p class="l-note">آمن تماماً: قراءة فقط — لا يحذف ولا يغيّر شيئاً. يُكمل مضاد الفيروسات ولا يحلّ محلّه.</p>
+</section>
+<section class="lesson" id="s02">
+  <div class="l-head"><span class="l-num">02</span><div><h2>🧹 محرِّر المساحة الذكي</h2><p class="l-tag">يحرّر مساحة القرص بأمان ويكشف أكبر الملفات الملتهمة له، مع معاينة قبل الحذف.</p></div></div>
+  <ul class="l-feats"><li>الملفات المؤقتة، ذاكرة تحديثات ويندوز، سلّة المهملات</li><li>ذاكرة المتصفحات المؤقتة، المصغّرات، Prefetch، تقارير الأخطاء</li><li>يعرض المساحة الحرّة قبل/بعد</li><li>يسرد أكبر الملفات في مجلدك لتحذفها يدوياً</li></ul>
+  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Clear-DiskSpace.ps1               # معاينة فقط (لا يحذف)
+.\Clear-DiskSpace.ps1 -Apply        # تنظيف فعلي</code></pre></div>
+  <figure class="code">
+    <figcaption><span class="fname">Clear-DiskSpace.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Clear-DiskSpace.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">  محرِّر المساحة الذكي  —  Smart Disk Space Reclaimer</span>
+<span class="cm">  by Mohamed Bouhaj / BOUHAJ TECH</span>
+
+<span class="cm">  ماذا يفعل؟</span>
+<span class="cm">    يحرّر مساحة القرص بأمان: الملفات المؤقتة، ذاكرة تحديثات ويندوز، سلّة</span>
+<span class="cm">    المهملات، ذاكرة المتصفحات المؤقتة، المصغّرات، سجلّات الأخطاء، وملفات</span>
+<span class="cm">    Prefetch. يعرض المساحة قبل/بعد، ويكشف أكبر الملفات الملتهمة للقرص.</span>
+
+<span class="cm">  الأمان أولاً:</span>
+<span class="cm">    يعمل افتراضياً في وضع المعاينة (لا يحذف شيئاً، يُريك فقط ما سيُحرَّر).</span>
+<span class="cm">    للحذف الفعلي أضِف  -Apply :</span>
+<span class="cm">      .\Clear-DiskSpace.ps1            # معاينة فقط</span>
+<span class="cm">      .\Clear-DiskSpace.ps1 -Apply     # تنظيف فعلي (يُفضّل كمسؤول)</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">#&gt;</span>
+
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[switch]</span><span class="nv">$Apply</span><span class="p">,</span>                       <span class="c"># بدونه: معاينة فقط</span>
+    <span class="no">[int]</span><span class="nv">$TopFiles</span> <span class="p">=</span> <span class="n">15</span>                   <span class="c"># كم ملفاً كبيراً يُعرض</span>
+<span class="p">)</span>
+
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+<span class="nv">$mode</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'تنظيف فعلي'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'معاينة فقط (أضِف -Apply للحذف)'</span> <span class="p">}</span>
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  محرِّر المساحة — الوضع: $mode"</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
+
+<span class="k">function</span> <span class="nb">Get-FreeGB</span><span class="p">(</span><span class="nv">$drive</span> <span class="p">=</span> <span class="s1">'C'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nb">Get-PSDrive</span> <span class="nv">$drive</span><span class="p">).</span><span class="n">Free</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">2</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-FreeGB</span>
+
+<span class="c"># أهداف التنظيف: اسم + مسار + نمط</span>
+<span class="nv">$targets</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'ملفات المستخدم المؤقتة'</span><span class="p">;</span>      <span class="n">Path</span><span class="p">=</span><span class="nv">$env:TEMP</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'ملفات ويندوز المؤقتة'</span><span class="p">;</span>         <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:WINDIR\Temp"</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'ذاكرة تحديثات ويندوز'</span><span class="p">;</span>          <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:WINDIR\SoftwareDistribution\Download"</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'Prefetch'</span><span class="p">;</span>                     <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:WINDIR\Prefetch"</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'تقارير الأخطاء'</span><span class="p">;</span>                <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:ProgramData\Microsoft\Windows\WER"</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'مصغّرات الصور'</span><span class="p">;</span>                 <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:LOCALAPPDATA\Microsoft\Windows\Explorer"</span><span class="p">;</span> <span class="k">Filter</span><span class="p">=</span><span class="s1">'thumbcache_*.db'</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'ذاكرة Chrome المؤقتة'</span><span class="p">;</span>          <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cache"</span> <span class="p">},</span>
+    <span class="p">@{</span> <span class="n">Name</span><span class="p">=</span><span class="s1">'ذاكرة Edge المؤقتة'</span><span class="p">;</span>            <span class="n">Path</span><span class="p">=</span><span class="s2">"$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cache"</span> <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Get-SizeMB</span><span class="p">(</span><span class="nv">$path</span><span class="p">,</span> <span class="nv">$filter</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$path</span><span class="p">))</span> <span class="p">{</span> <span class="k">return</span> <span class="n">0</span> <span class="p">}</span>
+    <span class="nv">$items</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$filter</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="nv">$path</span> <span class="n">-Filter</span> <span class="nv">$filter</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="p">}</span>
+             <span class="k">else</span>         <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="nv">$path</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="p">}</span>
+    <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nv">$items</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">Length</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span><span class="p">)</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nv">$report</span> <span class="p">=</span> <span class="p">@()</span>
+<span class="nv">$totalMB</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$t</span> <span class="k">in</span> <span class="nv">$targets</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$mb</span> <span class="p">=</span> <span class="nb">Get-SizeMB</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Path</span> <span class="nv">$t</span><span class="p">.</span><span class="k">Filter</span>
+    <span class="nv">$totalMB</span> <span class="p">+=</span> <span class="nv">$mb</span>
+    <span class="nv">$status</span> <span class="p">=</span> <span class="s1">'محسوب'</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span> <span class="o">-and</span> <span class="nv">$mb</span> <span class="o">-gt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$t</span><span class="p">.</span><span class="k">Filter</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Path</span> <span class="n">-Filter</span> <span class="nv">$t</span><span class="p">.</span><span class="k">Filter</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-Force</span> <span class="n">-Recurse</span> <span class="p">}</span>
+            <span class="k">else</span>           <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Path</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-Force</span> <span class="n">-Recurse</span> <span class="p">}</span>
+            <span class="nv">$status</span> <span class="p">=</span> <span class="s1">'نُظِّف'</span>
+        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$status</span> <span class="p">=</span> <span class="s1">'جزئي (ملفات قيد الاستخدام)'</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$report</span> <span class="p">+=</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="s1">'الهدف'</span><span class="p">=</span><span class="nv">$t</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="s1">'ميغابايت'</span><span class="p">=</span><span class="nv">$mb</span><span class="p">;</span> <span class="s1">'الحالة'</span><span class="p">=</span><span class="nv">$status</span> <span class="p">}</span>
+    <span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"  {0,-32} {1,8} MB  {2}"</span> <span class="o">-f</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Name</span><span class="p">,</span> <span class="nv">$mb</span><span class="p">,</span> <span class="nv">$status</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c"># سلّة المهملات</span>
+<span class="nv">$recycleMB</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$shell</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">-ComObject</span> <span class="n">Shell</span><span class="p">.</span><span class="n">Application</span>
+    <span class="nv">$bin</span> <span class="p">=</span> <span class="nv">$shell</span><span class="p">.</span><span class="n">Namespace</span><span class="p">(</span><span class="n">0xA</span><span class="p">)</span>
+    <span class="nv">$recycleMB</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nv">$bin</span><span class="p">.</span><span class="n">Items</span><span class="p">()</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Size</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span><span class="p">)</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+    <span class="nv">$totalMB</span> <span class="p">+=</span> <span class="nv">$recycleMB</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span> <span class="o">-and</span> <span class="nv">$recycleMB</span> <span class="o">-gt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Clear-RecycleBin</span> <span class="n">-Force</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">}</span>
+    <span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"  {0,-32} {1,8} MB  {2}"</span> <span class="o">-f</span> <span class="s1">'سلّة المهملات'</span><span class="p">,</span> <span class="nv">$recycleMB</span><span class="p">,</span> <span class="p">$(</span><span class="k">if</span><span class="p">(</span><span class="nv">$Apply</span><span class="p">){</span><span class="s1">'أُفرِغت'</span><span class="p">}</span><span class="k">else</span><span class="p">{</span><span class="s1">'محسوب'</span><span class="p">}))</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{}</span>
+
+<span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"</span><span class="se">`n</span><span class="s2">  الإجمالي القابل للتحرير: {0} MB (~{1} GB)"</span> <span class="o">-f</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$totalMB</span><span class="p">,</span><span class="n">1</span><span class="p">),</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$totalMB</span><span class="p">/</span><span class="n">1024</span><span class="p">,</span><span class="n">2</span><span class="p">))</span> <span class="n">-ForegroundColor</span> <span class="n">Yellow</span>
+
+<span class="c"># أكبر الملفات في مجلد المستخدم (لتحذفها يدوياً إن شئت)</span>
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  أكبر $TopFiles ملفاً في مجلدك الشخصي:"</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
+<span class="nb">Get-ChildItem</span> <span class="nv">$env:USERPROFILE</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-Force</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">Length</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="nv">$TopFiles</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"  {0,8:N0} MB   {1}"</span> <span class="o">-f</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Length</span><span class="p">/</span><span class="n">1MB</span><span class="p">),</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$after</span> <span class="p">=</span> <span class="nb">Get-FreeGB</span>
+    <span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"</span><span class="se">`n</span><span class="s2">  المساحة الحرّة: قبل {0} GB ← بعد {1} GB  (+{2} GB)"</span> <span class="o">-f</span> <span class="p">`</span>
+        <span class="nv">$before</span><span class="p">,</span> <span class="nv">$after</span><span class="p">,</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$after</span><span class="p">-</span><span class="nv">$before</span><span class="p">,</span><span class="n">2</span><span class="p">))</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  هذه معاينة. لتنفيذ التنظيف فعلياً شغّل:  .\Clear-DiskSpace.ps1 -Apply"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="p">}</span>
+<span class="nb">Write-Host</span> <span class="s2">""</span>
+</pre></div>
+</div>
+  </figure>
+  <p class="l-note">الأمان أولاً: يعمل افتراضياً في وضع المعاينة؛ لا يحذف شيئاً إلا مع -Apply.</p>
+</section>
+<section class="lesson" id="s03">
+  <div class="l-head"><span class="l-num">03</span><div><h2>⚙️ مُثبِّت ومُحدِّث البرامج التلقائي</h2><p class="l-tag">روح الأتمتة: يثبّت برامجك دفعةً واحدة، ويحدّث كل شيء بأمر واحد، ويجدول التحديث أسبوعياً.</p></div></div>
+  <ul class="l-feats"><li>تثبيت قائمة برامجك المفضّلة عبر winget دفعةً واحدة</li><li>تحديث كل البرامج المثبّتة بأمر واحد</li><li>إنشاء مهمّة مجدولة تحدّث كل شيء تلقائياً كل أسبوع</li><li>سجلّ كامل بكل ما جرى</li></ul>
+  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Invoke-AppAutomation.ps1          # يحدّث كل البرامج
+.\Invoke-AppAutomation.ps1 -Install # يثبّت القائمة
+.\Invoke-AppAutomation.ps1 -Schedule# يجدول تحديثاً أسبوعياً</code></pre></div>
+  <figure class="code">
+    <figcaption><span class="fname">Invoke-AppAutomation.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-AppAutomation.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">  مُثبِّت ومُحدِّث البرامج التلقائي  —  App Setup &amp; Auto-Updater</span>
+<span class="cm">  by Mohamed Bouhaj / BOUHAJ TECH</span>
+
+<span class="cm">  ماذا يفعل؟ (روح الأتمتة)</span>
+<span class="cm">    1) يثبّت قائمة برامجك المفضّلة دفعةً واحدة عبر winget (مدير حزم ويندوز).</span>
+<span class="cm">    2) يحدّث كل البرامج المثبّتة على جهازك بأمر واحد.</span>
+<span class="cm">    3) (اختياري) يُنشئ مهمّة مجدولة تحدّث كل شيء أسبوعياً تلقائياً.</span>
+
+<span class="cm">    جهاز جديد؟ شغّله مرة فيُجهّز كل أدواتك. كل أسبوع؟ يبقى كل شيء محدَّثاً وحده.</span>
+
+<span class="cm">  الاستعمال:</span>
+<span class="cm">    .\Invoke-AppAutomation.ps1                 # يحدّث كل البرامج المثبّتة</span>
+<span class="cm">    .\Invoke-AppAutomation.ps1 -Install        # يثبّت قائمة $Apps أدناه</span>
+<span class="cm">    .\Invoke-AppAutomation.ps1 -Schedule       # يجدول تحديثاً أسبوعياً تلقائياً</span>
+
+<span class="cm">  المتطلبات: ويندوز 10/11 (winget مدمج). عدّل قائمة $Apps كما تشاء.</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">#&gt;</span>
+
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[switch]</span><span class="nv">$Install</span><span class="p">,</span>          <span class="c"># ثبّت قائمة البرامج</span>
+    <span class="no">[switch]</span><span class="nv">$Schedule</span><span class="p">,</span>         <span class="c"># اجدول تحديثاً أسبوعياً</span>
+    <span class="no">[switch]</span><span class="nv">$Quiet</span>             <span class="c"># بلا إيقاف انتظار</span>
+<span class="p">)</span>
+
+<span class="c"># ---- عدّل قائمتك هنا: معرّفات winget (اعرف المعرّف عبر: winget search اسم) ----</span>
+<span class="nv">$Apps</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="s1">'Google.Chrome'</span><span class="p">,</span>
+    <span class="s1">'Mozilla.Firefox'</span><span class="p">,</span>
+    <span class="s1">'7zip.7zip'</span><span class="p">,</span>
+    <span class="s1">'VideoLAN.VLC'</span><span class="p">,</span>
+    <span class="s1">'Notepad++.Notepad++'</span><span class="p">,</span>
+    <span class="s1">'Microsoft.VisualStudioCode'</span><span class="p">,</span>
+    <span class="s1">'Git.Git'</span><span class="p">,</span>
+    <span class="s1">'Python.Python.3.12'</span><span class="p">,</span>
+    <span class="s1">'Microsoft.PowerToys'</span>
+<span class="p">)</span>
+
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">'Stop'</span>
+<span class="nv">$log</span> <span class="p">=</span> <span class="s2">"$env:USERPROFILE\Desktop\AppAutomation_</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">yyyyMMdd</span><span class="p">)</span><span class="s2">.log"</span>
+
+<span class="k">function</span> <span class="nb">Write-Log</span><span class="p">(</span><span class="nv">$msg</span><span class="p">,</span> <span class="nv">$color</span> <span class="p">=</span> <span class="s1">'Gray'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s2">"[{0}] {1}"</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'HH:mm:ss'</span><span class="p">),</span> <span class="nv">$msg</span>
+    <span class="nb">Write-Host</span> <span class="s2">"  $line"</span> <span class="n">-ForegroundColor</span> <span class="nv">$color</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$log</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+
+<span class="c"># تأكّد من وجود winget</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Get-Command</span> <span class="n">winget</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Write-Host</span> <span class="s2">"  winget غير متوفّر. ثبّت 'App Installer' من متجر Microsoft ثم أعِد المحاولة."</span> <span class="n">-ForegroundColor</span> <span class="n">Red</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  مُثبِّت ومُحدِّث البرامج التلقائي"</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
+<span class="nb">Write-Log</span> <span class="s2">"بدء العملية. السجلّ: $log"</span>
+
+<span class="c"># 1) تثبيت القائمة</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Install</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="s2">"تثبيت </span><span class="p">$(</span><span class="nv">$Apps</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> برنامجاً..."</span> <span class="s1">'Yellow'</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$id</span> <span class="k">in</span> <span class="nv">$Apps</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c"># هل هو مثبّت أصلاً؟</span>
+        <span class="nv">$exists</span> <span class="p">=</span> <span class="p">(</span><span class="n">winget</span> <span class="n">list</span> <span class="p">-</span><span class="n">-id</span> <span class="nv">$id</span> <span class="n">-e</span><span class="p">)</span> <span class="n">2</span><span class="p">&gt;</span><span class="nv">$null</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="nv">$id</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$exists</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Log</span> <span class="s2">"موجود مسبقاً: $id"</span> <span class="s1">'DarkGray'</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+        <span class="nb">Write-Log</span> <span class="s2">"تثبيت: $id"</span> <span class="s1">'White'</span>
+        <span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="nv">$id</span> <span class="n">-e</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-accept-package-agreements</span> <span class="p">-</span><span class="n">-accept-source-agreements</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Log</span> <span class="s2">"تمّ: $id"</span> <span class="s1">'Green'</span> <span class="p">}</span>
+        <span class="k">else</span>                     <span class="p">{</span> <span class="nb">Write-Log</span> <span class="s2">"تعذّر: $id (رمز $LASTEXITCODE)"</span> <span class="s1">'Red'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># 2) تحديث كل البرامج المثبّتة</span>
+<span class="nb">Write-Log</span> <span class="s2">"فحص التحديثات المتاحة لكل البرامج..."</span> <span class="s1">'Yellow'</span>
+<span class="n">winget</span> <span class="n">upgrade</span> <span class="p">-</span><span class="n">-all</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-accept-package-agreements</span> <span class="p">-</span><span class="n">-accept-source-agreements</span> <span class="p">-</span><span class="n">-include-unknown</span>
+<span class="nb">Write-Log</span> <span class="s2">"اكتمل التحديث."</span> <span class="s1">'Green'</span>
+
+<span class="c"># 3) جدولة تحديث أسبوعي تلقائي</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Schedule</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$isAdmin</span> <span class="p">=</span> <span class="p">(</span><span class="no">[Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]</span><span class="p">::</span><span class="n">GetCurrent</span><span class="p">()</span>
+        <span class="p">).</span><span class="n">IsInRole</span><span class="p">(</span><span class="no">[Security.Principal.WindowsBuiltinRole]</span><span class="p">::</span><span class="n">Administrator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$isAdmin</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Log</span> <span class="s2">"الجدولة تتطلّب تشغيلاً كمسؤول."</span> <span class="s1">'Red'</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+
+    <span class="nv">$taskName</span> <span class="p">=</span> <span class="s1">'BouhajTech-WeeklyAppUpdate'</span>
+    <span class="nv">$action</span>   <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s1">'powershell.exe'</span> <span class="p">`</span>
+                 <span class="n">-Argument</span> <span class="s1">'-NoProfile -WindowStyle Hidden -Command "winget upgrade --all --silent --accept-package-agreements --accept-source-agreements --include-unknown"'</span>
+    <span class="nv">$trigger</span>  <span class="p">=</span> <span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Weekly</span> <span class="n">-DaysOfWeek</span> <span class="n">Sunday</span> <span class="n">-At</span> <span class="n">11am</span>
+    <span class="nv">$settings</span> <span class="p">=</span> <span class="nb">New-ScheduledTaskSettingsSet</span> <span class="n">-StartWhenAvailable</span> <span class="n">-RunOnlyIfNetworkAvailable</span>
+    <span class="nb">Register-ScheduledTask</span> <span class="n">-TaskName</span> <span class="nv">$taskName</span> <span class="n">-Action</span> <span class="nv">$action</span> <span class="n">-Trigger</span> <span class="nv">$trigger</span> <span class="p">`</span>
+        <span class="n">-Settings</span> <span class="nv">$settings</span> <span class="n">-Description</span> <span class="s1">'تحديث أسبوعي تلقائي لكل البرامج عبر winget'</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">Write-Log</span> <span class="s2">"تمّت الجدولة: تحديث كل أحد 11 صباحاً. (اسم المهمة: $taskName)"</span> <span class="s1">'Green'</span>
+<span class="p">}</span>
+
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  انتهى. راجع السجلّ: $log"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$Quiet</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Host</span> <span class="s2">"  اضغط Enter للخروج..."</span><span class="p">;</span> <span class="no">[void]</span><span class="p">(</span><span class="nb">Read-Host</span><span class="p">)</span> <span class="p">}</span>
+</pre></div>
+</div>
+  </figure>
+  <p class="l-note">ويندوز 10/11 (winget مدمج). عدّل قائمة $Apps داخل السكربت كما تشاء.</p>
+</section>
+
+<p class="foot">مادة تعليمية مجانية من محمد بوهاج. استخدمها على أجهزتك ومسؤوليتك. <a href="/academy/">العودة إلى الأكاديمية</a> · <a href="/contact.html">تواصل</a></p>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.closest('figure').querySelector('pre').innerText;
+      var done = function(){ btn.textContent='✓ نُسخ'; btn.classList.add('done'); setTimeout(function(){btn.textContent='نسخ';btn.classList.remove('done');},1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done).catch(function(){fallback(code,done);}); }
+      else fallback(code,done);
+    });
+  });
+  function fallback(text,done){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
+})();
+</script>
+<script src="/assets/greet.js" defer></script>
+</body></html>
