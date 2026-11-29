@@ -8,17 +8,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سكريبتات وأتمتة مجانية | الفصل الأول: PowerShell - BOUHAJ TECH</title>
-<meta name="description" content="دورة مجانية في السكريبتات والأتمتة. الفصل الأول PowerShell: ماسح أمني وصيّاد تهديدات، محرِّر مساحة ذكي، ومُثبِّت ومُحدِّث برامج تلقائي — بكتل كود ملوّنة قابلة للنسخ والتنزيل.">
+<meta name="description" content="دورة مجانية في السكريبتات والأتمتة. الفصل الأول PowerShell: ماسح أمني، محرِّر مساحة، مُثبِّت ومُحدِّث برامج، ومنظِّم سطح المكتب — بكتل كود ملوّنة قابلة للنسخ والتنزيل، بالعربية والإنجليزية والفرنسية.">
 <link rel="canonical" href="https://go.bouhaj.com/academy/scripts-automation/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="article"><meta property="og:title" content="سكريبتات وأتمتة مجانية | PowerShell"><meta property="og:description" content="ثلاثة سكريبتات PowerShell قوية: تأمين، تنظيف، وأتمتة — جاهزة للنسخ والتنزيل."><meta property="og:url" content="https://go.bouhaj.com/academy/scripts-automation/"><meta name="theme-color" content="#070c14">
+<meta property="og:type" content="article"><meta property="og:title" content="سكريبتات وأتمتة مجانية | PowerShell"><meta property="og:description" content="أربعة سكريبتات PowerShell قوية: تأمين، تنظيف، أتمتة، وتنظيم — جاهزة للنسخ والتنزيل."><meta property="og:url" content="https://go.bouhaj.com/academy/scripts-automation/"><meta name="theme-color" content="#070c14">
 <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5006130101466731" crossorigin="anonymous"></script>
 <style>
-:root{color-scheme:dark;--bg:#070c14;--panel:#0e1626;--panel2:#111c30;--line:#22314d;--ink:#eaf1fb;--mut:#92a3bd;--accent:#38bdf8;--accent2:#7c5cff;--gold:#ffd76a;--code:#0b1220}
+:root{color-scheme:dark;--bg:#070c14;--panel:#0e1626;--line:#22314d;--ink:#eaf1fb;--mut:#92a3bd;--accent:#38bdf8;--accent2:#7c5cff;--gold:#ffd76a;--code:#0b1220}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13203a,transparent 46%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9}
 .wrap{width:min(920px,calc(100% - 28px));margin:auto;padding:18px 0 70px}
 a{color:var(--accent)}
@@ -26,34 +26,41 @@ a{color:var(--accent)}
 .brand{font:800 14px "JetBrains Mono";color:var(--accent);text-decoration:none;direction:ltr}
 .back{color:#cfe0f5;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12px}
 .hero{padding:46px 8px 8px;text-align:center}
-.pill{color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:11px "JetBrains Mono";direction:ltr;display:inline-block}
+.pill{color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:11px "JetBrains Mono";direction:ltr;display:inline-flex;align-items:center;gap:6px}
+.pill svg{width:13px;height:13px}
 .hero h1{font-size:clamp(28px,6vw,46px);line-height:1.3;margin:15px 0 8px}
-.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:680px;color:var(--mut);margin:auto}
 .meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;color:#b6c8e0;font-size:12px;margin-top:14px}
 .meta span{border:1px solid var(--line);border-radius:99px;padding:3px 11px}
 .toc{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
-.toc a{text-decoration:none;color:#d6e4f7;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;font-size:13px}
+.toc a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#d6e4f7;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;font-size:13px}
 .toc a:hover{border-color:var(--accent)}
+.toc a svg{width:16px;height:16px;color:var(--accent);flex:none}
 .lesson{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0}
 .l-head{display:flex;gap:14px;align-items:flex-start}
 .l-num{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:800 18px "JetBrains Mono";background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04121f}
-.l-head h2{margin:2px 0 6px;font-size:21px}
+.l-head h2{margin:2px 0 6px;font-size:21px;display:flex;align-items:center;gap:9px}
+.l-ico{width:24px;height:24px;color:var(--accent);flex:none}
 .l-tag{margin:0;color:var(--mut);font-size:14.5px}
 .l-feats{margin:16px 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .l-feats li{position:relative;padding-inline-start:22px;font-size:13.5px;color:#cfdcef}
-.l-feats li::before{content:"▸";position:absolute;inset-inline-start:0;color:var(--accent)}
+.l-feats li::before{content:"";position:absolute;inset-inline-start:3px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
 .run{margin:14px 0}
 .run-h{display:inline-block;font:700 11px "JetBrains Mono";color:var(--gold);margin-bottom:6px}
-.run-pre{margin:0;background:#0a1322;border:1px dashed var(--line);border-radius:11px;padding:11px 13px;overflow:auto}
-.run-pre code{font:500 13px/1.8 "JetBrains Mono";color:#ffe9a8;background:none}
+.run-lines{display:grid;gap:5px}
+.run-line{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:#0a1322;border:1px dashed var(--line);border-radius:11px;padding:9px 13px;overflow:auto}
+.run-cmd{font:500 13px "JetBrains Mono";color:#ffe9a8;white-space:pre}
+.run-c{color:#8fb0cf;font-size:12.5px;font-family:"JetBrains Mono"}
 figure.code{margin:16px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
 figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d1626;border-bottom:1px solid var(--line);padding:9px 13px}
 .fname{font:700 12px "JetBrains Mono";color:#9fd0ff;direction:ltr}
 .cbtns{display:flex;gap:8px}
-.cbtns .dl,.cbtns .copy{font:600 12px "IBM Plex Sans Arabic";border:1px solid var(--line);background:#132037;color:#dce9fb;border-radius:9px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.cbtns .dl,.cbtns .copy{display:inline-flex;align-items:center;gap:6px;font:600 12px "IBM Plex Sans Arabic";border:1px solid var(--line);background:#132037;color:#dce9fb;border-radius:9px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.cbtns svg{width:14px;height:14px;flex:none}
 .cbtns .copy:hover,.cbtns .dl:hover{border-color:var(--accent)}
 .cbtns .copy.done{background:#123a2a;border-color:#2a7;color:#7df0b8}
+.cbtns .copy.done::after{content:" ✓"}
 figure.code .code-scroll{max-height:480px;overflow:auto}
 figure.code .pyhl{margin:0;background:transparent}
 figure.code .pyhl pre{margin:0;padding:16px;font:400 12.5px/1.75 "JetBrains Mono";background:transparent!important;white-space:pre;border:0}
@@ -143,31 +150,38 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .pyhl .vm { color: #E06C75 } /* Name.Variable.Magic */
 .pyhl .il { color: #D19A66 } /* Literal.Number.Integer.Long */
 .l-note{margin:6px 0 0;font-size:13px;color:#ffd9b0;border-inline-start:3px solid var(--gold);padding-inline-start:12px;background:#1a150a;border-radius:0 10px 10px 0;padding-block:8px}
-.intro-note{margin:22px 0;padding:14px 17px;border:1px solid #2a4a6b;background:#0c1a2b;border-radius:13px;color:#cfe4fb;font-size:13.5px}
+.intro-note{margin:22px 0;padding:15px 17px;border:1px solid #2a4a6b;background:#0c1a2b;border-radius:13px;color:#cfe4fb;font-size:13.5px}
+.intro-note p{margin:0 0 7px}
+.intro-note code{display:inline-block;direction:ltr;font:600 12.5px "JetBrains Mono";color:#ffe9a8;background:#0a1322;border:1px solid var(--line);border-radius:7px;padding:3px 9px;margin-top:3px}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:34px}
+.site-language-picker{margin-inline-start:auto}
 ::-webkit-scrollbar{height:9px;width:9px}::-webkit-scrollbar-thumb{background:#28405f;border-radius:9px}
 @media(max-width:620px){.l-feats{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><a class="brand" href="/">BOUHAJ_TECH</a><nav><a class="back" href="/academy/">← الأكاديمية</a></nav></header>
+<header class="top"><a class="brand" href="/">BOUHAJ_TECH</a><nav><a class="back" href="/academy/">العودة إلى الأكاديمية</a></nav></header>
 
 <section class="hero">
-  <span class="pill">COURSE · FREE</span>
-  <h1>سكريبتات وأتمتة <span>مجانية</span></h1>
-  <p>دورة عملية تتعلّم فيها كتابة سكريبتات حقيقية تحلّ مشاكل يومية. نبدأ بأقوى أدوات ويندوز: <b>PowerShell</b>.</p>
-  <div class="meta"><span>الفصل الأول · PowerShell</span><span>٣ سكريبتات جاهزة</span><span>انسخ أو نزّل</span><span>Windows 10/11</span></div>
+  <span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 13h5l-1 9 8-12h-5z"/></svg> COURSE · FREE</span>
+  <h1><span>سكريبتات وأتمتة</span> <span class="grad">مجانية</span></h1>
+  <p>دورة عملية تتعلّم فيها كتابة سكريبتات حقيقية تحلّ مشاكل يومية. نبدأ بأقوى أدوات ويندوز: PowerShell.</p>
+  <div class="meta"><span>الفصل الأول · PowerShell</span><span>٤ سكريبتات جاهزة</span><span>انسخ أو نزّل</span><span>Windows 10/11</span></div>
 </section>
 
-<div class="intro-note">كل كتلة أدناه كاملة وجاهزة: اضغط <b>نسخ</b> للصقها في ملف <code>.ps1</code>، أو <b>تنزيل</b> لحفظها مباشرة. إن منعك ويندوز أول مرة، شغّل في PowerShell: <code dir="ltr">Set-ExecutionPolicy -Scope Process RemoteSigned</code></div>
+<div class="intro-note">
+  <p>كل كتلة أدناه كاملة وجاهزة: اضغط «نسخ» للصقها في ملف ‎.ps1، أو «تنزيل» لحفظها مباشرة.</p>
+  <p>إن منعك ويندوز أول مرة، شغّل هذا في PowerShell:</p>
+  <code dir="ltr">Set-ExecutionPolicy -Scope Process RemoteSigned</code>
+</div>
 
-<nav class="toc"><a href="#s01">🛡️ الماسح الأمني وصيّاد التهديدات</a><a href="#s02">🧹 محرِّر المساحة الذكي</a><a href="#s03">⚙️ مُثبِّت ومُحدِّث البرامج التلقائي</a></nav>
+<nav class="toc"><a href="#s01"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.7-3.4 7.8-8 9-4.6-1.2-8-4.3-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>الماسح الأمني وصيّاد التهديدات</span></a><a href="#s02"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.1L18 8.8l-4.3 1.7L12 15l-1.7-4.5L6 8.8l4.3-1.7z"/><circle cx="18.5" cy="16.5" r="1.2"/><circle cx="5.5" cy="15.5" r="1"/></svg><span>محرِّر المساحة الذكي</span></a><a href="#s03"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg><span>مُثبِّت ومُحدِّث البرامج التلقائي</span></a><a href="#s04"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h3.3l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>منظِّم سطح المكتب والملفات</span></a></nav>
 
 <section class="lesson" id="s01">
-  <div class="l-head"><span class="l-num">01</span><div><h2>🛡️ الماسح الأمني وصيّاد التهديدات</h2><p class="l-tag">«أشعّة سينية» لجهازك: يفحص عشرات نقاط الأمان ويمنحك تقرير HTML بدرجة خطورة لكل بند.</p></div></div>
+  <div class="l-head"><span class="l-num">01</span><div><h2><svg class="l-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.7-3.4 7.8-8 9-4.6-1.2-8-4.3-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>الماسح الأمني وصيّاد التهديدات</span></h2><p class="l-tag">«أشعّة سينية» لجهازك: يفحص عشرات نقاط الأمان ويمنحك تقرير HTML بدرجة خطورة لكل بند.</p></div></div>
   <ul class="l-feats"><li>حالة Defender والحماية اللحظية وعمر التعريفات</li><li>الجدار الناري، حسابات المدراء، حساب الضيف</li><li>برامج الإقلاع المشبوهة، المنافذ المفتوحة، ملف hosts</li><li>RDP وSMBv1 ومحاولات الدخول الفاشلة</li></ul>
-  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Invoke-SecurityAudit.ps1          # فحص كامل (يُفضّل كمسؤول)</code></pre></div>
+  <div class="run"><span class="run-h">التشغيل</span><div class="run-lines"><div class="run-line" dir="ltr"><code class="run-cmd">.\Invoke-SecurityAudit.ps1</code><span class="run-c"># <span>فحص كامل (يُفضّل كمسؤول)</span></span></div></div></div>
   <figure class="code">
-    <figcaption><span class="fname">Invoke-SecurityAudit.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-SecurityAudit.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <figcaption><span class="fname">Invoke-SecurityAudit.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-SecurityAudit.ps1" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span>تنزيل</span></a><button class="copy" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>نسخ</span></button></span></figcaption>
     <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
 <span class="cm">===============================================================================</span>
 <span class="cm">  الماسح الأمني وصيّاد التهديدات  —  Security Audit &amp; Threat Hunter</span>
@@ -367,12 +381,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <p class="l-note">آمن تماماً: قراءة فقط — لا يحذف ولا يغيّر شيئاً. يُكمل مضاد الفيروسات ولا يحلّ محلّه.</p>
 </section>
 <section class="lesson" id="s02">
-  <div class="l-head"><span class="l-num">02</span><div><h2>🧹 محرِّر المساحة الذكي</h2><p class="l-tag">يحرّر مساحة القرص بأمان ويكشف أكبر الملفات الملتهمة له، مع معاينة قبل الحذف.</p></div></div>
-  <ul class="l-feats"><li>الملفات المؤقتة، ذاكرة تحديثات ويندوز، سلّة المهملات</li><li>ذاكرة المتصفحات المؤقتة، المصغّرات، Prefetch، تقارير الأخطاء</li><li>يعرض المساحة الحرّة قبل/بعد</li><li>يسرد أكبر الملفات في مجلدك لتحذفها يدوياً</li></ul>
-  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Clear-DiskSpace.ps1               # معاينة فقط (لا يحذف)
-.\Clear-DiskSpace.ps1 -Apply        # تنظيف فعلي</code></pre></div>
+  <div class="l-head"><span class="l-num">02</span><div><h2><svg class="l-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.1L18 8.8l-4.3 1.7L12 15l-1.7-4.5L6 8.8l4.3-1.7z"/><circle cx="18.5" cy="16.5" r="1.2"/><circle cx="5.5" cy="15.5" r="1"/></svg><span>محرِّر المساحة الذكي</span></h2><p class="l-tag">يحرّر مساحة القرص بأمان ويكشف أكبر الملفات الملتهمة له، مع معاينة قبل الحذف.</p></div></div>
+  <ul class="l-feats"><li>الملفات المؤقتة، ذاكرة تحديثات ويندوز، سلّة المهملات</li><li>ذاكرة المتصفحات المؤقتة، المصغّرات، Prefetch، تقارير الأخطاء</li><li>يعرض المساحة الحرّة قبل وبعد</li><li>يسرد أكبر الملفات في مجلدك لتحذفها يدوياً</li></ul>
+  <div class="run"><span class="run-h">التشغيل</span><div class="run-lines"><div class="run-line" dir="ltr"><code class="run-cmd">.\Clear-DiskSpace.ps1</code><span class="run-c"># <span>معاينة فقط (لا يحذف)</span></span></div><div class="run-line" dir="ltr"><code class="run-cmd">.\Clear-DiskSpace.ps1 -Apply</code><span class="run-c"># <span>تنظيف فعلي</span></span></div></div></div>
   <figure class="code">
-    <figcaption><span class="fname">Clear-DiskSpace.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Clear-DiskSpace.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <figcaption><span class="fname">Clear-DiskSpace.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Clear-DiskSpace.ps1" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span>تنزيل</span></a><button class="copy" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>نسخ</span></button></span></figcaption>
     <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
 <span class="cm">===============================================================================</span>
 <span class="cm">  محرِّر المساحة الذكي  —  Smart Disk Space Reclaimer</span>
@@ -475,13 +488,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <p class="l-note">الأمان أولاً: يعمل افتراضياً في وضع المعاينة؛ لا يحذف شيئاً إلا مع -Apply.</p>
 </section>
 <section class="lesson" id="s03">
-  <div class="l-head"><span class="l-num">03</span><div><h2>⚙️ مُثبِّت ومُحدِّث البرامج التلقائي</h2><p class="l-tag">روح الأتمتة: يثبّت برامجك دفعةً واحدة، ويحدّث كل شيء بأمر واحد، ويجدول التحديث أسبوعياً.</p></div></div>
+  <div class="l-head"><span class="l-num">03</span><div><h2><svg class="l-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg><span>مُثبِّت ومُحدِّث البرامج التلقائي</span></h2><p class="l-tag">روح الأتمتة: يثبّت برامجك دفعةً واحدة، ويحدّث كل شيء بأمر واحد، ويجدول التحديث أسبوعياً.</p></div></div>
   <ul class="l-feats"><li>تثبيت قائمة برامجك المفضّلة عبر winget دفعةً واحدة</li><li>تحديث كل البرامج المثبّتة بأمر واحد</li><li>إنشاء مهمّة مجدولة تحدّث كل شيء تلقائياً كل أسبوع</li><li>سجلّ كامل بكل ما جرى</li></ul>
-  <div class="run"><span class="run-h">التشغيل</span><pre class="run-pre" dir="ltr"><code>.\Invoke-AppAutomation.ps1          # يحدّث كل البرامج
-.\Invoke-AppAutomation.ps1 -Install # يثبّت القائمة
-.\Invoke-AppAutomation.ps1 -Schedule# يجدول تحديثاً أسبوعياً</code></pre></div>
+  <div class="run"><span class="run-h">التشغيل</span><div class="run-lines"><div class="run-line" dir="ltr"><code class="run-cmd">.\Invoke-AppAutomation.ps1</code><span class="run-c"># <span>يحدّث كل البرامج</span></span></div><div class="run-line" dir="ltr"><code class="run-cmd">.\Invoke-AppAutomation.ps1 -Install</code><span class="run-c"># <span>يثبّت القائمة</span></span></div><div class="run-line" dir="ltr"><code class="run-cmd">.\Invoke-AppAutomation.ps1 -Schedule</code><span class="run-c"># <span>يجدول تحديثاً أسبوعياً</span></span></div></div></div>
   <figure class="code">
-    <figcaption><span class="fname">Invoke-AppAutomation.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-AppAutomation.ps1" download>⬇ تنزيل</a><button class="copy" type="button">نسخ</button></span></figcaption>
+    <figcaption><span class="fname">Invoke-AppAutomation.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Invoke-AppAutomation.ps1" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span>تنزيل</span></a><button class="copy" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>نسخ</span></button></span></figcaption>
     <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
 <span class="cm">===============================================================================</span>
 <span class="cm">  مُثبِّت ومُحدِّث البرامج التلقائي  —  App Setup &amp; Auto-Updater</span>
@@ -583,16 +594,142 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </figure>
   <p class="l-note">ويندوز 10/11 (winget مدمج). عدّل قائمة $Apps داخل السكربت كما تشاء.</p>
 </section>
+<section class="lesson" id="s04">
+  <div class="l-head"><span class="l-num">04</span><div><h2><svg class="l-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h3.3l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>منظِّم سطح المكتب والملفات</span></h2><p class="l-tag">يرتّب الفوضى: يوزّع ملفات سطح المكتب داخل مجلدات حسب النوع، مع سجلّ تراجُع يعيد كل شيء كما كان.</p></div></div>
+  <ul class="l-feats"><li>صور، مستندات، فيديو، صوت، مضغوطات، برامج، أكواد، وأخرى</li><li>يشمل «التنزيلات» اختيارياً، ومجلدات بالسنة اختيارياً</li><li>حلّ تلقائي لتعارض أسماء الملفات</li><li>سجلّ تراجُع: أمر واحد يعيد كل شيء كما كان</li></ul>
+  <div class="run"><span class="run-h">التشغيل</span><div class="run-lines"><div class="run-line" dir="ltr"><code class="run-cmd">.\Organize-Desktop.ps1</code><span class="run-c"># <span>معاينة فقط</span></span></div><div class="run-line" dir="ltr"><code class="run-cmd">.\Organize-Desktop.ps1 -Apply</code><span class="run-c"># <span>تنفيذ الترتيب</span></span></div><div class="run-line" dir="ltr"><code class="run-cmd">.\Organize-Desktop.ps1 -Undo</code><span class="run-c"># <span>تراجع عن آخر ترتيب</span></span></div></div></div>
+  <figure class="code">
+    <figcaption><span class="fname">Organize-Desktop.ps1</span><span class="cbtns"><a class="dl" href="/academy/scripts-automation/scripts/Organize-Desktop.ps1" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span>تنزيل</span></a><button class="copy" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>نسخ</span></button></span></figcaption>
+    <div class="code-scroll" dir="ltr"><div class="pyhl"><pre><span></span><span class="cm">&lt;#</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">  منظِّم سطح المكتب والملفات  —  Desktop &amp; Files Organizer</span>
+<span class="cm">  by Mohamed Bouhaj / BOUHAJ TECH</span>
 
-<p class="foot">مادة تعليمية مجانية من محمد بوهاج. استخدمها على أجهزتك ومسؤوليتك. <a href="/academy/">العودة إلى الأكاديمية</a> · <a href="/contact.html">تواصل</a></p>
+<span class="cm">  ماذا يفعل؟</span>
+<span class="cm">    يرتّب الفوضى تلقائياً: يوزّع ملفات سطح المكتب (و«التنزيلات» اختيارياً)</span>
+<span class="cm">    داخل مجلدات منظّمة حسب النوع: صور، مستندات، فيديو، صوت، مضغوطات، برامج،</span>
+<span class="cm">    أكواد، وأخرى — مع حلّ تعارض الأسماء، وسجلّ تراجُع يعيد كل شيء كما كان.</span>
+
+<span class="cm">  الأمان أولاً:</span>
+<span class="cm">    يعمل افتراضياً في وضع المعاينة (يُريك الخطة دون تحريك أي ملف).</span>
+<span class="cm">      .\Organize-Desktop.ps1                      # معاينة</span>
+<span class="cm">      .\Organize-Desktop.ps1 -Apply               # تنفيذ الترتيب</span>
+<span class="cm">      .\Organize-Desktop.ps1 -Apply -IncludeDownloads   # يشمل التنزيلات</span>
+<span class="cm">      .\Organize-Desktop.ps1 -Apply -ByDate       # مجلدات فرعية بالسنة</span>
+<span class="cm">      .\Organize-Desktop.ps1 -Undo                # تراجع عن آخر ترتيب</span>
+<span class="cm">===============================================================================</span>
+<span class="cm">#&gt;</span>
+
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[switch]</span><span class="nv">$Apply</span><span class="p">,</span>                 <span class="c"># بدونه: معاينة فقط</span>
+    <span class="no">[switch]</span><span class="nv">$IncludeDownloads</span><span class="p">,</span>      <span class="c"># رتّب مجلد التنزيلات أيضاً</span>
+    <span class="no">[switch]</span><span class="nv">$ByDate</span><span class="p">,</span>                <span class="c"># أضِف مجلداً فرعياً بسنة التعديل</span>
+    <span class="no">[switch]</span><span class="nv">$Undo</span>                   <span class="c"># أعِد الملفات إلى أماكنها من آخر سجلّ</span>
+<span class="p">)</span>
+
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+
+<span class="c"># تصنيف الامتدادات إلى مجلدات</span>
+<span class="nv">$Categories</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="s1">'الصور'</span>       <span class="p">=</span> <span class="s1">'.jpg'</span><span class="p">,</span><span class="s1">'.jpeg'</span><span class="p">,</span><span class="s1">'.png'</span><span class="p">,</span><span class="s1">'.gif'</span><span class="p">,</span><span class="s1">'.bmp'</span><span class="p">,</span><span class="s1">'.webp'</span><span class="p">,</span><span class="s1">'.svg'</span><span class="p">,</span><span class="s1">'.heic'</span><span class="p">,</span><span class="s1">'.tiff'</span>
+    <span class="s1">'المستندات'</span>   <span class="p">=</span> <span class="s1">'.pdf'</span><span class="p">,</span><span class="s1">'.doc'</span><span class="p">,</span><span class="s1">'.docx'</span><span class="p">,</span><span class="s1">'.txt'</span><span class="p">,</span><span class="s1">'.xls'</span><span class="p">,</span><span class="s1">'.xlsx'</span><span class="p">,</span><span class="s1">'.ppt'</span><span class="p">,</span><span class="s1">'.pptx'</span><span class="p">,</span><span class="s1">'.odt'</span><span class="p">,</span><span class="s1">'.rtf'</span><span class="p">,</span><span class="s1">'.csv'</span><span class="p">,</span><span class="s1">'.md'</span>
+    <span class="s1">'الفيديو'</span>     <span class="p">=</span> <span class="s1">'.mp4'</span><span class="p">,</span><span class="s1">'.mkv'</span><span class="p">,</span><span class="s1">'.mov'</span><span class="p">,</span><span class="s1">'.avi'</span><span class="p">,</span><span class="s1">'.wmv'</span><span class="p">,</span><span class="s1">'.flv'</span><span class="p">,</span><span class="s1">'.webm'</span><span class="p">,</span><span class="s1">'.m4v'</span>
+    <span class="s1">'الصوت'</span>       <span class="p">=</span> <span class="s1">'.mp3'</span><span class="p">,</span><span class="s1">'.wav'</span><span class="p">,</span><span class="s1">'.flac'</span><span class="p">,</span><span class="s1">'.aac'</span><span class="p">,</span><span class="s1">'.ogg'</span><span class="p">,</span><span class="s1">'.m4a'</span><span class="p">,</span><span class="s1">'.wma'</span>
+    <span class="s1">'المضغوطات'</span>   <span class="p">=</span> <span class="s1">'.zip'</span><span class="p">,</span><span class="s1">'.rar'</span><span class="p">,</span><span class="s1">'.7z'</span><span class="p">,</span><span class="s1">'.tar'</span><span class="p">,</span><span class="s1">'.gz'</span><span class="p">,</span><span class="s1">'.iso'</span>
+    <span class="s1">'البرامج'</span>     <span class="p">=</span> <span class="s1">'.exe'</span><span class="p">,</span><span class="s1">'.msi'</span><span class="p">,</span><span class="s1">'.bat'</span><span class="p">,</span><span class="s1">'.cmd'</span><span class="p">,</span><span class="s1">'.apk'</span><span class="p">,</span><span class="s1">'.msix'</span>
+    <span class="s1">'الأكواد'</span>     <span class="p">=</span> <span class="s1">'.ps1'</span><span class="p">,</span><span class="s1">'.py'</span><span class="p">,</span><span class="s1">'.js'</span><span class="p">,</span><span class="s1">'.html'</span><span class="p">,</span><span class="s1">'.css'</span><span class="p">,</span><span class="s1">'.json'</span><span class="p">,</span><span class="s1">'.java'</span><span class="p">,</span><span class="s1">'.c'</span><span class="p">,</span><span class="s1">'.cpp'</span><span class="p">,</span><span class="s1">'.sh'</span><span class="p">,</span><span class="s1">'.php'</span><span class="p">,</span><span class="s1">'.rb'</span><span class="p">,</span><span class="s1">'.go'</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Get-Category</span><span class="p">(</span><span class="nv">$ext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cat</span> <span class="k">in</span> <span class="nv">$Categories</span><span class="p">.</span><span class="n">Keys</span><span class="p">)</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Categories</span><span class="p">[</span><span class="nv">$cat</span><span class="p">]</span> <span class="o">-contains</span> <span class="nv">$ext</span><span class="p">.</span><span class="n">ToLower</span><span class="p">())</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$cat</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">return</span> <span class="s1">'أخرى'</span>
+<span class="p">}</span>
+
+<span class="nv">$Desktop</span> <span class="p">=</span> <span class="no">[Environment]</span><span class="p">::</span><span class="n">GetFolderPath</span><span class="p">(</span><span class="s1">'Desktop'</span><span class="p">)</span>
+<span class="nv">$logFile</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$Desktop</span> <span class="s1">'.organize-log.csv'</span>
+
+<span class="c"># ---------- وضع التراجع ----------</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Undo</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$logFile</span><span class="p">))</span> <span class="p">{</span> <span class="nb">Write-Host</span> <span class="s2">"  لا يوجد سجلّ تراجُع."</span> <span class="n">-ForegroundColor</span> <span class="n">Yellow</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="nv">$moves</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="nv">$logFile</span>
+    <span class="nv">$n</span> <span class="p">=</span> <span class="n">0</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$m</span> <span class="k">in</span> <span class="p">(</span><span class="nv">$moves</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">To</span> <span class="n">-Descending</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$m</span><span class="p">.</span><span class="n">To</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Move-Item</span> <span class="n">-LiteralPath</span> <span class="nv">$m</span><span class="p">.</span><span class="n">To</span> <span class="n">-Destination</span> <span class="nv">$m</span><span class="p">.</span><span class="n">From</span> <span class="n">-Force</span><span class="p">;</span> <span class="nv">$n</span><span class="p">++</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nb">Remove-Item</span> <span class="nv">$logFile</span> <span class="n">-Force</span>
+    <span class="nb">Write-Host</span> <span class="s2">"  تمّ التراجع عن $n ملفاً. عادت إلى أماكنها الأصلية."</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="c"># المجلدات المستهدفة</span>
+<span class="nv">$roots</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$Desktop</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$IncludeDownloads</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$roots</span> <span class="p">+=</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$env:USERPROFILE</span> <span class="s1">'Downloads'</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="nv">$mode</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'تنفيذ'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'معاينة فقط (أضِف -Apply للترتيب)'</span> <span class="p">}</span>
+<span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">  منظِّم سطح المكتب — الوضع: $mode"</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
+
+<span class="nv">$plan</span> <span class="p">=</span> <span class="p">@()</span>          <span class="c"># الخطة</span>
+<span class="nv">$moved</span> <span class="p">=</span> <span class="p">@()</span>         <span class="c"># سجلّ النقل الفعلي (للتراجع)</span>
+<span class="nv">$catNames</span> <span class="p">=</span> <span class="nv">$Categories</span><span class="p">.</span><span class="n">Keys</span> <span class="p">+</span> <span class="s1">'أخرى'</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$root</span> <span class="k">in</span> <span class="nv">$roots</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$root</span><span class="p">))</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-LiteralPath</span> <span class="nv">$root</span> <span class="o">-File</span> <span class="n">-Force</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Extension</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="o">-ne</span> <span class="s1">'.organize-log.csv'</span> <span class="p">}</span> <span class="p">|</span>
+        <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+            <span class="nv">$cat</span> <span class="p">=</span> <span class="nb">Get-Category</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Extension</span>
+            <span class="nv">$destDir</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$root</span> <span class="nv">$cat</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$ByDate</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$destDir</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$destDir</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy'</span><span class="p">)</span> <span class="p">}</span>
+
+            <span class="c"># حلّ تعارض الأسماء</span>
+            <span class="nv">$target</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$destDir</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span>
+            <span class="nv">$i</span> <span class="p">=</span> <span class="n">1</span>
+            <span class="k">while</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$target</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$target</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$destDir</span> <span class="p">(</span><span class="s2">"{0}_{1}{2}"</span> <span class="o">-f</span> <span class="nv">$_</span><span class="p">.</span><span class="n">BaseName</span><span class="p">,</span> <span class="nv">$i</span><span class="p">,</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Extension</span><span class="p">);</span> <span class="nv">$i</span><span class="p">++</span>
+            <span class="p">}</span>
+            <span class="nv">$plan</span> <span class="p">+=</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="s1">'الملف'</span><span class="p">=</span><span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="s1">'إلى'</span><span class="p">=</span><span class="s2">"$cat"</span><span class="p">;</span> <span class="s1">'المسار'</span><span class="p">=</span><span class="nv">$target</span> <span class="p">}</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$destDir</span><span class="p">))</span> <span class="p">{</span> <span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$destDir</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span> <span class="p">}</span>
+                <span class="nb">Move-Item</span> <span class="n">-LiteralPath</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Destination</span> <span class="nv">$target</span> <span class="n">-Force</span>
+                <span class="nv">$moved</span> <span class="p">+=</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">From</span><span class="p">=</span><span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">;</span> <span class="n">To</span><span class="p">=</span><span class="nv">$target</span> <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$plan</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Host</span> <span class="s2">"  لا توجد ملفات متفرّقة تحتاج ترتيباً. سطح مكتبك نظيف 👌</span><span class="se">`n</span><span class="s2">"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+
+<span class="c"># ملخّص حسب الفئة</span>
+<span class="nb">Write-Host</span> <span class="s2">""</span>
+<span class="nv">$plan</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="s1">'إلى'</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">Count</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"  {0,-12} {1,4} ملفاً"</span> <span class="o">-f</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">,</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="n">-ForegroundColor</span> <span class="n">White</span>
+<span class="p">}</span>
+<span class="nb">Write-Host</span> <span class="p">(</span><span class="s2">"</span><span class="se">`n</span><span class="s2">  الإجمالي: {0} ملفاً"</span> <span class="o">-f</span> <span class="nv">$plan</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="n">-ForegroundColor</span> <span class="n">Yellow</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$moved</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-LiteralPath</span> <span class="nv">$logFile</span> <span class="n">-NoTypeInformation</span> <span class="n">-Encoding</span> <span class="n">UTF8</span>
+    <span class="p">(</span><span class="nb">Get-Item</span> <span class="nv">$logFile</span><span class="p">).</span><span class="n">Attributes</span> <span class="p">=</span> <span class="s1">'Hidden'</span>
+    <span class="nb">Write-Host</span> <span class="s2">"  تمّ الترتيب. للتراجع في أي وقت:  .\Organize-Desktop.ps1 -Undo"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nb">Write-Host</span> <span class="s2">"  هذه معاينة. للتنفيذ:  .\Organize-Desktop.ps1 -Apply"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<span class="p">}</span>
+<span class="nb">Write-Host</span> <span class="s2">""</span>
+</pre></div>
+</div>
+  </figure>
+  <p class="l-note">الأمان أولاً: معاينة افتراضياً؛ لا يحرّك ملفاً إلا مع -Apply، ويمكن التراجع بـ -Undo.</p>
+</section>
+
+<p class="foot">مادة تعليمية مجانية من محمد بوهاج. استخدمها على أجهزتك وعلى مسؤوليتك. <a href="/academy/">العودة إلى الأكاديمية</a> · <a href="/contact.html">تواصل</a></p>
 </div>
 
 <script>
 (function(){
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var code = btn.closest('figure').querySelector('pre').innerText;
-      var done = function(){ btn.textContent='✓ نُسخ'; btn.classList.add('done'); setTimeout(function(){btn.textContent='نسخ';btn.classList.remove('done');},1800); };
+      var code = btn.closest('figure').querySelector('.code-scroll pre').innerText;
+      var done = function(){ btn.classList.add('done'); setTimeout(function(){btn.classList.remove('done');},1800); };
       if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done).catch(function(){fallback(code,done);}); }
       else fallback(code,done);
     });
@@ -600,5 +737,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   function fallback(text,done){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
 })();
 </script>
+<script src="/i18n.js?v=7" defer></script>
 <script src="/assets/greet.js" defer></script>
 </body></html>
