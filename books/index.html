@@ -19,7 +19,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5006130101466731" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#f4f1ea;--card:#fff;--ink:#1a2230;--mut:#5c6675;--line:#e4ddcf;--brand:#0f766e;--amz:#FFA41C;--amzb:#FF8F00;--amzink:#141921;--gold:#b88a2e}
-*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+*{box-sizing:border-box}html{overflow-x:hidden;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}a{color:var(--brand)}
 .wrap{width:min(1080px,calc(100% - 28px));margin:auto}
 header.top{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -34,7 +34,15 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.92);bac
 .hero .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:13px}
 .hero h1{font-size:clamp(28px,5vw,44px);margin:10px 0 8px}
 .hero p{color:var(--mut);max-width:640px;margin:0 auto 18px}
-.hero-series{margin:14px auto 0;max-width:760px;border-radius:16px;box-shadow:0 24px 60px -24px rgba(20,25,33,.5);border:1px solid var(--line)}
+.cflow{margin:16px auto 2px;max-width:600px;padding:0 4px}
+.cf-stage{position:relative;height:300px;perspective:1300px}
+.cf-item{position:absolute;top:50%;left:50%;margin:0;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .55s;will-change:transform;cursor:pointer}
+.cf-item img{height:280px;width:auto;border-radius:9px;border:1px solid rgba(0,0,0,.18);box-shadow:0 26px 54px -18px rgba(20,25,33,.6);display:block}
+.cf-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.cf-dot{width:9px;height:9px;border-radius:50%;border:0;background:#cbc2b2;cursor:pointer;padding:0}
+.cf-dot.on{background:var(--brand);width:22px;border-radius:999px}
+.book{scroll-margin-top:84px}
+@media(max-width:560px){.cf-stage{height:264px}.cf-item img{height:246px}}
 .books{display:grid;gap:18px;margin:30px 0}
 .book{display:grid;grid-template-columns:186px 1fr;gap:22px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px -22px rgba(20,25,33,.35)}
 .b-cover img{width:100%;border-radius:9px;box-shadow:0 14px 32px -18px rgba(20,25,33,.6)}
@@ -87,7 +95,14 @@ footer a{color:var(--brand)}
   <span class="eyebrow"><span class="" data-ar="سلسلة" data-en="SERIES" data-fr="SÉRIE">سلسلة</span></span>
   <h1><span class="" data-ar="سلسلة ما وراء الجسد" data-en="Beyond the Body Series" data-fr="La série Au-delà du corps">سلسلة ما وراء الجسد</span></h1>
   <p><span class="" data-ar="ثلاثة كتب لمحمد بوهاج عن الإسقاط النجمي والتصوف والأبعاد الخفية للوعي. متوفرة على Amazon Kindle وKindle Unlimited، مع مقتطفات مجانية في Bouhaj Reader." data-en="Three books by Mohamed Bouhaj on astral projection, Sufism and the hidden dimensions of consciousness. Available on Amazon Kindle and Kindle Unlimited, with free samples in Bouhaj Reader." data-fr="Trois livres de Mohamed Bouhaj sur la projection astrale, le soufisme et les dimensions cachées de la conscience. Disponibles sur Amazon Kindle et Kindle Unlimited, avec des extraits gratuits dans Bouhaj Reader.">ثلاثة كتب لمحمد بوهاج عن الإسقاط النجمي والتصوف والأبعاد الخفية للوعي. متوفرة على Amazon Kindle وKindle Unlimited، مع مقتطفات مجانية في Bouhaj Reader.</span></p>
-  <img class="hero-series" src="/assets/books/series-3-books.jpg" alt="Beyond the Body Series — three books by Mohamed Bouhaj" width="1500" height="796">
+  <div class="cflow" aria-label="أغلفة السلسلة">
+    <div class="cf-stage" id="cfStage">
+      <a class="cf-item" data-i="0" href="#b-beyond"><img src="/assets/books/beyond-the-body.jpg" alt="Beyond the Body" width="760" height="1216" loading="eager"></a>
+      <a class="cf-item" data-i="1" href="#b-marudai"><img src="/assets/books/marudai.jpg" alt="The Last Rebel: Marudai" width="760" height="1216" loading="lazy"></a>
+      <a class="cf-item" data-i="2" href="#b-captive"><img src="/assets/books/captive-self.jpg" alt="The Principles of the Captive Self" width="760" height="1216" loading="lazy"></a>
+    </div>
+    <div class="cf-dots" id="cfDots"></div>
+  </div>
 </section>
 
 <section class="books">
@@ -166,6 +181,31 @@ footer a{color:var(--brand)}
   var saved='ar'; try{saved=localStorage.getItem('lang')||'ar'}catch(e){}
   if(saved!=='ar')setLang(saved);
   try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+  // coverflow: medium, centered; rotates on load then stops with Beyond (the flagship) in front
+  (function(){
+    var stage=document.getElementById('cfStage'); if(!stage)return;
+    var items=[].slice.call(stage.querySelectorAll('.cf-item'));
+    var n=items.length, active=0, dots=document.getElementById('cfDots'), auto=null;
+    for(var d=0;d<n;d++){(function(d){var btn=document.createElement('button');btn.className='cf-dot';btn.setAttribute('aria-label','غلاف '+(d+1));btn.onclick=function(){stopAuto();go(d);};dots.appendChild(btn);})(d);}
+    function layout(){
+      items.forEach(function(el,i){
+        var off=i-active; if(off>n/2)off-=n; if(off<-n/2)off+=n; var t,z,o=1;
+        if(off===0){t='translate(-50%,-50%) scale(1) rotateY(0deg)';z=3;}
+        else if(off===-1){t='translate(-50%,-50%) translateX(-82%) scale(.74) rotateY(34deg)';z=2;o=.6;}
+        else if(off===1){t='translate(-50%,-50%) translateX(82%) scale(.74) rotateY(-34deg)';z=2;o=.6;}
+        else {t='translate(-50%,-50%) scale(.5)';z=1;o=0;}
+        el.style.transform=t; el.style.zIndex=z; el.style.opacity=o;
+      });
+      [].forEach.call(dots.children,function(btn,i){btn.classList.toggle('on',i===active);});
+    }
+    function go(i){active=(i%n+n)%n; layout();}
+    function nextC(){go(active+1);} function prevC(){go(active-1);}
+    function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
+    items.forEach(function(el,i){el.addEventListener('click',function(e){var off=i-active; if(off>n/2)off-=n; if(off<-n/2)off+=n; if(off!==0){e.preventDefault(); stopAuto(); go(i);} else {stopAuto();} });});
+    var x0=null; stage.addEventListener('pointerdown',function(e){x0=e.clientX;}); stage.addEventListener('pointerup',function(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>38){stopAuto();(dx<0?nextC:prevC)();}});
+    layout();
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){ var steps=0; auto=setInterval(function(){steps++; nextC(); if(steps>=n*2){stopAuto(); go(0);}},800); }
+  })();
 })();
 </script>
 <script src="/assets/greet.js" defer></script>
