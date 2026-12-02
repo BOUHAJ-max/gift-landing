@@ -104,6 +104,9 @@ function bar(title,backHref,extra=''){
   <button class="icon-btn" data-act="settings" aria-label="${t('settings')}">${I('aa')}</button></header>`;
 }
 
+const AD_SLOT='8680366877';
+function adUnit(cls){ return `<ins class="adsbygoogle rd-ad${cls?' '+cls:''}" style="display:block" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-5006130101466731" data-ad-slot="${AD_SLOT}"></ins>`; }
+function pushAds(){ try{ document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(function(){ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }); }catch(e){} }
 async function viewLibrary(){
   stopTTS(); setReading(false); await library();
   const last=store.get('rd:last',null); let cont='';
@@ -116,7 +119,7 @@ async function viewLibrary(){
    ${cont}
    <h3 class="sec-h">${t('novels')}</h3>
    <div class="books">${LIB.books.map(b=>`<a class="bk" href="#/b/${b.id}"><div class="bk-cover"><img src="${b.cover}" alt="${esc(tt(b.title))}" loading="lazy"></div><strong>${esc(tt(b.title))}</strong><span>${b.chapters.length} ${t('chapters')}</span><div class="meter"><i style="width:${Math.round(bookPct(b)*100)}%"></i></div></a>`).join('')}</div>
-   <footer class="lib-foot">${installed()?'':`<button class="install" data-act="install">${I('download')}${t('install')}</button>`}<button class="install" data-act="stats">${I('stats')}${t('stats')}</button><a href="/">${I('home')}${t('site')}</a></footer>
+   ${adUnit('rd-ad-lib')}<footer class="lib-foot">${installed()?'':`<button class="install" data-act="install">${I('download')}${t('install')}</button>`}<button class="install" data-act="stats">${I('stats')}${t('stats')}</button><a href="/">${I('home')}${t('site')}</a></footer>
   </main>`;
   window.scrollTo(0,0);
 }
@@ -128,6 +131,7 @@ async function viewBook(id){
    <div class="book-top"><img src="${b.cover}" alt=""><div><h2>${esc(tt(b.title))}</h2><p>${esc(tt(b.desc))}</p><div class="book-acts"><a class="btn" href="#/r/${id}/${startAt}">${Object.keys(p).length?t('resume'):t('start')}</a><button class="btn ghost" data-act="shareBook" data-book="${id}">${I('share2')}${t('share')}</button></div></div></div>
    <ol class="chs">${chapterList(b,p)}</ol>
    ${b.more?`<a class="more" href="${b.more}" target="_blank" rel="noopener">${t('more')}${I('ext')}</a>`:''}
+   ${adUnit('rd-ad-book')}
   </main>`; window.scrollTo(0,0);
 }
 function chapterList(b,p,current=-1){
@@ -177,9 +181,9 @@ async function viewRead(id,i){
     if(!cur||cur.c!==c)return;
     const prev=i>0?`<a class="btn ghost" href="#/r/${id}/${i-1}">${t('prev')}</a>`:'';
     const nx=b.chapters[i+1];const next=nx&&nx.locked&&b.more?`<a class="btn amz" href="${b.more}" target="_blank" rel="noopener">${I('amazon')}${t('lockBtn')}</a>`:i<b.chapters.length-1?`<a class="btn" href="#/r/${id}/${i+1}">${t('next')}${I('fwd','dir')}</a>`:(b.more?`<a class="btn" href="${b.more}" target="_blank" rel="noopener">${t('more')}${I('ext')}</a>`:`<a class="btn" href="#/b/${id}">${t('toBook')}</a>`);
-    $('.rd-msg').outerHTML=`<div class="txt" lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">${html}</div><div class="rd-end"><p class="rd-kick">— ${t('end')} —</p>${next}${prev}<button class="btn ghost" data-act="shareCh">${I('share2')}${t('share')}</button></div>`;
+    $('.rd-msg').outerHTML=`<div class="txt" lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">${html}</div><div class="rd-end"><p class="rd-kick">— ${t('end')} —</p>${adUnit('rd-ad-end')}${next}${prev}<button class="btn ghost" data-act="shareCh">${I('share2')}${t('share')}</button></div>`;
     cur.words=($('.txt').textContent.match(/\S+/g)||[]).length;
-    applyMarks(); buildDrawerExtras(); refreshBookmarkBtn(); startTimer(); layoutPages();
+    applyMarks(); buildDrawerExtras(); refreshBookmarkBtn(); startTimer(); layoutPages(); pushAds();
     if(pendingFrac!=null){const f=pendingFrac;pendingFrac=null;requestAnimationFrame(()=>gotoFraction(f));}
     else if(pendingMid){const mid=pendingMid;pendingMid=null;requestAnimationFrame(()=>{const el=$('mark[data-mid="'+mid+'"]');if(el)el.scrollIntoView({block:'center'})});}
     else { const saved=(progress[id]||{})[i]||0; if(saved>.02&&saved<.98)requestAnimationFrame(()=>gotoFraction(saved)); }
@@ -671,7 +675,7 @@ function weekBars(){ const days=[],names=L==='ar'?['أحد','إثن','ثلا','�
 /* ---------------- router ---------------- */
 function go(h){ location.hash=h }
 function route(){
-  closeSheet(); document.body.classList.remove('chrome-hidden');
+  closeSheet(); document.body.classList.remove('chrome-hidden'); setTimeout(pushAds,250);
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='b'&&h[1])return viewBook(h[1]);
   if(h[0]==='stats')return viewStats();

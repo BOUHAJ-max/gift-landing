@@ -11,6 +11,7 @@ BASE = 'https://go.bouhaj.com'
 LANGS = ['ar', 'en', 'fr']
 COVER = BOOK['cover']
 KINDLE = BOOK['kindle']
+AD_UNIT = '<div class="article-ad" style="margin:30px auto;max-width:720px" data-no-i18n><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-5006130101466731" data-ad-slot="8680366877"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>'
 PATH = BOOK['path']                      # /beyond-the-body/
 
 def slug_url(sid):                        # 01-note -> note
@@ -171,6 +172,7 @@ def main():
 <div class="mr-kicker"><a href="{PATH}">{html.escape(book_title_ar)}</a><span>·</span><span>{html.escape(lab_ar)}</span><span>·</span><span>عيّنة مجانية</span><span>·</span><span>{mins} دقيقة قراءة</span></div>
 <p class="mr-fallback" hidden>الترجمة إلى هذه اللغة قيد الإعداد؛ يُعرض النص الأصلي بالإنجليزية.</p>
 {chr(10).join(arts)}
+{AD_UNIT}
 {nav}
 </main>
 '''

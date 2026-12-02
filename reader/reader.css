@@ -391,3 +391,7 @@ html[data-layout=pages] .bookbar{bottom:calc(52px + var(--safe-b))}
 .selbar.docked{padding:7px;border-radius:18px;gap:4px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
 .selbar.docked::after{display:none}
 .selbar.docked .icon-btn{width:48px;height:48px}
+
+/* in-reader ads */
+.rd-ad{display:block;margin:26px auto;max-width:680px;min-height:60px}
+.rd-ad-end{margin:18px auto 8px}
