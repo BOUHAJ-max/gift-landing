@@ -461,6 +461,60 @@ body{padding-bottom:92px!important}
     <ul class="hx-stats"><li><b>14</b><span>درساً عملياً</span></li><li><b>3</b><span>دورات متكاملة</span></li><li><b>3</b><span>روايات</span></li><li><b>3</b><span>لغات</span></li></ul>
   </section>
 
+  <style>
+  .bookcar{max-width:1120px;margin:14px auto 30px;padding:0 16px}
+  .bc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .bc-eyebrow{font-weight:700;font-size:13px;letter-spacing:.06em;color:#e5bd79}
+  .bc-cta{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#061016;background:linear-gradient(90deg,#2dd4bf,#38bdf8);font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:999px}
+  .bc-cta b{font-weight:700}
+  .bc-stage{display:flex;align-items:center;gap:8px}
+  .bc-viewport{overflow:hidden;flex:1;border-radius:18px;background:radial-gradient(130% 120% at 50% 0%,#17202e,#0c121c);border:1px solid #223047}
+  .bc-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .bc-slide{flex:0 0 100%;display:grid;place-items:center;padding:26px 14px}
+  .bc-slide img{height:clamp(220px,46vw,360px);width:auto;border-radius:9px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -22px #000,0 0 55px -12px var(--g);transition:transform .45s ease}
+  .bc-slide:hover img{transform:perspective(1000px) rotateY(-9deg) translateY(-4px) scale(1.035)}
+  .bc-arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #2a3b54;background:#111a27;color:#dbe7f7;cursor:pointer;display:grid;place-items:center}
+  .bc-arrow:hover{border-color:#2dd4bf;color:#2dd4bf}.bc-arrow svg{width:22px;height:22px}
+  .bc-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .bc-dot{width:9px;height:9px;border-radius:50%;border:0;background:#2a3b54;cursor:pointer;padding:0}
+  .bc-dot.on{background:#2dd4bf;width:22px;border-radius:999px}
+  @media(max-width:560px){.bc-arrow{width:36px;height:36px}}
+  @media(prefers-reduced-motion:reduce){.bc-track{transition:none}.bc-slide img{transition:none}}
+  </style>
+  <section class="bookcar" aria-roledescription="carousel" aria-label="سلسلة ما وراء الجسد">
+    <div class="bc-head"><span class="bc-eyebrow">سلسلة ما وراء الجسد · ثلاثة كتب على Amazon Kindle</span><a class="bc-cta" href="/books/">اكتشف السلسلة <b>←</b></a></div>
+    <div class="bc-stage">
+      <button class="bc-arrow" type="button" id="bcPrev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="bc-viewport"><div class="bc-track" id="bcTrack">
+        <a class="bc-slide" href="/books/#b-beyond" style="--g:#5b8cff"><img src="/assets/books/beyond-the-body.jpg" alt="غلاف كتاب ما وراء الجسد" width="760" height="1216" loading="lazy"></a>
+        <a class="bc-slide" href="/books/#b-marudai" style="--g:#b06cff"><img src="/assets/books/marudai.jpg" alt="غلاف رواية آخر المتمردين: ماروداي" width="760" height="1216" loading="lazy"></a>
+        <a class="bc-slide" href="/books/#b-captive" style="--g:#34d0c0"><img src="/assets/books/captive-self.jpg" alt="غلاف كتاب مبادئ الذات الأسيرة" width="760" height="1216" loading="lazy"></a>
+      </div></div>
+      <button class="bc-arrow" type="button" id="bcNext" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="bc-dots" id="bcDots"></div>
+  </section>
+  <script>
+  (function(){
+    var track=document.getElementById('bcTrack'); if(!track)return;
+    var slides=track.children.length, i=0, timer=null;
+    var dots=document.getElementById('bcDots');
+    for(var d=0;d<slides;d++){(function(d){var b=document.createElement('button');b.className='bc-dot'+(d?'':' on');b.setAttribute('aria-label','شريحة '+(d+1));b.onclick=function(){go(d);reset();};dots.appendChild(b);})(d);}
+    function render(){track.style.transform='translateX('+(i*100)+'%)';var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].classList.toggle('on',k===i);}
+    function go(n){i=(n+slides)%slides;render();}
+    function next(){go(i+1);} function prev(){go(i-1);}
+    document.getElementById('bcNext').onclick=function(){next();reset();};
+    document.getElementById('bcPrev').onclick=function(){prev();reset();};
+    function start(){stop();timer=setInterval(next,4500);} function stop(){if(timer)clearInterval(timer);} function reset(){stop();start();}
+    var stage=track.closest('.bookcar');
+    stage.addEventListener('pointerenter',stop); stage.addEventListener('pointerleave',start);
+    var x0=null;
+    track.addEventListener('pointerdown',function(e){x0=e.clientX;});
+    track.addEventListener('pointerup',function(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){ (dx<0?next:prev)(); reset(); }});
+    render(); if(!matchMedia('(prefers-reduced-motion:reduce)').matches)start();
+  })();
+  </script>
+
   <section class="tools-section" id="tools" aria-labelledby="toolsHeading">
     <div class="tools-heading"><span>NEW / DISCOVER</span><h2 id="toolsHeading">استكشف الأدوات الرقمية</h2><p id="toolsDescription">مجموعة مختارة من الأدوات والخدمات الرقمية، مع بحث سريع وتصنيفات تساعدك على الوصول لما تحتاجه.</p></div>
   <div class="search" id="toolsSearch" role="search" aria-label="البحث في الأدوات">
