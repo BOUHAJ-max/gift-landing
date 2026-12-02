@@ -1,0 +1,37 @@
+{
+  "id": "captive",
+  "path": "/captive-self/",
+  "cover": "/assets/books/captive-self.jpg",
+  "kindle": "https://www.amazon.com/dp/B0H48GJPB4",
+  "title": { "ar": "مبادئ الذات الأسيرة", "en": "The Principles of the Captive Self", "fr": "Les Principes du soi captif" },
+  "subtitle": {
+    "ar": "إشراقات صوفية في تفكيك دائرة الأنا",
+    "en": "Sufi Illuminations on Deconstructing the Ego Circuit",
+    "fr": "Illuminations soufies sur la déconstruction du circuit de l’ego"
+  },
+  "by": { "ar": "بقلم محمد بوهاج", "en": "by Mohamed Bouhaj", "fr": "par Mohamed Bouhaj" },
+  "eyebrow": { "ar": "كتاب صوفي", "en": "A Sufi work", "fr": "Un ouvrage soufi" },
+  "desc": {
+    "ar": "عشرة فصول عن النفس والأنا وطريق التحرر الداخلي، يقرأ فيها محمد بوهاج الطريق الصوفي بوصفه هندسةً دقيقة لدائرةٍ كهربائية تُفكَّك مقاماً بعد مقام. اقرأ كلمة المؤلف والتمهيد والفصل الأول مجاناً بالعربية والإنجليزية والفرنسية.",
+    "en": "Ten chapters on the nafs, the ego and the path to inner freedom, where Mohamed Bouhaj reads the Sufi path as the precise engineering of an electrical circuit dismantled station by station. Read the author's note, the preface and the first chapter free in Arabic, English and French.",
+    "fr": "Dix chapitres sur la nafs, l’ego et le chemin de la liberté intérieure, où Mohamed Bouhaj lit la voie soufie comme l’ingénierie précise d’un circuit électrique démantelé station après station. Lisez la note de l’auteur, la préface et le premier chapitre gratuitement en arabe, anglais et français."
+  },
+  "parts": {},
+  "sections": [
+    { "id": "01-note", "free": true, "label": { "ar": "كلمة", "en": "Note", "fr": "Note" }, "title": { "ar": "كلمة المؤلف: المهندس عند بوابة الغيب", "en": "Author's Note: The Engineer at the Gate of the Unseen", "fr": "Note de l’auteur : l’ingénieur à la porte de l’invisible" } },
+    { "id": "02-preface", "free": true, "label": { "ar": "تمهيد", "en": "Preface", "fr": "Préface" }, "title": { "ar": "تمهيد: لماذا كان الأخ لورانس مُحقّاً", "en": "Preface: Why Brother Lawrence Was Right", "fr": "Préface : pourquoi Frère Laurent avait raison" } },
+    { "id": "03-chapter-i", "free": true, "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الأول: تعريف الأسير", "en": "Chapter I: The Captive Defined", "fr": "Chapitre I : le captif défini" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الثاني: دائرة الأنا", "en": "Chapter II: The Ego Circuit", "fr": "Chapitre II : le circuit de l’ego" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الثالث: الذكر تياراً", "en": "Chapter III: Dhikr as Current", "fr": "Chapitre III : le dhikr comme courant" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الرابع: البحر المظلم", "en": "Chapter IV: The Dark Sea", "fr": "Chapitre IV : la mer obscure" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الخامس: الموصِّل", "en": "Chapter V: The Conductor", "fr": "Chapitre V : le conducteur" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل السادس: مقامات الذات الأسيرة السبعة", "en": "Chapter VI: The Seven Stations of the Captive Self", "fr": "Chapitre VI : les sept stations du soi captif" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل السابع: المحاذاة المغناطيسية", "en": "Chapter VII: Magnetic Alignment", "fr": "Chapitre VII : l’alignement magnétique" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل الثامن: هندسة الفناء", "en": "Chapter VIII: Annihilation Engineering", "fr": "Chapitre VIII : l’ingénierie de l’anéantissement" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل التاسع: البقاء والإشارة", "en": "Chapter IX: Subsistence and Signal", "fr": "Chapitre IX : subsistance et signal" } },
+    { "label": { "ar": "فصل", "en": "Chapter", "fr": "Chapitre" }, "title": { "ar": "الفصل العاشر: الدائرة المفتوحة", "en": "Chapter X: The Open Circuit", "fr": "Chapitre X : le circuit ouvert" } },
+    { "label": { "ar": "خاتمة", "en": "Epilogue", "fr": "Épilogue" }, "title": { "ar": "الخاتمة: الأسير يتكلّم", "en": "Epilogue: The Captive Speaks", "fr": "Épilogue : le captif parle" } },
+    { "label": { "ar": "مراجع", "en": "Sources", "fr": "Sources" }, "title": { "ar": "المراجع والتأثيرات", "en": "Bibliography & Influences", "fr": "Bibliographie et influences" } },
+    { "label": { "ar": "المؤلف", "en": "Author", "fr": "Auteur" }, "title": { "ar": "عن المؤلف", "en": "About the Author", "fr": "À propos de l’auteur" } }
+  ]
+}

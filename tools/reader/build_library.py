@@ -45,6 +45,14 @@ for sec in bb['sections']:
     else:
         beyond_ch.append({'locked': True, 'title': sec['title']})
 
+cb = json.load(open(f'{ROOT}/tools/captive/book.json', encoding='utf-8'))
+captive_ch = []
+for sec in cb['sections']:
+    if sec.get('free'):
+        captive_ch.append({'url': cb['path'] + _bslug(sec['id']) + '/', 'title': sec['title'], 'marudai': True})
+    else:
+        captive_ch.append({'locked': True, 'title': sec['title']})
+
 library = {'version': 1, 'books': [
  {'id': 'marudai', 'cover': '/assets/marudai-cover-v2.jpg', 'accent': '#b06cff',
   'title': {'ar': 'آخر المتمردين: ماروداي', 'en': 'The Last Rebel: Marudai', 'fr': 'Le Dernier Rebelle : Marudai'},
@@ -62,6 +70,10 @@ library = {'version': 1, 'books': [
   'title': bb['title'],
   'desc': {'ar': 'شهادة عن خمس سنوات من رحلات الخروج الواعي من الجسد.', 'en': 'A testimony of five years of conscious out-of-body journeys.', 'fr': 'Un témoignage de cinq années de voyages hors du corps conscients.'},
   'more': bb['kindle'], 'chapters': beyond_ch},
+ {'id': 'captive', 'cover': cb['cover'], 'accent': '#48c9b0',
+  'title': cb['title'],
+  'desc': {'ar': 'عشرة فصول عن النفس والأنا وطريق التحرر الداخلي، بقراءة صوفية هندسية.', 'en': 'Ten chapters on the nafs, the ego and the path to inner freedom.', 'fr': 'Dix chapitres sur la nafs, l’ego et le chemin de la liberté intérieure.'},
+  'more': cb['kindle'], 'chapters': captive_ch},
 ]}
 json.dump(library, open(f'{ROOT}/reader/library.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print({b['id']: len(b['chapters']) for b in library['books']})
