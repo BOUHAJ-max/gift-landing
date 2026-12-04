@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siham — Eau de Parfum</title>
+<meta name="description" content="Siham Eau de Parfum — عطر نسائي فاخر يروي حكاية أنوثتك ويترك أثراً لا يُنسى.">
+<!-- صفحة نموذجية غير مُفهرسة / Demo page — do not index -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#4a0d12">
+<meta property="og:title" content="Siham — Eau de Parfum">
+<meta property="og:description" content="L'élégance qui laisse une empreinte.">
+<meta property="og:type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bottle.webp" imagesrcset="img/bottle-sm.webp 600w, img/bottle.webp 1000w" imagesizes="(max-width:768px) 88vw, 46vw" fetchpriority="high">
+<style>
+:root{
+  --wine:#4a0d12; --wine2:#6b0f1a; --wine3:#2c070a; --ink:#2b1416;
+  --gold:#d9b878; --gold2:#f0d9a8; --gold3:#b8945a;
+  --cream:#f8f1e7; --cream2:#efe3d2; --mut:#b89a8e;
+  --line:rgba(217,184,120,.28);
+  --radius:18px;
+  --maxw:1180px;
+  --sans-ar:"Tajawal",system-ui,sans-serif;
+  --head-ar:"El Messiri","Tajawal",serif;
+  --serif:"Playfair Display",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans-ar);background:var(--wine3);color:var(--cream);
+  line-height:1.7;overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+[dir=ltr] body{font-family:var(--serif)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head-ar);font-weight:600;line-height:1.25;margin:0}
+[dir=ltr] h1,[dir=ltr] h2,[dir=ltr] h3{font-family:var(--serif)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.wordmark{font-family:var(--serif);font-style:italic;font-weight:500;
+  background:linear-gradient(180deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.eyebrow{font-family:var(--serif);letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:500}
+[dir=rtl] .eyebrow{font-family:var(--sans-ar);letter-spacing:.14em}
+.gold{color:var(--gold2)}
+
+/* ornament */
+.orn{display:inline-block;color:var(--gold);line-height:0}
+.orn svg{width:40px;height:40px}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold3);margin:14px 0}
+.divider::before,.divider::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold3))}
+.divider::after{background:linear-gradient(270deg,transparent,var(--gold3))}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(27,6,8,.78);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-size:24px}
+.brand .orn svg{width:24px;height:24px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;border:0;color:var(--mut);font:600 12px/1 var(--sans-ar);
+  padding:7px 11px;cursor:pointer;letter-spacing:.04em}
+.lang button.on{background:var(--gold);color:var(--wine3)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:7px;background:transparent;
+  border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 13px;cursor:pointer;
+  font:600 13px var(--sans-ar)}
+.cartbtn svg{width:18px;height:18px}
+.cartbtn .count{position:absolute;inset-inline-end:-6px;top:-6px;min-width:18px;height:18px;border-radius:999px;
+  background:var(--gold);color:var(--wine3);font:700 11px/18px var(--sans-ar);text-align:center;display:none;padding:0 4px}
+.cartbtn .count.show{display:block}
+
+/* hero */
+.hero{position:relative;padding:34px 0 20px;
+  background:
+    radial-gradient(1100px 620px at 78% 18%,rgba(140,22,30,.75),transparent 60%),
+    radial-gradient(900px 600px at 10% 90%,rgba(90,12,18,.6),transparent 55%),
+    linear-gradient(160deg,#5a0d15,#2c070a 72%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:radial-gradient(var(--gold) 1px,transparent 1.4px);background-size:26px 26px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.hero-copy{text-align:center}
+.hero .wordmark{font-size:clamp(58px,10vw,112px);display:block;margin:6px 0 2px;line-height:1}
+.hero-edp{font-family:var(--serif);letter-spacing:.44em;text-transform:uppercase;color:var(--gold);font-size:clamp(12px,2.4vw,16px)}
+.tagline{font-family:var(--head-ar);font-size:clamp(20px,3.4vw,28px);color:var(--cream);margin:16px auto 0;max-width:30ch}
+[dir=ltr] .tagline{font-family:var(--serif);font-style:italic}
+.lede{color:var(--cream2);max-width:46ch;margin:14px auto 0;font-size:15.5px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;
+  font:700 16px var(--sans-ar);padding:15px 30px;border-radius:999px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn svg{width:19px;height:19px}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#3a0a0e;
+  box-shadow:0 14px 34px -12px rgba(217,184,120,.7)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(217,184,120,.85)}
+.btn-ghost{background:transparent;border:1px solid var(--gold3);color:var(--gold2)}
+.btn-ghost:hover{background:rgba(217,184,120,.1)}
+.price-pill{margin-top:16px;font-family:var(--sans-ar);color:var(--gold2);font-size:14px;letter-spacing:.02em}
+.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-visual picture{display:block;max-width:440px;width:100%}
+.hero-visual img{border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px var(--line);
+  outline:6px solid rgba(217,184,120,.08);outline-offset:-6px}
+.hero-glow{position:absolute;inset:-6% 8%;z-index:-1;background:radial-gradient(closest-side,rgba(217,184,120,.35),transparent 70%);filter:blur(22px)}
+
+/* features */
+.band{background:linear-gradient(180deg,#2c070a,#38090d)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:52px 0}
+.feat{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+.feat .ic{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+  color:var(--gold2);border:1px solid var(--gold3);background:radial-gradient(closest-side,rgba(217,184,120,.16),transparent)}
+.feat .ic svg{width:26px;height:26px}
+.feat h3{font-size:19px;color:var(--gold2);margin-bottom:6px}
+.feat p{margin:0;color:var(--cream2);font-size:14.5px}
+
+/* section heading */
+.sec{padding:66px 0}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,4.5vw,40px);color:var(--cream)}
+.sec-head .eyebrow{display:block;margin-bottom:10px}
+
+/* scene band */
+.scene{position:relative}
+.scene img{width:100%;max-height:560px;object-fit:cover;border-radius:0}
+.scene-cap{position:absolute;inset-block-end:0;inset-inline:0;padding:40px 20px 30px;text-align:center;
+  background:linear-gradient(0deg,rgba(20,4,6,.85),transparent)}
+.scene-cap h2{font-size:clamp(22px,4vw,34px);color:var(--gold2)}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.note{border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center;
+  background:linear-gradient(180deg,rgba(217,184,120,.05),transparent)}
+.note .ic{color:var(--gold2);margin-bottom:12px}
+.note .ic svg{width:34px;height:34px}
+.note .lbl{font-family:var(--serif);letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold3)}
+[dir=rtl] .note .lbl{font-family:var(--sans-ar);letter-spacing:.08em}
+.note h3{font-size:20px;color:var(--gold2);margin:6px 0 4px}
+.note p{margin:0;color:var(--cream2);font-size:14.5px}
+
+/* order */
+.order-wrap{background:linear-gradient(180deg,#38090d,#2c070a)}
+.order{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;
+  border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.order-img{position:relative;min-height:100%}
+.order-img img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.order-body{padding:34px 30px}
+.order-body h2{font-size:clamp(24px,4vw,34px);color:var(--cream)}
+.rating{display:flex;align-items:center;gap:6px;margin:10px 0 4px;color:var(--gold2);font-size:13px}
+.rating svg{width:16px;height:16px}
+.price{display:flex;align-items:baseline;gap:12px;margin:16px 0 4px}
+.price .now{font-family:var(--serif);font-size:38px;color:var(--gold2);font-weight:700}
+.price .old{color:var(--mut);text-decoration:line-through;font-size:19px}
+.price .save{background:rgba(217,184,120,.16);color:var(--gold2);border:1px solid var(--gold3);
+  border-radius:999px;padding:3px 11px;font:700 12px var(--sans-ar)}
+.opt-label{font-weight:700;color:var(--gold2);margin:20px 0 9px;font-size:14px}
+.sizes,.qtyrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.size{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:12px;
+  padding:11px 18px;cursor:pointer;font:700 14px var(--sans-ar);transition:.15s}
+.size .p{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.size.on{border-color:var(--gold);background:rgba(217,184,120,.12);color:var(--gold2)}
+.size.on .p{color:var(--gold3)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:46px;background:transparent;border:0;color:var(--gold2);font-size:22px;cursor:pointer}
+.stepper button:hover{background:rgba(217,184,120,.12)}
+.stepper input{width:48px;height:46px;border:0;background:transparent;color:var(--cream);text-align:center;
+  font:700 17px var(--sans-ar)}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.order-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.order-cta .btn{flex:1 1 180px}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.trust span{display:inline-flex;align-items:center;gap:7px;color:var(--cream2);font-size:13px}
+.trust svg{width:17px;height:17px;color:var(--gold2)}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.rev .stars{color:var(--gold2);display:flex;gap:3px;margin-bottom:10px}
+.rev .stars svg{width:16px;height:16px}
+.rev p{margin:0 0 14px;color:var(--cream);font-size:15px}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold3));
+  color:var(--wine3);display:grid;place-items:center;font:700 16px var(--head-ar)}
+.rev .nm{font-weight:700;color:var(--gold2);font-size:14px}
+.rev .vf{color:var(--mut);font-size:12px}
+
+/* footer */
+footer{background:#1b0608;border-top:1px solid var(--line);text-align:center;padding:44px 20px 40px}
+footer .wordmark{font-size:40px}
+footer .edp{font-family:var(--serif);letter-spacing:.4em;text-transform:uppercase;color:var(--gold3);font-size:11px;margin-top:4px}
+footer .ft-tag{color:var(--cream2);margin:14px 0 18px;font-style:italic}
+footer .cpy{color:var(--mut);font-size:12.5px}
+
+/* sticky mobile bar */
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:45;display:none;align-items:center;gap:12px;
+  background:rgba(27,6,8,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px}
+.sticky .sp{flex:0 0 auto}
+.sticky .sp .now{font-family:var(--serif);color:var(--gold2);font-size:21px;font-weight:700}
+.sticky .sp .old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-inline-start:6px}
+.sticky .btn{flex:1;padding:13px 18px;font-size:15px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,2,3,.62);backdrop-filter:blur(2px);z-index:60;opacity:0;visibility:hidden;transition:.25s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100%;width:min(400px,92vw);z-index:70;
+  background:linear-gradient(180deg,#2c070a,#38090d);border-inline-start:1px solid var(--line);
+  transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-100%)}
+.drawer.open{transform:translateX(0)!important}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{color:var(--gold2);font-size:20px}
+.xbtn{background:transparent;border:0;color:var(--cream);font-size:26px;cursor:pointer;line-height:1}
+.drawer-body{flex:1;overflow:auto;padding:16px 20px}
+.citem{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.citem img{width:56px;height:60px;object-fit:cover;border-radius:10px}
+.citem .ci-t{flex:1}
+.citem .ci-t .nm{font-weight:700;color:var(--cream);font-size:14px}
+.citem .ci-t .pr{color:var(--gold2);font-size:13px}
+.citem .stepper{transform:scale(.82);transform-origin:inline-start}
+.ci-rm{background:transparent;border:0;color:var(--mut);cursor:pointer;font-size:12px;text-decoration:underline}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+.drawer-foot{padding:18px 20px;border-top:1px solid var(--line)}
+.drawer-foot .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.drawer-foot .tot b{font-family:var(--serif);font-size:24px;color:var(--gold2)}
+.drawer-foot .btn{width:100%}
+
+/* checkout modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-card{background:linear-gradient(180deg,#38090d,#2c070a);border:1px solid var(--line);border-radius:22px;
+  width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.modal-head h3{color:var(--gold2);font-size:22px}
+.modal-body{padding:22px 24px}
+.summary{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;background:rgba(217,184,120,.05)}
+.summary .row{display:flex;justify-content:space-between;color:var(--cream2);font-size:14px;padding:4px 0}
+.summary .row.tt{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;color:var(--gold2);font-weight:700;font-size:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--gold2);margin-bottom:6px;font-weight:700}
+.field input,.field textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;color:var(--cream);font:400 15px var(--sans-ar);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{resize:vertical;min-height:62px}
+.field.err input{border-color:#e06a6a}
+.cod{display:flex;align-items:center;gap:9px;color:var(--cream2);font-size:13.5px;margin:4px 0 16px}
+.cod svg{width:20px;height:20px;color:var(--gold2)}
+.ok{text-align:center;padding:26px 10px}
+.ok .cir{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  color:var(--wine3);background:linear-gradient(180deg,var(--gold2),var(--gold3))}
+.ok .cir svg{width:38px;height:38px}
+.ok h3{color:var(--gold2);font-size:24px;margin-bottom:8px}
+.ok p{color:var(--cream2);margin:0 auto;max-width:34ch}
+.ok .onum{margin-top:14px;font-family:var(--serif);letter-spacing:.1em;color:var(--gold2);font-size:15px}
+
+@media(max-width:860px){
+  .order{grid-template-columns:1fr}
+  .order-img img{min-height:260px;max-height:320px}
+}
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-visual{order:-1}
+  .hero-visual picture{max-width:300px}
+  .features,.notes,.reviews{grid-template-columns:1fr}
+  .sec{padding:48px 0}
+  .sticky{display:flex}
+  body{padding-bottom:70px}
+  .feat,.note{padding:22px 18px}
+}
+@media(max-width:380px){ .cartbtn span{display:none} }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG defs: ornament used in a few places -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flor" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2c.9 1.8.9 3.6 0 5.4-.9-1.8-.9-3.6 0-5.4Zm0 14.6c.9 1.8.9 3.6 0 5.4-.9-1.8-.9-3.6 0-5.4ZM2 12c1.8-.9 3.6-.9 5.4 0-1.8.9-3.6.9-5.4 0Zm14.6 0c1.8-.9 3.6-.9 5.4 0-1.8.9-3.6.9-5.4 0ZM4.9 4.9c2 .3 3.5 1.4 4.6 3.1-2-.3-3.5-1.4-4.6-3.1Zm9.6 9.6c2 .3 3.5 1.4 4.6 3.1-2-.3-3.5-1.4-4.6-3.1Zm4.6-9.6c-.3 2-1.4 3.5-3.1 4.6.3-2 1.4-3.5 3.1-4.6ZM9.5 14.5c-.3 2-1.4 3.5-3.1 4.6.3-2 1.4-3.5 3.1-4.6Z"/><circle cx="12" cy="12" r="2.1"/></g></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="orn"><svg><use href="#flor"/></svg></span><span class="wordmark">Siham</span></a>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="language">
+        <button type="button" data-lang="ar" class="on">AR</button>
+        <button type="button" data-lang="fr">FR</button>
+      </div>
+      <button type="button" class="cartbtn" id="openCart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.2 12.5a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>
+        <span data-ar="السلة" data-fr="Panier">السلة</span>
+        <em class="count" id="cartCount">0</em>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="orn"><svg style="width:36px;height:36px"><use href="#flor"/></svg></span>
+      <span class="wordmark">Siham</span>
+      <div class="hero-edp">Eau de Parfum</div>
+      <div class="divider"><svg style="width:16px;height:16px;color:var(--gold)"><use href="#flor"/></svg></div>
+      <p class="tagline" data-ar="عطرٌ يروي حكاية أنوثتكِ ويترك أثراً لا يُنسى" data-fr="L’élégance qui laisse une empreinte">عطرٌ يروي حكاية أنوثتكِ ويترك أثراً لا يُنسى</p>
+      <p class="lede" data-ar="تركيبة شرقية فاخرة من الورد الدمشقي والياسمين والعود، تمنحكِ حضوراً آسراً وثباتاً يدوم طوال اليوم." data-fr="Une composition orientale précieuse de rose de Damas, de jasmin et d’oud, pour une présence envoûtante et une tenue qui dure toute la journée.">تركيبة شرقية فاخرة من الورد الدمشقي والياسمين والعود، تمنحكِ حضوراً آسراً وثباتاً يدوم طوال اليوم.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-gold" data-order data-ar="اطلبي الآن" data-fr="Commander">اطلبي الآن</button>
+        <a href="#notes" class="btn btn-ghost" data-ar="اكتشفي العطر" data-fr="Découvrir">اكتشفي العطر</a>
+      </div>
+      <div class="price-pill"><span data-ar="ابتداءً من" data-fr="À partir de">ابتداءً من</span> <b class="gold" data-from>349 د.م.</b></div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-glow"></span>
+      <picture>
+        <source type="image/webp" srcset="img/bottle-sm.webp 600w, img/bottle.webp 1000w" sizes="(max-width:768px) 88vw, 46vw">
+        <source type="image/jpeg" srcset="img/bottle-sm.jpg 600w, img/bottle.jpg 1000w" sizes="(max-width:768px) 88vw, 46vw">
+        <img src="img/bottle.jpg" width="1000" height="1070" alt="Siham Eau de Parfum" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div class="features">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9 3 6 8l6 13 6-13-3-5"/></svg></div>
+        <h3 data-ar="فخامة لا مثيل لها" data-fr="Un luxe incomparable">فخامة لا مثيل لها</h3>
+        <p data-ar="تركيبة راقية تعكس ذوقكِ الرفيع" data-fr="Une composition raffinée à la hauteur de votre goût">تركيبة راقية تعكس ذوقكِ الرفيع</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+        <h3 data-ar="ثبات طويل الأمد" data-fr="Tenue longue durée">ثبات طويل الأمد</h3>
+        <p data-ar="عبير يرافقكِ أكثر من 12 ساعة" data-fr="Un sillage qui vous accompagne plus de 12 heures">عبير يرافقكِ أكثر من 12 ساعة</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><use href="#flor"/></svg></div>
+        <h3 data-ar="عبير ساحر وجذاب" data-fr="Un sillage envoûtant">عبير ساحر وجذاب</h3>
+        <p data-ar="مزيج آسر من الورد والياسمين" data-fr="Un mélange captivant de rose et de jasmin">مزيج آسر من الورد والياسمين</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="scene">
+  <picture>
+    <source type="image/webp" srcset="img/scene-sm.webp 800w, img/scene.webp 1400w" sizes="100vw">
+    <source type="image/jpeg" srcset="img/scene-sm.jpg 800w, img/scene.jpg 1400w" sizes="100vw">
+    <img src="img/scene.jpg" width="1400" height="933" alt="Siham" loading="lazy" decoding="async">
+  </picture>
+  <div class="scene-cap">
+    <h2 data-ar="اختيار المرأة الراقية" data-fr="Le choix de la femme élégante">اختيار المرأة الراقية</h2>
+  </div>
+</section>
+
+<section class="sec" id="notes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-ar="التركيبة العطرية" data-fr="La composition">التركيبة العطرية</span>
+      <h2 data-ar="هرم العطر" data-fr="La pyramide olfactive">هرم العطر</h2>
+    </div>
+    <div class="notes">
+      <div class="note">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 6V3M9 3h6M12 10v3l2 1"/></svg></div>
+        <div class="lbl" data-ar="المقدمة" data-fr="Notes de tête">المقدمة</div>
+        <h3 data-ar="انطلاقة منعشة" data-fr="Un départ frais">انطلاقة منعشة</h3>
+        <p data-ar="البرغموت والتوت الأحمر" data-fr="Bergamote & fruits rouges">البرغموت والتوت الأحمر</p>
+      </div>
+      <div class="note">
+        <div class="ic"><svg viewBox="0 0 24 24"><use href="#flor"/></svg></div>
+        <div class="lbl" data-ar="القلب" data-fr="Notes de cœur">القلب</div>
+        <h3 data-ar="قلبٌ زهري" data-fr="Un cœur floral">قلبٌ زهري</h3>
+        <p data-ar="الورد الدمشقي والياسمين" data-fr="Rose de Damas & jasmin">الورد الدمشقي والياسمين</p>
+      </div>
+      <div class="note">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/><path d="M12 14v5"/></svg></div>
+        <div class="lbl" data-ar="الأساس" data-fr="Notes de fond">الأساس</div>
+        <h3 data-ar="قاعدة دافئة" data-fr="Un fond chaleureux">قاعدة دافئة</h3>
+        <p data-ar="العود والعنبر والمسك" data-fr="Oud, ambre & musc">العود والعنبر والمسك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="order-wrap">
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-ar="اطلبي الآن" data-fr="Commander">اطلبي الآن</span>
+      <h2 data-ar="اقتني عطر Siham" data-fr="Offrez-vous Siham">اقتني عطر Siham</h2>
+    </div>
+    <div class="order">
+      <div class="order-img">
+        <picture>
+          <source type="image/webp" srcset="img/bottle-sm.webp 600w, img/bottle.webp 1000w" sizes="(max-width:860px) 100vw, 40vw">
+          <img src="img/bottle.jpg" width="1000" height="1070" alt="Siham Eau de Parfum" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="order-body">
+        <h2>Siham <span class="gold" style="font-family:var(--serif);font-style:italic">Eau de Parfum</span></h2>
+        <div class="rating" aria-label="4.9/5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>
+          <span style="color:var(--cream2);margin-inline-start:4px">4.9 · <span data-ar="١٢٤ تقييم" data-fr="124 avis">١٢٤ تقييم</span></span>
+        </div>
+        <div class="price">
+          <span class="now" id="priceNow">349 د.م.</span>
+          <span class="old" id="priceOld">499 د.م.</span>
+          <span class="save" data-ar="وفّري 30%" data-fr="-30%">وفّري 30%</span>
+        </div>
+        <div class="opt-label" data-ar="اختاري الحجم" data-fr="Choisissez le format">اختاري الحجم</div>
+        <div class="sizes" id="sizes">
+          <button type="button" class="size" data-size="50" data-price="249" data-old="349">50<span data-ar="مل" data-fr="ML">مل</span><span class="p" id="p50">249 د.م.</span></button>
+          <button type="button" class="size on" data-size="100" data-price="349" data-old="499">100<span data-ar="مل" data-fr="ML">مل</span><span class="p" id="p100">349 د.م.</span></button>
+        </div>
+        <div class="opt-label" data-ar="الكمية" data-fr="Quantité">الكمية</div>
+        <div class="qtyrow">
+          <div class="stepper">
+            <button type="button" id="dec" aria-label="-">−</button>
+            <input type="number" id="qty" value="1" min="1" max="10" inputmode="numeric" aria-label="qty">
+            <button type="button" id="inc" aria-label="+">+</button>
+          </div>
+          <span class="gold" style="font-size:13px" data-ar="عرض: قطعتان بسعر خاص" data-fr="Offre : -15% dès 2 flacons">عرض: قطعتان بسعر خاص</span>
+        </div>
+        <div class="order-cta">
+          <button type="button" class="btn btn-ghost" id="addCart" data-ar="أضيفي إلى السلة" data-fr="Ajouter au panier">أضيفي إلى السلة</button>
+          <button type="button" class="btn btn-gold" id="buyNow" data-ar="اطلبي الآن" data-fr="Commander maintenant">اطلبي الآن</button>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span data-ar="توصيل مجاني" data-fr="Livraison gratuite">توصيل مجاني</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13v10H4zM9 20h6"/><path d="m8 11 2.5 2.5L16 8"/></svg><span data-ar="الدفع عند الاستلام" data-fr="Paiement à la livraison">الدفع عند الاستلام</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-ar="ضمان الأصالة 100%" data-fr="Authenticité garantie 100%">ضمان الأصالة 100%</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-ar="آراء عميلاتنا" data-fr="Témoignages">آراء عميلاتنا</span>
+      <h2 data-ar="لمسةٌ تركت أثرها" data-fr="Elles ont laissé une empreinte">لمسةٌ تركت أثرها</h2>
+    </div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">Siham</div>
+  <div class="edp">Eau de Parfum</div>
+  <p class="ft-tag" data-ar="الأناقة التي تترك أثراً" data-fr="L’élégance qui laisse une empreinte">الأناقة التي تترك أثراً</p>
+  <div class="cpy">© <span id="yr"></span> Siham · <span data-ar="جميع الحقوق محفوظة" data-fr="Tous droits réservés">جميع الحقوق محفوظة</span></div>
+</footer>
+
+<!-- sticky mobile bar -->
+<div class="sticky">
+  <div class="sp"><span class="now" id="stickyNow">349 د.م.</span><span class="old" id="stickyOld">499 د.م.</span></div>
+  <button type="button" class="btn btn-gold" data-order data-ar="اطلبي الآن" data-fr="Commander">اطلبي الآن</button>
+</div>
+
+<!-- cart -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="cart">
+  <div class="drawer-head">
+    <h3 data-ar="سلة التسوق" data-fr="Votre panier">سلة التسوق</h3>
+    <button type="button" class="xbtn" id="closeCart" aria-label="close">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="tot"><span data-ar="المجموع" data-fr="Total">المجموع</span><b id="cartTotal">0 د.م.</b></div>
+    <button type="button" class="btn btn-gold" id="checkout" data-ar="إتمام الطلب" data-fr="Finaliser la commande">إتمام الطلب</button>
+  </div>
+</aside>
+
+<!-- checkout modal -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle" data-ar="إتمام الطلب" data-fr="Finaliser la commande">إتمام الطلب</h3>
+      <button type="button" class="xbtn" id="closeModal" aria-label="close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="summary" id="sumBox"></div>
+      <div class="cod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/></svg>
+        <span data-ar="الدفع نقداً عند الاستلام — لا حاجة للدفع الآن." data-fr="Paiement en espèces à la livraison — rien à payer maintenant.">الدفع نقداً عند الاستلام — لا حاجة للدفع الآن.</span>
+      </div>
+      <form id="orderForm" novalidate>
+        <div class="field"><label data-ar="الاسم الكامل" data-fr="Nom complet">الاسم الكامل</label><input name="name" autocomplete="name" data-ar-ph="مثال: سارة العلوي" data-fr-ph="Ex : Sara Alaoui"></div>
+        <div class="field"><label data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف</label><input name="phone" inputmode="tel" autocomplete="tel" data-ar-ph="06 12 34 56 78" data-fr-ph="06 12 34 56 78"></div>
+        <div class="field"><label data-ar="المدينة" data-fr="Ville">المدينة</label><input name="city" autocomplete="address-level2" data-ar-ph="الدار البيضاء" data-fr-ph="Casablanca"></div>
+        <div class="field"><label data-ar="العنوان بالتفصيل" data-fr="Adresse complète">العنوان بالتفصيل</label><textarea name="address" autocomplete="street-address" data-ar-ph="الحي، الشارع، رقم المنزل" data-fr-ph="Quartier, rue, numéro"></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%" data-ar="تأكيد الطلب · الدفع عند الاستلام" data-fr="Confirmer · paiement à la livraison">تأكيد الطلب · الدفع عند الاستلام</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var lang='ar';
+  try{var sv=localStorage.getItem('siham_lang'); if(sv)lang=sv;}catch(e){}
+
+  // ---- i18n ----
+  var CUR={ar:'د.م.',fr:'DH'};
+  function money(n){ return lang==='ar' ? (n+' '+CUR.ar) : (n+' '+CUR.fr); }
+  function arNum(n){ // keep latin digits; simple
+    return n;
+  }
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.documentElement.dir = (lang==='fr'?'ltr':'rtl');
+    $$('[data-ar]').forEach(function(el){ var v=el.getAttribute('data-'+lang); if(v!=null) el.textContent=v; });
+    $$('[data-ar-ph]').forEach(function(el){ var v=el.getAttribute('data-'+lang+'-ph'); if(v!=null) el.setAttribute('placeholder',v); });
+    $$('.lang button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang')===lang); });
+    // size chip prices
+    $('#p50').textContent=money(249); $('#p100').textContent=money(349);
+    renderPrice(); renderReviews(); renderCart();
+    try{localStorage.setItem('siham_lang',lang);}catch(e){}
+  }
+  $$('.lang button').forEach(function(b){ b.addEventListener('click',function(){ lang=b.getAttribute('data-lang'); applyLang(); }); });
+
+  // ---- product state ----
+  var size='100', price=349, oldp=499, qty=1;
+  function syncSize(){
+    var btn=$('.size.on'); size=btn.getAttribute('data-size');
+    price=+btn.getAttribute('data-price'); oldp=+btn.getAttribute('data-old');
+  }
+  function renderPrice(){
+    $('#priceNow').textContent=money(price);
+    $('#priceOld').textContent=money(oldp);
+    $('#stickyNow').textContent=money(price);
+    $('#stickyOld').textContent=money(oldp);
+    $('[data-from]').textContent=money(249);
+  }
+  $$('#sizes .size').forEach(function(b){ b.addEventListener('click',function(){
+    $$('#sizes .size').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    syncSize(); renderPrice();
+  });});
+  function setQty(v){ v=Math.max(1,Math.min(10,v||1)); qty=v; $('#qty').value=v; }
+  $('#inc').addEventListener('click',function(){ setQty(qty+1); });
+  $('#dec').addEventListener('click',function(){ setQty(qty-1); });
+  $('#qty').addEventListener('input',function(){ setQty(parseInt(this.value,10)); });
+
+  // ---- cart ----
+  var cart=[]; // {size, qty, price}
+  function cartCount(){ return cart.reduce(function(s,i){return s+i.qty},0); }
+  function cartTotal(){ return cart.reduce(function(s,i){return s+i.price*i.qty},0); }
+  function sizeLabel(sz){ return sz + (lang==='fr'?' ML':' مل'); }
+  function renderCart(){
+    var c=$('#cartCount'), n=cartCount();
+    c.textContent=n; c.classList.toggle('show',n>0);
+    var body=$('#cartBody');
+    if(!cart.length){ body.innerHTML='<div class="empty">'+(lang==='fr'?'Votre panier est vide':'سلتكِ فارغة')+'</div>'; }
+    else{
+      body.innerHTML=cart.map(function(it,i){
+        return '<div class="citem"><img src="img/bottle-sm.jpg" alt="Siham">'+
+          '<div class="ci-t"><div class="nm">Siham · '+sizeLabel(it.size)+'</div>'+
+          '<div class="pr">'+money(it.price)+'</div>'+
+          '<button type="button" class="ci-rm" data-rm="'+i+'">'+(lang==='fr'?'Retirer':'إزالة')+'</button></div>'+
+          '<div class="stepper"><button type="button" data-cm="'+i+'">−</button>'+
+          '<input type="text" value="'+it.qty+'" readonly><button type="button" data-cp="'+i+'">+</button></div></div>';
+      }).join('');
+    }
+    $('#cartTotal').textContent=money(cartTotal());
+  }
+  $('#cartBody').addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t)return;
+    var rm=t.getAttribute('data-rm'), cp=t.getAttribute('data-cp'), cm=t.getAttribute('data-cm');
+    if(rm!=null) cart.splice(+rm,1);
+    else if(cp!=null) cart[+cp].qty=Math.min(10,cart[+cp].qty+1);
+    else if(cm!=null){ cart[+cm].qty-=1; if(cart[+cm].qty<1) cart.splice(+cm,1); }
+    renderCart();
+  });
+  function addToCart(){
+    var found=cart.filter(function(i){return i.size===size})[0];
+    if(found) found.qty=Math.min(10,found.qty+qty); else cart.push({size:size,qty:qty,price:price});
+    renderCart();
+  }
+  $('#addCart').addEventListener('click',function(){ addToCart(); openCart(); });
+
+  // ---- drawer ----
+  function openCart(){ $('#drawer').classList.add('open'); $('#scrim').classList.add('open'); }
+  function closeCart(){ $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open'); }
+  $('#openCart').addEventListener('click',openCart);
+  $('#closeCart').addEventListener('click',closeCart);
+  $('#scrim').addEventListener('click',closeCart);
+
+  // ---- checkout modal ----
+  function buildSummary(items){
+    var rows=items.map(function(it){
+      return '<div class="row"><span>Siham · '+sizeLabel(it.size)+' × '+it.qty+'</span><span>'+money(it.price*it.qty)+'</span></div>';
+    }).join('');
+    var ship='<div class="row"><span>'+(lang==='fr'?'Livraison':'التوصيل')+'</span><span>'+(lang==='fr'?'Gratuite':'مجاني')+'</span></div>';
+    var tot=items.reduce(function(s,i){return s+i.price*i.qty},0);
+    var tr='<div class="row tt"><span>'+(lang==='fr'?'Total':'المجموع')+'</span><span>'+money(tot)+'</span></div>';
+    return rows+ship+tr;
+  }
+  var checkoutItems=[];
+  function openCheckout(items){
+    checkoutItems=items;
+    $('#sumBox').innerHTML=buildSummary(items);
+    $('#orderForm').style.display='';
+    $('#modal').classList.add('open');
+  }
+  $('#buyNow').addEventListener('click',function(){ syncSize(); openCheckout([{size:size,qty:qty,price:price}]); });
+  $('#checkout').addEventListener('click',function(){
+    if(!cart.length){ addToCart(); }
+    closeCart(); openCheckout(cart.slice());
+  });
+  $$('[data-order]').forEach(function(b){ b.addEventListener('click',function(){
+    syncSize(); openCheckout([{size:size,qty:qty,price:price}]);
+  });});
+  function closeModal(){ $('#modal').classList.remove('open'); }
+  $('#closeModal').addEventListener('click',closeModal);
+  $('#modal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeCart(); } });
+
+  // ---- submit (demo, no backend) ----
+  $('#orderForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=this, ok=true;
+    ['name','phone','city','address'].forEach(function(k){
+      var el=f.elements[k], val=(el.value||'').trim();
+      var bad = !val || (k==='phone' && val.replace(/\D/g,'').length<8);
+      el.closest('.field').classList.toggle('err',bad); if(bad) ok=false;
+    });
+    if(!ok){ f.elements['name'].closest('.field').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    var num='SIH-'+String(Date.now()).slice(-6);
+    $('#modalTitle').textContent = lang==='fr'?'Commande confirmée':'تم تأكيد الطلب';
+    $('#sumBox').style.display='none'; $('.cod').style.display='none'; $('#orderForm').style.display='none';
+    var done=document.createElement('div'); done.className='ok';
+    done.innerHTML='<div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-11"/></svg></div>'+
+      '<h3>'+(lang==='fr'?'Votre commande a bien été reçue !':'تم استلام طلبكِ بنجاح!')+'</h3>'+
+      '<p>'+(lang==='fr'?'Nous vous contacterons très bientôt pour confirmer la livraison.':'سنتواصل معكِ قريباً لتأكيد التوصيل.')+'</p>'+
+      '<div class="onum">'+(lang==='fr'?'N° de commande : ':'رقم الطلب: ')+num+'</div>';
+    $('#modalBody').appendChild(done);
+    cart=[]; renderCart();
+  });
+
+  // ---- reviews ----
+  var REVIEWS=[
+    {ar:'عطر راقٍ وثباته مذهل، أصبح توقيعي المفضل.', fr:'Un parfum raffiné, une tenue incroyable. C’est devenu ma signature.', ar_n:'سارة', fr_n:'Sara'},
+    {ar:'رائحة فخمة تلفت الأنظار، أنصح به بشدة.', fr:'Une fragrance luxueuse qui attire les compliments. Je recommande vivement.', ar_n:'ليلى', fr_n:'Leïla'},
+    {ar:'التغليف أنيق والعطر يدوم طوال اليوم.', fr:'Un emballage élégant et un parfum qui dure toute la journée.', ar_n:'نور', fr_n:'Nour'}
+  ];
+  function star(){ return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.8.8-5 4.6 1.3 6.8L12 18l-6.1 3.3L7.2 14.7 2.2 10l6.8-.8z"/></svg>'; }
+  function renderReviews(){
+    $('#reviews').innerHTML=REVIEWS.map(function(r){
+      var nm = lang==='fr'?r.fr_n:r.ar_n;
+      return '<div class="rev"><div class="stars">'+star()+star()+star()+star()+star()+'</div>'+
+        '<p>«&nbsp;'+(lang==='fr'?r.fr:r.ar)+'&nbsp;»</p>'+
+        '<div class="who"><div class="av">'+nm.charAt(0)+'</div><div><div class="nm">'+nm+'</div>'+
+        '<div class="vf">'+(lang==='fr'?'Achat vérifié':'عملية شراء موثّقة')+'</div></div></div></div>';
+    }).join('');
+  }
+
+  $('#yr').textContent=new Date().getFullYear();
+  syncSize();
+  applyLang();
+})();
+</script>
+</body>
+</html>
