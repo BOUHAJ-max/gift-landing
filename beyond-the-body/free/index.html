@@ -278,8 +278,8 @@ kdpQ:'Vous êtes auteur sur Amazon KDP ?',kdpA:'Découvrez IRIDIUM, une extensio
 top:'Retour en haut',colSite:'Site',home:'Accueil',books:'Livres',articles:'Articles',colProd:'Produits',iriKdp:'IRIDIUM pour auteurs KDP',colInfo:'Informations',about:'À propos',contact:'Nous contacter',privacy:'Politique de confidentialité',
 altBtb:'Couverture de Au-delà du corps de Mohamed Bouhaj',altMar:'Couverture de Le Dernier Rebelle : Marudai',altCap:'Couverture de Les Principes du soi captif',dShort:'j'}
 };
-// Amazon KDP free promotion: Dec 5 00:00 PST to Dec 9 23:59 PST.
-const START=Date.parse('2026-12-05T08:00:00Z'),END=Date.parse('2026-12-10T07:59:59Z');
+// Amazon KDP free promotion ends Dec 9 23:59 PST; the page counts down to the end from now (owner's choice).
+const START=Date.parse('2026-12-05T00:00:00Z'),END=Date.parse('2026-12-10T07:59:59Z');
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 
 // Language: ?lang= link, then the visitor's saved choice, then the phone's language, else English.
