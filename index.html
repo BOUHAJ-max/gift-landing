@@ -383,36 +383,16 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(50,105,153,.19),transpare
 </head>
 <body class="page-home">
 <script>(function(){try{var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!sa||sessionStorage.getItem('bt-intro'))return;sessionStorage.setItem('bt-intro','1');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var d=document.createElement('div');d.id='btIntro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="bi-core"><img src="/assets/icons/icon.svg?v=2" alt="" width="104" height="104"><div class="bi-name">BOUHAJ<span>TECH</span></div><div class="bi-tag">tools · learning · ideas</div><div class="bi-bar"><i></i></div></div>';var st=document.createElement('style');st.textContent='#btIntro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse 70% 50% at 30% 20%,rgba(57,214,176,.18),transparent 60%),radial-gradient(ellipse 60% 45% at 85% 90%,rgba(141,183,255,.14),transparent 60%),#0a101c;transition:opacity .45s ease,visibility .45s}#btIntro.out{opacity:0;visibility:hidden}#btIntro .bi-core{display:grid;justify-items:center;gap:14px;animation:biUp .7s cubic-bezier(.2,.8,.2,1) both}#btIntro img{width:104px;height:104px;border-radius:26px;box-shadow:0 18px 50px rgba(57,214,176,.25);animation:biPop .8s cubic-bezier(.2,.9,.25,1.2) both}#btIntro .bi-name{direction:ltr;font:800 26px/1 Inter,system-ui,sans-serif;letter-spacing:6px;color:#edf5ff;margin-top:6px}#btIntro .bi-name span{margin-left:10px;background:linear-gradient(90deg,#5eead4,#8db7ff);-webkit-background-clip:text;background-clip:text;color:transparent}#btIntro .bi-tag{direction:ltr;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:2.5px;color:#7f93ab;text-transform:uppercase}#btIntro .bi-bar{width:120px;height:3px;border-radius:3px;background:#1b2a40;overflow:hidden;margin-top:10px}#btIntro .bi-bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,#39d6b0,#8db7ff);animation:biLoad 1s ease-in-out infinite}@keyframes biUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes biPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}@keyframes biLoad{from{transform:translateX(-110%)}to{transform:translateX(280%)}}';document.head.appendChild(st);document.body.appendChild(d);var t0=Date.now(),hide=function(){var w=Math.max(0,(rm?300:1100)-(Date.now()-t0));setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();st.remove()},500)},w)};if(document.readyState==='complete')hide();else addEventListener('load',hide,{once:true});setTimeout(function(){d.classList.add('out')},3500);d.addEventListener('click',function(){d.classList.add('out')})}catch(e){}})();</script>
-<!-- Persistent PWA install action -->
-<button id="pwaFloatingInstall" type="button" aria-haspopup="dialog" aria-controls="pwaInstallModal" aria-label="جديد: تثبيت تطبيق الموقع">📲 <span>ثبّت تطبيق الموقع</span><b class="pwa-new-badge">NEW</b></button>
+<!-- Floating: Bouhaj Reader -->
+<a id="readerFloat" href="/reader/" aria-label="بوهاج ريدر: اقرأ كتبك في المتصفّح"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C12 5 10.5 4 8.5 4S4 4.8 4 6v12c0-1 2-1.6 4.5-1.6S12 17.5 12 19m0-12.5C12 5 13.5 4 15.5 4S20 4.8 20 6v12c0-1-2-1.6-4.5-1.6S12 17.5 12 19"/></svg><span>بوهاج ريدر</span><b class="rf-badge">اقرأ الآن</b></a>
 <style>
-#pwaFloatingInstall{position:fixed!important;left:50%!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:min(calc(100% - 28px),370px)!important;min-height:58px!important;padding:11px 18px!important;border:2px solid #fff7b2!important;border-radius:999px!important;background:linear-gradient(110deg,#fff27a 0%,#ffe34e 48%,#ffc928 100%)!important;color:#302600!important;font:900 16px/1.3 system-ui,sans-serif!important;box-shadow:0 8px 28px #0008,0 0 0 4px #ffe45a30,0 0 26px #ffe45a65!important;cursor:pointer!important;visibility:visible!important;opacity:1!important;animation:lemon-glow 2.8s ease-in-out infinite}
-#pwaFloatingInstall span{display:inline!important}
-#pwaFloatingInstall .pwa-new-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:7px;background:#e01932;color:#fff;font:900 9px/1 system-ui,sans-serif;letter-spacing:1px;box-shadow:0 0 12px #ff173d99;animation:new-red-blink .85s steps(2,end) infinite}
-#pwaFloatingInstall:active{transform:translateX(-50%) scale(.97)!important}
-#pwaFloatingInstall:focus-visible{outline:3px solid #fff!important;outline-offset:4px}
-@keyframes lemon-glow{0%,100%{box-shadow:0 8px 28px #0008,0 0 0 4px #ffe45a25,0 0 17px #ffe45a50}50%{box-shadow:0 8px 30px #0009,0 0 0 6px #ffe45a40,0 0 30px #fff07c99}}
-@keyframes new-red-blink{0%,100%{opacity:1;background:#f01836;box-shadow:0 0 13px #ff173dba}50%{opacity:.48;background:#9f1025;box-shadow:0 0 3px #ff173d55}}
-.pwa-chrome-panel{width:min(100%,430px);text-align:center}
-.pwa-chrome-panel .pwa-modal-head{margin-bottom:8px}
-.pwa-chrome-panel .pwa-modal-head h2{flex:1;text-align:center}
-.pwa-chrome-panel .pwa-modal-description{margin:10px 0 18px}
-.pwa-chrome-panel .pwa-external-browser{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:15px;border-radius:13px;background:linear-gradient(110deg,#ffe968,#ffc928);color:#302600;font-size:15px;font-weight:900;box-shadow:0 8px 20px #f4cb3b30}
-.pwa-chrome-panel .pwa-external-browser[hidden]{display:none}
-/* Keep the dialog above the floating CTA so the Chrome link is never obscured. */
-.pwa-modal.open{z-index:2147483001!important}
-.pwa-modal.open .pwa-modal-panel{position:relative;z-index:1;margin-bottom:0;max-height:min(78dvh,680px);overflow-y:auto;overscroll-behavior:contain}
-@media(prefers-reduced-motion:reduce){#pwaFloatingInstall .pwa-new-badge{animation:none!important}}
-/* Prevent the floating install pill from covering the Chrome action inside its dialog. */
-#pwaFloatingInstall[hidden]{display:none!important}
-body:has(#pwaInstallModal.open) #pwaFloatingInstall{display:none!important;visibility:hidden!important;pointer-events:none!important}
-.pwa-modal{z-index:2147483646!important}
-.pwa-modal.open{align-items:center!important;padding-top:max(18px,env(safe-area-inset-top))!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
-.pwa-modal.open .pwa-modal-panel{width:min(100%,430px)!important;max-height: min(78vh, 78dvh, 620px)!important;overflow-y:auto!important;padding-bottom:24px!important}
-@media(max-width:520px){.pwa-modal.open .pwa-modal-panel{border-radius:22px!important}.pwa-chrome-panel .pwa-external-browser{min-height:54px!important}}
-body{padding-bottom:92px!important}
-@media(min-width:760px){#pwaFloatingInstall{left:auto!important;right:22px!important;bottom:22px!important;transform:none!important;width:auto!important;min-width:235px!important}#pwaFloatingInstall:active{transform:scale(.97)!important}}
-@media(prefers-reduced-motion:reduce){#pwaFloatingInstall,#pwaFloatingInstall .pwa-new-badge{animation:none!important}}
+#readerFloat{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:10px;width:min(calc(100% - 28px),360px);min-height:56px;padding:11px 18px;border:1px solid #5fe0c6;border-radius:999px;background:linear-gradient(110deg,#39d6b0 0%,#56c6e8 55%,#78a9ff 100%);color:#061a2a;font:900 16px/1.3 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 22px rgba(57,214,176,.38);cursor:pointer}
+#readerFloat svg{flex:0 0 auto}
+#readerFloat .rf-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;background:#061a2a;color:#7defd0;font:900 10px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:.3px}
+#readerFloat:active{transform:translateX(-50%) scale(.97)}
+#readerFloat:focus-visible{outline:3px solid #fff;outline-offset:4px}
+body{padding-bottom:88px}
+@media(min-width:760px){#readerFloat{left:auto;right:22px;transform:none;width:auto;min-width:220px}#readerFloat:active{transform:scale(.97)}}
 </style>
 
 
@@ -442,12 +422,6 @@ body{padding-bottom:92px!important}
 
 
 
-  <div class="pwa-modal" id="pwaInstallModal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle" aria-hidden="true">
-    <div class="pwa-modal-panel pwa-chrome-panel">
-      <div class="pwa-modal-head"><h2 id="pwaModalTitle">تثبيت BOUHAJ TECH</h2><button class="pwa-modal-close" id="pwaModalClose" type="button" aria-label="إغلاق">×</button></div>
-      <p class="pwa-modal-description" id="pwaModalDescription">افتح الموقع في متصفح Chrome للحصول على أفضل تجربة وإمكانية تثبيته على هاتفك.</p>
-      <a class="pwa-external-browser" id="pwaExternalBrowser" href="https://go.bouhaj.com/">افتح الموقع في Chrome <span aria-hidden="true">↗</span></a>
-    </div>
   </div>
 
   
@@ -458,7 +432,7 @@ body{padding-bottom:92px!important}
     <p class="sub" id="sub"></p>
     <div class="type" id="type"></div>
     <div class="ds-hero-actions"><a class="ds-btn ds-btn-primary" id="heroCta1" href="/academy/">ابدأ التعلم</a><a class="ds-btn ds-btn-ghost" id="heroCta2" href="/articles/">تصفح المقالات</a></div>
-    <ul class="hx-stats"><li><b>14</b><span>درساً عملياً</span></li><li><b>3</b><span>دورات متكاملة</span></li><li><b>3</b><span>روايات</span></li><li><b>3</b><span>لغات</span></li></ul>
+    <ul class="hx-stats"><li><b>22</b><span>درساً عملياً</span></li><li><b>3</b><span>دورات متكاملة</span></li><li><b>3</b><span>روايات</span></li><li><b>3</b><span>لغات</span></li></ul>
   </section>
 
   <style>
@@ -529,7 +503,7 @@ body{padding-bottom:92px!important}
   <section class="hx-section" id="paths" aria-labelledby="pathsTitle">
     <div class="hx-head"><span class="hx-eyebrow">01 · مسارات المعرفة</span><h2 id="pathsTitle">كل ما تحتاجه في مكان واحد</h2><p>أربعة أقسام واضحة: دروس قصيرة، ودورات متكاملة، ومكتبة أدبية، وتجارب شخصية.</p></div>
     <div class="hx-paths">
-      <a class="hx-path" href="/articles/"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12"/><path d="M8 7h6M8 11h6"/></svg></span><strong>مكتبة الدروس</strong><span>شروحات عملية في Termux وLinux وPython وGit والشبكات.</span><em>14 درساً</em></a>
+      <a class="hx-path" href="/articles/"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12"/><path d="M8 7h6M8 11h6"/></svg></span><strong>مكتبة الدروس</strong><span>شروحات عملية في Termux وLinux وPython وGit والشبكات.</span><em>22 مقالاً</em></a>
       <a class="hx-path" href="/academy/"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg></span><strong>الأكاديمية التقنية</strong><span>دورات متدرجة بوحدات وتمارين ومشاريع تطبيقية.</span><em>3 دورات</em></a>
       <a class="hx-path" href="#literary-shelf"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span><strong>المكتبة الأدبية</strong><span>ثلاث روايات بعوالم خاصة: الرواية المتمردة ووادي العقل وآخر المتمردين.</span><em>3 روايات</em></a>
       <a class="hx-path" href="/experiences/"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 0 0-12Z"/><path d="M12 15v6M8 21h8M3.5 9H2M22 9h-1.5M5 3.5 4 2.5M19 3.5l1-1"/></svg></span><strong>تجاربي</strong><span>تجارب شخصية وتأملات في الوعي والأحلام الواضحة.</span><em>مقالات شخصية</em></a>
@@ -898,7 +872,6 @@ fetch('/tools.json').then(r=>r.json()).then(d=>{
 
 
 <script src="/i18n.js?v=7" defer></script>
-<script src="/pwa-install.js?v=5" defer></script>
 <script src="/assets/greet.js" defer></script>
 </body>
 </html>

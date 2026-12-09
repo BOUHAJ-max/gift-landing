@@ -8,24 +8,31 @@
   <url><loc>https://go.bouhaj.com/academy/python/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/academy/scripts-automation/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/academy/termux-linux/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/ai-revolutions/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/bash-scripting-basics/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/git-branches/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/git-github-termux/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/history-of-computing/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/how-llms-work/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/how-machine-learning-works/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/install-termux-android/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/linux-commands-termux/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/linux-permissions/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/local-web-server-termux/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/networking-basics/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/neural-networks-explained/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/nmap-termux-network-lab/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/nodejs-termux/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/python-termux/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/python-venv/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/secure-backups/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/articles/ssh-remote-access/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/termux-storage-access/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/update-termux-packages/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/articles/web-security-basics/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://go.bouhaj.com/experiences/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/experiences/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/rebellious-novel/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://go.bouhaj.com/wadi-al-aql/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://go.bouhaj.com/wadi-al-aql/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://go.bouhaj.com/rebellious-novel/ghabira-memory/</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://go.bouhaj.com/rebellious-novel/identity-flexible-part-1/</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://go.bouhaj.com/rebellious-novel/identity-flexible-part-2/</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
@@ -52,6 +59,6 @@
   <url><loc>https://go.bouhaj.com/marudai/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://go.bouhaj.com/marudai/chapter-1/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://go.bouhaj.com/marudai/chapter-2/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://go.bouhaj.com/reader/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://go.bouhaj.com/reader/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://go.bouhaj.com/privacy.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>
