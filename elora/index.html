@@ -7,10 +7,10 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
-<title>ÉLORA — مجموعة المسك | 7 عطور بـ 15 درهماً</title>
-<meta name="description" content="مجموعة مسك ÉLORA: سبعة عطور فاخرة، كل عطر بـ 15 درهماً. اطلب الآن بسهولة.">
+<title>ÉLORA — مجموعة المسك | 7 عطور مسك فاخرة</title>
+<meta name="description" content="مجموعة مسك ÉLORA: سبعة عطور فاخرة، العطر بـ 69 درهماً، باقة 4 عطور بـ 149، والمجموعة الكاملة بـ 199 درهماً.">
 <meta property="og:title" content="ÉLORA — مجموعة المسك">
-<meta property="og:description" content="سبعة عطور مسك فاخرة — كل عطر بـ 15 درهماً.">
+<meta property="og:description" content="سبعة عطور مسك فاخرة — المجموعة الكاملة بـ 199 درهماً.">
 <meta property="og:image" content="https://go.bouhaj.com/elora/media/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="media/logo.webp">
@@ -87,7 +87,7 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.6) blur(14px)
 .price-tag{display:flex;align-items:flex-end;gap:12px;margin:6px 0 24px}
 .price-tag .num{font-family:"Playfair",serif;font-weight:700;font-size:76px;line-height:.9}
 .price-tag .cur{font-family:"AmiriL",serif;font-size:28px;color:var(--accent)}
-.price-tag small{color:var(--mute);font-size:15px;margin-bottom:8px}
+.price-tag small{color:var(--mute);font-size:14.5px;margin-bottom:8px;line-height:1.5;text-align:right}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .assure{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--mute);font-size:14.5px}
 .assure span{display:inline-flex;align-items:center;gap:7px}
@@ -249,6 +249,14 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
 .toast.bad{border-color:var(--err);color:var(--err)}
 .toast img{width:28px;height:28px;object-fit:contain}
 
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pk{position:relative;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;color:var(--ink);transition:all .2s}
+.pk img{width:56px;height:62px;object-fit:contain}
+.pk.on{border-color:var(--buy);background:#effaf3;box-shadow:0 0 0 3px rgba(18,161,80,.15)}
+.pk.on::after{content:"";position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;background:var(--buy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.deal{margin-top:12px;padding:10px 12px;border-radius:12px;background:#effaf3;color:var(--buy2);font-size:14.5px}
+.nudge{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px dashed var(--accent);color:var(--ink);font-size:14.5px}
 .fly{position:fixed;z-index:90;width:90px;pointer-events:none;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
 
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -315,7 +323,7 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
         <span class="eyebrow rv"><svg class="i"><use href="#i-spark"/></svg> مجموعة المسك من ÉLORA</span>
         <h1 class="rv"><span class="gold-text">سبعة عطور</span><br>وتوقيعك واحد</h1>
         <p class="lead rv">من دفء الهيل إلى بريق الماس — سبع شخصيات عطرية في قوارير زجاجية بغطاء كروي منقوش. اختر العطر الذي يشبهك، أو امتلك المجموعة كاملة.</p>
-        <div class="price-tag rv"><span class="num gold-text">15</span><span class="cur">درهماً</span><small>للعطر الواحد</small></div>
+        <div class="price-tag rv"><span class="num gold-text">199</span><span class="cur">درهماً</span><small>للعطور السبعة كاملة<br>أو باقة 4 عطور بـ 149 · العطر الواحد 69</small></div>
         <div class="cta-row rv">
           <a class="btn btn-gold" href="#order"><svg class="i"><use href="#i-bag"/></svg> اطلب الآن</a>
           <a class="btn btn-wa" data-wa href="#"><svg class="i"><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
@@ -384,7 +392,7 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
   <!-- BUNDLES -->
   <section id="bundles" class="alt">
     <div class="wrap">
-      <div class="head rv"><div class="k latin">CHOOSE YOUR SET</div><h2>عطر واحد… أم المجموعة كاملة؟</h2><p>السعر نفسه لكل عطر: 15 درهماً. اختر الكمية التي تناسبك.</p></div>
+      <div class="head rv"><div class="k latin">CHOOSE YOUR SET</div><h2>كلما اخترت أكثر… وفّرت أكثر</h2><p>العطر الواحد بـ 69 درهماً، والباقات تخفض سعر العطر حتى 28 درهماً فقط.</p></div>
       <div class="bundles" id="bundlesEl"></div>
     </div>
   </section>
@@ -422,7 +430,7 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
         <div class="card sumcard rv">
           <h3>طلبك</h3>
           <div id="summary"></div>
-          <div class="total"><span>المجموع</span><b id="totalEl">0</b></div>
+          <div class="pnote"></div><div class="total"><span>المجموع</span><b id="totalEl">0</b></div>
           <a class="btn btn-wa" data-wa-order href="#" style="width:100%;margin-top:14px"><svg class="i"><use href="#i-wa"/></svg> أو أرسل الطلب عبر واتساب</a>
         </div>
       </div>
@@ -449,13 +457,13 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
 </footer>
 
 <a class="wa-fab" data-wa href="#" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
-<div class="sticky" id="sticky"><div class="sp">15 <small>درهماً</small></div><a class="btn btn-gold" href="#order" id="stickyCta"><svg class="i"><use href="#i-bag"/></svg> اطلب الآن</a></div>
+<div class="sticky" id="sticky"><div class="sp"><small>من</small> 69 <small>درهماً</small></div><a class="btn btn-gold" href="#order" id="stickyCta"><svg class="i"><use href="#i-bag"/></svg> اطلب الآن</a></div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="السلة">
   <div class="dh"><h3>سلتك</h3><button class="x" id="closeDr" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="list" id="drList"></div>
-  <div class="total"><span>المجموع</span><b id="drTotal">0</b></div>
+  <div class="pnote"></div><div class="total"><span>المجموع</span><b id="drTotal">0</b></div>
   <a class="btn btn-gold" href="#order" id="drGo" style="margin-top:12px">إتمام الطلب</a>
 </aside>
 
@@ -466,6 +474,13 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
   <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:8px"><svg class="i"><use href="#i-wa"/></svg> تأكيد سريع عبر واتساب</a>
   <button class="btn btn-ghost" id="mClose" style="width:100%;margin-top:10px">العودة إلى المتجر</button>
 </div></div>
+<div class="modal" id="picker"><div class="card">
+  <h3>اختر عطورك الأربعة</h3>
+  <p style="color:var(--mute);margin:-6px 0 12px">باقة 4 عطور بـ 149 درهماً — <span id="pkCount">0</span>/4</p>
+  <div class="pk-grid" id="pkGrid"></div>
+  <button class="btn btn-gold" id="pkOk" style="width:100%;margin-top:14px" disabled>أضف الباقة إلى السلة</button>
+  <button class="btn btn-ghost" id="pkClose" style="width:100%;margin-top:10px">إلغاء</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -473,7 +488,8 @@ footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)
 const CONFIG = {
   sheetUrl: "",                 // Google Apps Script web-app URL (see SHEET-SETUP.md). Empty = orders go to WhatsApp.
   whatsapp: "212618439834",     // 0618439834 in international format
-  price: 15,
+  price: 69,                    // one bottle
+  packs: [{n:7, price:199, name:"المجموعة الكاملة"}, {n:4, price:149, name:"باقة 4 عطور"}],
   currency: "درهم",
   brand: "ÉLORA"
 };
@@ -495,7 +511,7 @@ const MOODS = [
 const FAQ = [
   ["كيف أطلب؟","اختر عطرك وأضفه إلى السلة، ثم املأ الاسم ورقم الهاتف والعنوان واضغط «تأكيد الطلب». يمكنك أيضاً الطلب مباشرة عبر واتساب."],
   ["هل أدفع عبر الإنترنت؟","لا. هذه الصفحة لا تطلب أي معلومات بنكية. نتواصل معك لتأكيد الطلب وتفاصيل التوصيل والدفع."],
-  ["كم سعر العطر؟","كل عطر من المجموعة بـ 15 درهماً، ويُحسب المجموع حسب عدد العطور التي تختارها."],
+  ["كم الأسعار؟","العطر الواحد 69 درهماً، باقة 4 عطور تختارها بنفسك 149 درهماً، والمجموعة الكاملة (7 عطور) 199 درهماً. السلة تطبّق أفضل سعر تلقائياً حسب عدد العطور."],
   ["هل يمكنني اختيار أكثر من عطر؟","نعم، أضف ما تشاء من العطور وبالكمية التي تريد، أو اختر المجموعة الكاملة بضغطة واحدة."],
   ["كيف أتواصل معكم؟","عبر واتساب على الرقم 0618439834، وسنرد عليك في أقرب وقت."]
 ];
@@ -534,7 +550,28 @@ let cart = {};
 try { cart = JSON.parse(localStorage.getItem("elora_cart") || "{}") || {}; } catch (e) { cart = {}; }
 const save = () => { try { localStorage.setItem("elora_cart", JSON.stringify(cart)); } catch (e) {} };
 const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-const total = () => count() * CONFIG.price;
+function bestPrice(n){ // cheapest mix of 7-packs, 4-packs and singles for n bottles
+  let best = {price: n * CONFIG.price, packs: []};
+  const [P7, P4] = CONFIG.packs;
+  for (let a = 0; a * P7.n <= n; a++) for (let b = 0; a * P7.n + b * P4.n <= n; b++){
+    const r = n - a * P7.n - b * P4.n, price = a * P7.price + b * P4.price + r * CONFIG.price;
+    if (price < best.price) best = {price, packs: [...Array(a).fill(P7), ...Array(b).fill(P4)], singles: r};
+  }
+  if (!best.singles && best.singles !== 0) best.singles = n;
+  return best;
+}
+const total = () => bestPrice(count()).price;
+function priceNote(){
+  const n = count(); if (!n) return "";
+  const bp = bestPrice(n), full = n * CONFIG.price, save = full - bp.price;
+  let h = "";
+  if (bp.packs.length) h += `<div class="deal">طُبّق تلقائياً: ${bp.packs.map(p => p.name).join(" + ")}${bp.singles ? ` + ${bp.singles} منفرد` : ""} — وفّرت <b>${save} درهماً</b></div>`;
+  // honest upsell: smallest k so that n+k bottles cost <= current, or the next pack
+  for (let k = 1; k <= 3; k++){ const np = bestPrice(n + k).price; if (np <= bp.price){ h += `<div class="nudge">أضف ${k === 1 ? "عطراً واحداً" : k === 2 ? "عطرين" : "3 عطور"} وادفع <b>${np} درهماً</b> فقط بدل ${bp.price}</div>`; return h; } }
+  if (n < 4) h += `<div class="nudge">أضف ${4 - n === 1 ? "عطراً واحداً" : (4 - n) + " عطور"} لتحصل على باقة 4 عطور بـ 149 درهماً</div>`;
+  else if (n < 7) h += `<div class="nudge">أضف ${7 - n === 1 ? "عطراً واحداً" : (7 - n) + " عطور"} وخذ المجموعة الكاملة بـ 199 درهماً</div>`;
+  return h;
+}
 function add(id, n = 1, fromEl){
   cart[id] = (cart[id] || 0) + n; if (cart[id] <= 0) delete cart[id];
   save(); renderCart();
@@ -554,6 +591,7 @@ function renderCart(){
   const L = lines(), html = L.length ? L.map(([id, q]) => itemRow(id, q)).join("") : quickPick();
   $("#summary").innerHTML = html; $("#drList").innerHTML = html;
   $("#totalEl").textContent = fmt(total()); $("#drTotal").textContent = fmt(total());
+  $$(".pnote").forEach(el => el.innerHTML = priceNote());
   const n = $("#cartN"); n.textContent = count(); n.classList.toggle("on", count() > 0);
 }
 document.addEventListener("click", e => {
@@ -712,21 +750,38 @@ document.addEventListener("click", e => {
 
 /* ---------- bundles ---------- */
 const BUNDLES = [
-  {t:"عطر واحد", ids:["ward"], c:"جرّب توقيعك الأول", pick:true},
-  {t:"ثلاثي الأمزجة", ids:["amber","ward","zuhur"], c:"دافئ · ناعم · منعش", tag:"مثالي كهدية"},
-  {t:"المجموعة الكاملة", ids:PRODUCTS.map(p => p.id), c:"العطور السبعة كلها", star:true, tag:"لمحبي التنوع"}
+  {t:"عطر واحد", ids:["ward"], c:"جرّب توقيعك الأول", pick:true, price:CONFIG.price, n:1},
+  {t:"باقة 4 عطور", ids:["amber","ward","zuhur","almas"], c:"اختر العطور الأربعة بنفسك", tag:"مثالية كهدية", choose:4, price:CONFIG.packs[1].price, n:4},
+  {t:"المجموعة الكاملة", ids:PRODUCTS.map(p => p.id), c:"العطور السبعة كلها", star:true, tag:"أفضل قيمة", price:CONFIG.packs[0].price, n:7}
 ];
 $("#bundlesEl").innerHTML = BUNDLES.map((b, k) => `<div class="bundle rv ${b.star ? "star" : ""}">${b.tag ? `<span class="tag">${b.tag}</span>` : ""}
   <h3>${b.t}</h3><div class="cnt">${b.c}</div>
   <div class="stack">${b.ids.slice(0, 7).map(id => `<img src="${img(id)}" alt="" loading="lazy">`).join("")}</div>
-  <div class="bp">${b.ids.length * CONFIG.price} <small>درهماً</small></div><div class="per">${b.ids.length} × ${CONFIG.price} درهماً</div>
-  <button class="btn ${b.star ? "btn-gold" : "btn-line"}" data-bundle="${k}">${b.pick ? "اختر عطرك" : "أضف المجموعة"}</button></div>`).join("");
+  <div class="bp">${b.price} <small>درهماً</small></div><div class="per">${b.n > 1 ? `${Math.round(b.price / b.n)} درهماً للعطر · وفّر ${b.n * CONFIG.price - b.price} درهماً` : "للعطر الواحد"}</div>
+  <button class="btn ${b.star ? "btn-gold" : "btn-line"}" data-bundle="${k}">${b.pick ? "اختر عطرك" : b.choose ? "اختر عطورك الأربعة" : "أضف المجموعة"}</button></div>`).join("");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-bundle]"); if (!b) return;
   const B = BUNDLES[+b.dataset.bundle];
   if (B.pick){ $("#collection").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
+  if (B.choose){ openPicker(); return; }
   B.ids.forEach(id => { cart[id] = (cart[id] || 0) + 1; }); save(); renderCart(); toast(B.ids[0]); flyToCart(B.ids[0], b); setTimeout(openDr, 700);
 });
+
+/* ---------- 4-pack picker ---------- */
+let pk = [];
+function drawPicker(){
+  $("#pkGrid").innerHTML = PRODUCTS.map(p => `<button type="button" class="pk ${pk.includes(p.id) ? "on" : ""}" data-pk="${p.id}" style="--pc:${p.c}"><img src="${img(p.id)}" alt=""><span>${p.ar}</span></button>`).join("");
+  $("#pkCount").textContent = pk.length; $("#pkOk").disabled = pk.length !== 4;
+}
+function openPicker(){ pk = []; drawPicker(); $("#picker").classList.add("on"); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pk]"); if (!b) return;
+  const id = b.dataset.pk;
+  if (pk.includes(id)) pk = pk.filter(x => x !== id); else if (pk.length < 4) pk.push(id); else { toastMsg("الباقة 4 عطور فقط"); return; }
+  drawPicker();
+});
+$("#pkClose").onclick = () => $("#picker").classList.remove("on");
+$("#pkOk").onclick = () => { pk.forEach(id => { cart[id] = (cart[id] || 0) + 1; }); save(); renderCart(); $("#picker").classList.remove("on"); toast(pk[0]); setTimeout(openDr, 400); };
 
 /* ---------- FAQ ---------- */
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details class="rv"><summary>${q}<svg class="i"><use href="#i-plus"/></svg></summary><p>${a}</p></details>`).join("");
@@ -753,7 +808,8 @@ function validate(){
 form.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true"){ const r = rules[e.target.name]?.(e.target.value); if (r === true){ e.target.setAttribute("aria-invalid", false); e.target.parentElement.querySelector(".err").textContent = ""; } } });
 function orderText(d){
   const L = lines().map(([id, q]) => `- ${byId[id].ar} × ${q}`).join("\n");
-  return `طلب جديد — ${CONFIG.brand}\n${L}\nالمجموع: ${fmt(total())}\n\nالاسم: ${d.name}\nالهاتف: ${d.phone}\nالمدينة: ${d.city}\nالعنوان: ${d.address}${d.note ? "\nملاحظة: " + d.note : ""}`;
+  const bp = bestPrice(count()), off = bp.packs.map(p => p.name).join(" + ");
+  return `طلب جديد — ${CONFIG.brand}\n${L}${off ? "\nالعرض: " + off : ""}\nالمجموع: ${fmt(total())}\n\nالاسم: ${d.name}\nالهاتف: ${d.phone}\nالمدينة: ${d.city}\nالعنوان: ${d.address}${d.note ? "\nملاحظة: " + d.note : ""}`;
 }
 $("[data-wa-order]").addEventListener("click", e => {
   e.preventDefault();
@@ -770,7 +826,7 @@ form.addEventListener("submit", async e => {
   const d = Object.fromEntries(new FormData(form)); d.phone = normPhone(d.phone);
   const payload = {
     date: new Date().toISOString(), name: d.name.trim(), phone: d.phone, city: d.city.trim(), address: d.address.trim(), note: (d.note || "").trim(),
-    items: lines().map(([id, q]) => `${byId[id].ar} x${q}`).join(" | "), quantity: count(), total: total(), currency: "MAD",
+    items: lines().map(([id, q]) => `${byId[id].ar} x${q}`).join(" | "), quantity: count(), total: total(), offer: bestPrice(count()).packs.map(p => p.name).join(" + "), currency: "MAD",
     page: location.href.split("#")[0], ua: navigator.userAgent.slice(0, 160)
   };
   const msg = orderText(d);
