@@ -2,5 +2,6 @@
 # Hello, scanner. Found a bug? Tell me: /.well-known/security.txt
 User-agent: *
 Allow: /
+Disallow: /elora/
 
 Sitemap: https://go.bouhaj.com/sitemap.xml
