@@ -69,6 +69,7 @@
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
   <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6.5c0-1 1-1.5 1-2.5M13 6.5c0-1 1-1.5 1-2.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4L12 16.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/></symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8zM12 8s1.5-4.5 4-3.5S15 8 12 8z"/></symbol>
@@ -123,12 +124,13 @@
 <script>
 const STORE = {whatsapp: "212618439834", phone: "0618439834"};
 const P = window.CATALOG || [], CATS = window.CATS || [];
-const CAT_ICON = {kitchen: "pot", home: "home", comfort: "shield", kids: "gift", tech: "phone"};
+const CAT_ICON = {kitchen: "pot", home: "home", comfort: "shield", kids: "gift", tech: "phone", winter: "drop"};
 const HERO = {
   "coupe-legumes": {k: "الأكثر طلباً", bg: "linear-gradient(120deg,#0f5132,#16a34a 55%,#22c55e)", p: "13 شفرة، سلة للغسيل وعلبة تخزين."},
   "humidificateur": {k: "جديد", bg: "linear-gradient(120deg,#3b0764,#7c3aed 55%,#a78bfa)", p: "رذاذ ناعم وضو بالألوان فالبيت."},
   "astronaute": {k: "هدية للدراري", bg: "linear-gradient(120deg,#0c1445,#1d4ed8 55%,#60a5fa)", p: "سماء ديال النجوم فبيت النعاس."},
   "gaufrier": {k: "للفطور", bg: "linear-gradient(120deg,#7c2d12,#ea580c 55%,#fb923c)", p: "وافل مقرمش فدقائق."},
+  "veste-pluie": {k: "موسم الشتا", bg: "linear-gradient(120deg,#0c4a6e,#0284c7 55%,#38bdf8)", p: "خفيفة، بالقبّعة، وكتطوا فالصاك."},
   "table-roulante": {k: "للدار", bg: "linear-gradient(120deg,#292524,#57534e 55%,#a8a29e)", p: "3 طبقات وعجلات بالفرامل."}
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

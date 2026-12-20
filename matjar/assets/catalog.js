@@ -10,6 +10,15 @@ window.CATALOG = [
   "badge": "جوج بـ 299"
  },
  {
+  "slug": "veste-pluie",
+  "name": "جاكيط واقية من الشتا بالقبّعة",
+  "img": "rc-hero",
+  "price": 149,
+  "price2": 229,
+  "cat": "winter",
+  "badge": "جوج بـ 229"
+ },
+ {
   "slug": "humidificateur",
   "name": "مرطب الهواء الكريستالي بالألوان",
   "img": "hm-hero",
@@ -46,4 +55,4 @@ window.CATALOG = [
   "badge": "جوج بـ 549"
  }
 ];
-window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"]];
+window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];
