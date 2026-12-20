@@ -96,3 +96,6 @@ footer.ft{background:var(--navy);color:#c9d0dc;margin-top:40px;padding:34px 0 11
 .fab-wa .i{width:28px;height:28px}
 @media(min-width:900px){.fab-wa{bottom:24px}}
 [hidden]{display:none!important}
+
+.logo .lg{width:52px;height:52px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(160,100,0,.25));transition:transform .3s}
+.logo:hover .lg{transform:rotate(-6deg) scale(1.06)}
