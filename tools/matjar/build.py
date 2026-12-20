@@ -42,7 +42,7 @@ def body(p):
     usesSec = f'''
   <section class="sec">
     <div class="sec-h rv"><h2>{E(p.get("usesTitle", "شوف التفاصيل"))}</h2></div>
-    <div class="mosaic" id="mosaic">{uses}</div>
+    <div class="mosaic{" n4" if len(p["uses"]) == 4 else ""}" id="mosaic">{uses}</div>
   </section>''' if p["uses"] else ""
     return f'''
 <main class="wrap">

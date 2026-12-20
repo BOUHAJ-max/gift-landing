@@ -8,6 +8,42 @@ window.CATALOG = [
   "price2": 299,
   "cat": "kitchen",
   "badge": "جوج بـ 299"
+ },
+ {
+  "slug": "humidificateur",
+  "name": "مرطب الهواء الكريستالي بالألوان",
+  "img": "hm-hero",
+  "price": 199,
+  "price2": 339,
+  "cat": "home",
+  "badge": "جوج بـ 339"
+ },
+ {
+  "slug": "astronaute",
+  "name": "رائد الفضاء: بروجكتور النجوم والسماء",
+  "img": "as-hero",
+  "price": 229,
+  "price2": 399,
+  "cat": "kids",
+  "badge": "جوج بـ 399"
+ },
+ {
+  "slug": "gaufrier",
+  "name": "ماكينة الوافل الصغيرة للبيت",
+  "img": "wf-ar",
+  "price": 249,
+  "price2": 429,
+  "cat": "kitchen",
+  "badge": "جوج بـ 429"
+ },
+ {
+  "slug": "table-roulante",
+  "name": "طابلة متحركة بـ 3 طبقات وعجلات",
+  "img": "tb-living",
+  "price": 299,
+  "price2": 549,
+  "cat": "home",
+  "badge": "جوج بـ 549"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"]];

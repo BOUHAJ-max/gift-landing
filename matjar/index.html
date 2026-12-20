@@ -11,17 +11,23 @@
 <link rel="preload" href="fonts/plex-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/store.css">
 <style>
-.hero{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(120deg,#0f5132,#16a34a 55%,#22c55e);color:#fff;min-height:260px;display:grid;grid-template-columns:1fr;align-items:center}
-@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;min-height:340px}}
-.hero .tx{padding:28px 24px;position:relative;z-index:1}
-.hero .k{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-.hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.35;margin:12px 0 8px;font-weight:800}
-.hero p{margin:0 0 18px;opacity:.92}
-.hero .pr{display:inline-flex;align-items:baseline;gap:6px;background:#fff;color:var(--price);border-radius:12px;padding:4px 14px;font-weight:800;margin-inline-start:10px}
-.hero .pr b{font-size:26px}
-.hero .im{height:100%;min-height:230px;background:#fff url(media/cl-hero.webp) center/cover;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
-@media(max-width:819px){.hero .im{clip-path:none;min-height:240px}}
-.hero .btn{background:#fff;color:var(--buy2);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.hero{margin-top:16px;position:relative}
+.hs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;scroll-behavior:smooth;direction:ltr}
+.hs::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;direction:rtl;display:grid;grid-template-columns:1fr;align-items:center;color:#fff;min-height:250px;overflow:hidden;position:relative}
+@media(min-width:820px){.slide{grid-template-columns:1.1fr .9fr;min-height:330px}}
+.slide .tx{padding:24px 22px;position:relative;z-index:1}
+.slide .k{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.slide h2{font-size:clamp(24px,4.4vw,38px);line-height:1.35;margin:10px 0 6px;font-weight:800}
+.slide p{margin:0 0 16px;opacity:.92;font-size:15px}
+.slide .pr{display:inline-flex;align-items:baseline;gap:6px;background:#fff;color:var(--price);border-radius:12px;padding:4px 14px;font-weight:800;margin-inline-start:10px}
+.slide .pr b{font-size:24px}
+.slide .btn{background:#fff;color:#14532d;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.slide .im{align-self:stretch;min-height:220px;background:#fff center/cover no-repeat}
+@media(min-width:820px){.slide .im{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}}
+.hdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.hdots button{width:8px;height:8px;border-radius:99px;background:#d5dae2;padding:0;transition:.3s}
+.hdots button.on{width:24px;background:var(--deal)}
 .cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:16px 2px 4px}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;box-shadow:var(--sh);transition:.2s;border:1.5px solid transparent}
@@ -62,6 +68,7 @@
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
   <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6.5c0-1 1-1.5 1-2.5M13 6.5c0-1 1-1.5 1-2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4L12 16.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/></symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8zM12 8s1.5-4.5 4-3.5S15 8 12 8z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
@@ -81,22 +88,12 @@
 </div></header>
 
 <main class="wrap">
-  <section class="hero rv">
-    <div class="tx">
-      <span class="k"><svg class="i" style="width:16px;height:16px"><use href="#i-sparkle"/></svg> منتج الأسبوع</span>
-      <h1>قطاعة الخضرة 16 في 1</h1>
-      <p>13 شفرة، سلة للغسيل وعلبة تخزين — سلاطة كاملة فدقائق.</p>
-      <a class="btn" href="coupe-legumes/"><svg class="i"><use href="#i-bag"/></svg> شوف المنتج</a><span class="pr"><b>199</b> درهم</span>
-    </div>
-    <div class="im" role="img" aria-label="قطاعة الخضرة"></div>
+  <section class="hero rv" aria-label="منتجات مختارة">
+    <div class="hs" id="hs"></div>
+    <div class="hdots" id="hdots"></div>
   </section>
 
-  <div class="cats" id="cats">
-    <button class="cat on" data-c="all"><svg class="i"><use href="#i-sparkle"/></svg>الكل</button>
-    <button class="cat" data-c="kitchen"><svg class="i"><use href="#i-pot"/></svg>المطبخ</button>
-    <button class="cat" data-c="home"><svg class="i"><use href="#i-home"/></svg>الدار والترتيب</button>
-    <button class="cat" data-c="gift"><svg class="i"><use href="#i-gift"/></svg>هدايا</button>
-  </div>
+  <div class="cats" id="cats"></div>
 
   <div class="usp">
     <div><svg class="i"><use href="#i-cash"/></svg><span>الدفع عند الاستلام<small>كتخلص ملي توصلك السلعة</small></span></div>
@@ -106,7 +103,7 @@
   </div>
 
   <section class="sec">
-    <div class="sec-h"><h2>المنتجات</h2></div>
+    <div class="sec-h"><h2 id="gridT">كل المنتجات</h2><span style="color:var(--mute);font-size:13.5px" id="gridN"></span></div>
     <div class="grid" id="grid"></div>
   </section>
 </main>
@@ -121,28 +118,55 @@
 </div></footer>
 <a class="fab-wa" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="واتساب" style="bottom:24px"><svg class="i"><use href="#i-wa"/></svg></a>
 
+<script src="assets/catalog.js"></script>
 <script>
 const STORE = {whatsapp: "212618439834", phone: "0618439834"};
-/* Add products here as the store grows */
-const PRODUCTS = [
-  {name: "قطاعة الخضرة 16 في 1 مع السلة", url: "coupe-legumes/", img: "media/cl-in-use.webp", price: 199, badge: "جوج بـ 299", cat: "kitchen"}
-];
-const $ = s => document.querySelector(s);
+const P = window.CATALOG || [], CATS = window.CATS || [];
+const CAT_ICON = {kitchen: "pot", home: "home", comfort: "shield", kids: "gift", tech: "phone"};
+const HERO = {
+  "coupe-legumes": {k: "الأكثر طلباً", bg: "linear-gradient(120deg,#0f5132,#16a34a 55%,#22c55e)", p: "13 شفرة، سلة للغسيل وعلبة تخزين."},
+  "humidificateur": {k: "جديد", bg: "linear-gradient(120deg,#3b0764,#7c3aed 55%,#a78bfa)", p: "رذاذ ناعم وضو بالألوان فالبيت."},
+  "astronaute": {k: "هدية للدراري", bg: "linear-gradient(120deg,#0c1445,#1d4ed8 55%,#60a5fa)", p: "سماء ديال النجوم فبيت النعاس."},
+  "gaufrier": {k: "للفطور", bg: "linear-gradient(120deg,#7c2d12,#ea580c 55%,#fb923c)", p: "وافل مقرمش فدقائق."},
+  "table-roulante": {k: "للدار", bg: "linear-gradient(120deg,#292524,#57534e 55%,#a8a29e)", p: "3 طبقات وعجلات بالفرامل."}
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const waG = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent("السلام عليكم، عندي سؤال على منتج فالمتجر.")}`;
 ["#hdWa","#fabWa","#ftWa"].forEach(s => $(s).href = waG);
 $("#ftPhone").href = `tel:${STORE.phone}`; $("#ftPhone span").textContent = STORE.phone.replace(/(\d{2})(?=\d)/g, "$1 ");
 $("#yr").textContent = new Date().getFullYear();
+
+/* hero slider */
+const hs = $("#hs");
+hs.innerHTML = P.map(p => { const h = HERO[p.slug] || {k: "منتج مختار", bg: "linear-gradient(120deg,#0f5132,#16a34a)", p: ""};
+  return `<div class="slide" style="background:${h.bg}"><div class="tx"><span class="k"><svg class="i" style="width:16px;height:16px"><use href="#i-sparkle"/></svg> ${h.k}</span><h2>${p.name}</h2><p>${h.p}</p><a class="btn" href="${p.slug}/"><svg class="i"><use href="#i-bag"/></svg> شوف المنتج</a><span class="pr"><b>${p.price}</b> درهم</span></div><div class="im" style="background-image:url(media/${p.img}.webp)" role="img" aria-label="${p.name}"></div></div>`; }).join("");
+$("#hdots").innerHTML = P.map((_, i) => `<button type="button" aria-label="${i+1}"></button>`).join("");
+let hi = 0;
+const goH = i => { hi = (i + P.length) % P.length; hs.scrollTo({left: hi * hs.clientWidth}); };
+const syncH = () => { hi = Math.round(hs.scrollLeft / hs.clientWidth); $$("#hdots button").forEach((b, k) => b.classList.toggle("on", k === hi)); };
+hs.addEventListener("scroll", () => { cancelAnimationFrame(syncH.r); syncH.r = requestAnimationFrame(syncH); }, {passive: true});
+$("#hdots").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ goH([...b.parentNode.children].indexOf(b)); clearInterval(hAuto); } });
+let hAuto = setInterval(() => goH(hi + 1), 5000);
+hs.addEventListener("pointerdown", () => clearInterval(hAuto), {once: true});
+syncH();
+
+/* categories */
+const used = CATS.filter(([c]) => P.some(p => p.cat === c));
+$("#cats").innerHTML = `<button class="cat on" data-c="all"><svg class="i"><use href="#i-sparkle"/></svg>الكل</button>` + used.map(([c, n]) => `<button class="cat" data-c="${c}"><svg class="i"><use href="#i-${CAT_ICON[c] || "box"}"/></svg>${n}</button>`).join("");
+
+/* grid */
+const card = p => `<a class="pc" href="${p.slug}/"><div class="ph"><img src="media/${p.img}.webp" alt="${p.name}" loading="lazy" width="800" height="800">${p.badge ? `<span class="b">${p.badge}</span>` : ""}</div><div class="bd"><b>${p.name}</b><div class="pp">${p.price} درهم</div><div class="fs"><svg class="i"><use href="#i-truck"/></svg>توصيل مجاني</div><span class="btn btn-buy go">اطلب دابا</span></div></a>`;
 function render(cat = "all", q = ""){
-  const list = PRODUCTS.filter(p => (cat === "all" || p.cat === cat) && p.name.includes(q));
-  const soon = Math.max(0, 4 - list.length);
-  $("#grid").innerHTML = list.map(p => `<a class="pc" href="${p.url}"><div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge ? `<span class="b">${p.badge}</span>` : ""}</div><div class="bd"><b>${p.name}</b><div class="pp">${p.price} درهم</div><div class="fs"><svg class="i"><use href="#i-truck"/></svg>توصيل مجاني</div><span class="btn btn-buy go">اطلب دابا</span></div></a>`).join("")
-    + Array.from({length: soon}, () => `<div class="pc soon"><div class="ph"><svg class="i"><use href="#i-box"/></svg></div><div class="bd"><b>منتج جديد قريباً</b><div style="color:var(--mute);font-size:13px">ترقبونا</div></div></div>`).join("");
+  const list = P.filter(p => (cat === "all" || p.cat === cat) && p.name.includes(q));
+  $("#grid").innerHTML = list.map(card).join("") || `<p style="color:var(--mute)">ما لقينا حتى منتج بهاد الاسم.</p>`;
+  $("#gridT").textContent = cat === "all" ? "كل المنتجات" : (CATS.find(c => c[0] === cat) || [, ""])[1];
+  $("#gridN").textContent = `${list.length} منتجات`;
 }
-document.getElementById("cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (!b) return; document.querySelectorAll(".cat").forEach(x => x.classList.toggle("on", x === b)); render(b.dataset.c, $("#q").value.trim()); });
-$("#q").addEventListener("input", e => render(document.querySelector(".cat.on").dataset.c, e.target.value.trim()));
-render();
+$("#cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (!b) return; $$(".cat").forEach(x => x.classList.toggle("on", x === b)); render(b.dataset.c, $("#q").value.trim()); });
+$("#q").addEventListener("input", e => render($(".cat.on").dataset.c, e.target.value.trim()));
+if (location.hash){ const b = $(`.cat[data-c="${location.hash.slice(1)}"]`); if (b) b.click(); else render(); } else render();
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold: .1});
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
+$$(".rv").forEach(el => io.observe(el));
 </script>
 <script>
 /* Meta Pixel — store */
