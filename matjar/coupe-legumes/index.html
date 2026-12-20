@@ -7,10 +7,10 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
-<title>قطاعة الخضرة 16 في 1 مع السلة — متجر بوهاج | الدفع عند الاستلام</title>
+<title>قطاعة الخضرة 16 في 1 — متجر بوهاج | الدفع عند الاستلام</title>
 <meta name="description" content="قطاعة الخضرة 16 في 1: 13 شفرة، سلة تصفية وعلبة تخزين. قطعة بـ 199 درهم وجوج بـ 299 درهم. التوصيل مجاني والدفع عند الاستلام.">
 <meta property="og:title" content="قطاعة الخضرة 16 في 1 — متجر بوهاج">
-<meta property="og:description" content="قطّع، بشّر وفرّم فثواني. التوصيل مجاني والدفع عند الاستلام.">
+<meta property="og:description" content="قطاعة الخضرة 16 في 1: 13 شفرة، سلة تصفية وعلبة تخزين. قطعة بـ 199 درهم وجوج بـ 299 درهم. التوصيل مجاني والدفع عند الاستلام.">
 <meta property="og:image" content="https://go.bouhaj.com/matjar/media/cl-in-use.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5a1f'/%3E%3Cpath d='M9 12h14l-1.5 11h-11z' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M12.5 12a3.5 3.5 0 0 1 7 0' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/plex-400.woff" as="font" type="font/woff" crossorigin>
@@ -100,20 +100,21 @@ h1.t{font-size:23px;line-height:1.5;margin:0 0 8px;font-weight:800;letter-spacin
 .feat b{display:block;font-size:15.5px;margin-bottom:2px}
 .feat p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.6}
 
-/* image carousel of uses */
-.car{position:relative}
-.car .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;scroll-behavior:smooth}
-.car .rail::-webkit-scrollbar{display:none}
-.car .it{flex:0 0 78%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh);cursor:zoom-in}
-@media(min-width:700px){.car .it{flex-basis:calc(33.333% - 8px)}}
-.car .it img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
-.car .it:hover img{transform:scale(1.04)}
-.car .it figcaption{padding:10px 14px;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px}
-.car .it figcaption .i{color:var(--buy);width:18px;height:18px}
-.car .cbtn{position:absolute;top:40%;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--sh2);display:none;place-items:center;z-index:2}
-@media(min-width:700px){.car .cbtn{display:grid}}
-.car .cbtn.p{right:-10px}.car .cbtn.n{left:-10px}
-
+/* uses mosaic: calm grid, no side-scrolling */
+.mosaic{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mosaic figure{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.mosaic figure:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.mosaic .ph{aspect-ratio:1;background:#fff;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{padding:9px 12px 11px;font-weight:700;font-size:13.5px;line-height:1.45;display:flex;align-items:flex-start;gap:6px}
+.mosaic figcaption .i{color:var(--buy);width:16px;height:16px;flex:none;margin-top:3px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#d5dae2;transition:.3s}
+.dots i.on{width:22px;background:var(--deal)}
+@media(min-width:700px){.dots{display:none}}
+@media(max-width:699px){.thumbs{display:none}}
 /* steps */
 .steps{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -219,7 +220,18 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.4 2-4.5.3 1.6 1.2 2.6 2.2 2.6C11 8.5 11 5.6 12 3z"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2.2"/><path d="M8 19h8M12 16v3"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.4a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r=".6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4L12 16.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M4 8h16v4H4zM6 12v6M18 12v6"/><circle cx="6" cy="19.5" r="1.3"/><circle cx="18" cy="19.5" r="1.3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11 3.5v2.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
     <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
@@ -253,7 +265,7 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
   <div class="track">
     <div class="msg"><svg class="i"><use href="#i-cash"/></svg> الدفع عند الاستلام — ما تخلص حتى توصلك السلعة</div>
     <div class="msg"><svg class="i"><use href="#i-truck"/></svg> التوصيل مجاني لجميع مدن المغرب</div>
-    <div class="msg"><svg class="i"><use href="#i-gift"/></svg> عرض خاص: جوج قطاعات بـ 299 درهم فقط</div>
+    <div class="msg"><svg class="i"><use href="#i-gift"/></svg> عرض خاص: جوج قطع بـ 299 درهم فقط</div>
   </div>
 </div>
 
@@ -271,37 +283,31 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
   </div>
 </header>
 
+
 <main class="wrap">
   <nav class="crumbs" aria-label="مسار التصفح">
     <a href="../"><svg class="i"><use href="#i-home"/></svg></a><svg class="i"><use href="#i-left"/></svg>
-    <a href="../">المطبخ والدار</a><svg class="i"><use href="#i-left"/></svg>
+    <a href="../#kitchen">المطبخ</a><svg class="i"><use href="#i-left"/></svg>
     <span>قطاعة الخضرة 16 في 1</span>
   </nav>
 
-  <!-- ===== Product ===== -->
   <section class="pd">
     <div class="card gal">
       <div class="stage">
-        <div class="badge-tl">
-          <span class="chip deal"><svg class="i"><use href="#i-bolt"/></svg> عرض جوج قطع</span>
-          <span class="chip green"><svg class="i"><use href="#i-truck"/></svg> توصيل مجاني</span>
-        </div>
+        <div class="badge-tl"><span class="chip deal"><svg class="i"><use href="#i-bolt"/></svg> عرض جوج قطع</span><span class="chip green"><svg class="i"><use href="#i-truck"/></svg> توصيل مجاني</span></div>
         <div class="slides" id="slides"></div>
         <button class="nav-b prev" id="gPrev" aria-label="السابقة"><svg class="i"><use href="#i-right"/></svg></button>
         <button class="nav-b next" id="gNext" aria-label="التالية"><svg class="i"><use href="#i-left"/></svg></button>
         <div class="count" id="gCount">1 / 1</div>
       </div>
+      <div class="dots" id="dots"></div>
       <div class="thumbs" id="thumbs"></div>
     </div>
 
     <div class="card info">
-      <div class="tags">
-        <span class="tag"><svg class="i"><use href="#i-check"/></svg> متوفر فالمخزون</span>
-        <span class="tag o"><svg class="i"><use href="#i-sparkle"/></svg> 13 شفرة ستانلس</span>
-      </div>
+      <div class="tags"><span class="tag"><svg class="i"><use href="#i-check"/></svg> متوفر فالمخزون</span><span class="tag o"><svg class="i"><use href="#i-sparkle"/></svg> 13 شفرة ستانلس</span></div>
       <h1 class="t">قطاعة الخضرة 16 في 1 — مع السلة وعلبة التخزين</h1>
       <p class="sub">قطّعي البصلة، الماطيشة، الخيار والبطاطا فثواني بلا دموع وبلا تعب. كتجي مع سلة لغسل الخضرة، علبة شفافة كتجمع فيها كلشي، وواقي اليدين باش ما تجرحيش صوابعك.</p>
-
       <div class="pricebox">
         <div>
           <div class="price"><b id="pPrice">199</b><span>درهم</span></div>
@@ -309,87 +315,42 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
         </div>
         <div class="shipfree"><svg class="i"><use href="#i-truck"/></svg> التوصيل مجاني</div>
       </div>
-
       <div class="offers" id="offers" role="radiogroup" aria-label="اختر العرض"></div>
-
       <div class="cta-row">
         <a class="btn btn-buy w100" href="#order" id="ctaMain"><svg class="i"><use href="#i-bag"/></svg> اطلب دابا — الدفع عند الاستلام</a>
         <a class="btn btn-wa w100" id="ctaWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
       </div>
-
       <div class="trust">
         <div><svg class="i"><use href="#i-cash"/></svg>الدفع عند الاستلام</div>
         <div><svg class="i"><use href="#i-truck"/></svg>توصيل مجاني</div>
         <div><svg class="i"><use href="#i-phone"/></svg>كنتصلو بيك نأكدو</div>
         <div><svg class="i"><use href="#i-shield"/></svg>ما تخلص حتى تستلم</div>
       </div>
-
       <div class="alert green"><svg class="i"><use href="#i-clock"/></svg><div>من بعد ما تسجل الطلب، فريقنا كيتصل بيك باش يأكد معاك العنوان قبل الإرسال.</div></div>
     </div>
   </section>
 
-  <!-- ===== Features ===== -->
   <section class="sec">
-    <div class="sec-h rv"><h2>علاش غادي تعجبك؟</h2></div>
-    <div class="feats">
-      <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-grid"/></svg></div><b>13 شفرة</b><p>مكعبات كبار وصغار، شرائح، بشر، تموجات وأصابع البطاطا.</p></div>
-      <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-drop"/></svg></div><b>سلة للغسيل</b><p>غسّل الخضرة وصفّيها فنفس العلبة بلا ما توسخ بزاف ديال الماعن.</p></div>
-      <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-hand"/></svg></div><b>واقي اليدين</b><p>صوابعك بعاد على الشفرات، والقاعدة ما كتزلقش.</p></div>
-      <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><b>كيربح ليك الوقت</b><p>سلاطة كاملة فدقائق — مثالية لرمضان والعراضات.</p></div>
-    </div>
+    <div class="sec-h rv"><h2>علاش غادي يعجبك؟</h2></div>
+    <div class="feats"><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-grid"/></svg></div><b>13 شفرة</b><p>مكعبات كبار وصغار، شرائح، بشر، تموجات وأصابع البطاطا.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-drop"/></svg></div><b>سلة للغسيل</b><p>غسّل الخضرة وصفّيها فنفس العلبة بلا ما توسخ بزاف ديال الماعن.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-hand"/></svg></div><b>واقي اليدين</b><p>صوابعك بعاد على الشفرات، والقاعدة ما كتزلقش.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><b>كيربح ليك الوقت</b><p>سلاطة كاملة فدقائق — مثالية لرمضان والعراضات.</p></div></div>
   </section>
 
-  <!-- ===== Uses carousel ===== -->
   <section class="sec">
     <div class="sec-h rv"><h2>شوف شنو تقدر تدير بيها</h2></div>
-    <div class="car rv" id="car1">
-      <button class="cbtn p" aria-label="السابق"><svg class="i"><use href="#i-right"/></svg></button>
-      <div class="rail"></div>
-      <button class="cbtn n" aria-label="التالي"><svg class="i"><use href="#i-left"/></svg></button>
-    </div>
+    <div class="mosaic" id="mosaic"><figure data-i="0" class="rv"><div class="ph"><img src="../media/cu-diced.webp" alt="مكعبات للسلاطة والطاجين" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>مكعبات للسلاطة والطاجين</span></figcaption></figure><figure data-i="1" class="rv"><div class="ph"><img src="../media/cu-lattice.webp" alt="بطاطا مشبكة ومتموجة" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>بطاطا مشبكة ومتموجة</span></figcaption></figure><figure data-i="2" class="rv"><div class="ph"><img src="../media/cu-cucumber.webp" alt="أصابع الخيار والجزر" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>أصابع الخيار والجزر</span></figcaption></figure><figure data-i="3" class="rv"><div class="ph"><img src="../media/cu-egg.webp" alt="البيض بشرائح فثانية" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>البيض بشرائح فثانية</span></figcaption></figure><figure data-i="4" class="rv"><div class="ph"><img src="../media/cu-basket1.webp" alt="سلة الغسيل مع الفاصل" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>سلة الغسيل مع الفاصل</span></figcaption></figure><figure data-i="5" class="rv"><div class="ph"><img src="../media/cu-storage.webp" alt="علبة تخزين للثلاجة" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>علبة تخزين للثلاجة</span></figcaption></figure></div>
   </section>
 
-  <!-- ===== How to ===== -->
   <section class="sec">
     <div class="sec-h rv"><h2>كيفاش كتخدم؟ 3 خطوات</h2></div>
-    <div class="steps">
-      <div class="step rv"><span class="n">1</span><div><b>ركّب الشفرة</b><p>ختار الشفرة اللي بغيتي وحطها فبلاصتها فوق العلبة.</p></div></div>
-      <div class="step rv"><span class="n">2</span><div><b>حط الخضرة وسدّ</b><p>حط البصلة ولا الماطيشة وضغط على الغطا مرة وحدة.</p></div></div>
-      <div class="step rv"><span class="n">3</span><div><b>خلاص!</b><p>الخضرة مقطعة ومجموعة فالعلبة، واجدة للطياب.</p></div></div>
-    </div>
+    <div class="steps"><div class="step rv"><span class="n">1</span><div><b>ركّب الشفرة</b><p>ختار الشفرة اللي بغيتي وحطها فبلاصتها فوق العلبة.</p></div></div><div class="step rv"><span class="n">2</span><div><b>حط الخضرة وسدّ</b><p>حط البصلة ولا الماطيشة وضغط على الغطا مرة وحدة.</p></div></div><div class="step rv"><span class="n">3</span><div><b>خلاص!</b><p>الخضرة مقطعة ومجموعة فالعلبة، واجدة للطياب.</p></div></div></div>
   </section>
 
-  <!-- ===== Box + specs ===== -->
   <section class="sec two">
-    <div class="card pad rv">
-      <div class="sec-h"><h2>شنو كاين فالعلبة</h2></div>
-      <ul class="box-list">
-        <li><svg class="i"><use href="#i-box"/></svg>القطاعة مع العلبة الشفافة والغطا<span class="q">×1</span></li>
-        <li><svg class="i"><use href="#i-grid"/></svg>شفرات ستانلس قابلة للتبديل<span class="q">×13</span></li>
-        <li><svg class="i"><use href="#i-drop"/></svg>سلة التصفية مع الفاصل<span class="q">×1</span></li>
-        <li><svg class="i"><use href="#i-hand"/></svg>واقي اليدين<span class="q">×1</span></li>
-        <li><svg class="i"><use href="#i-sparkle"/></svg>مقشرة + فاصل البيض<span class="q">×2</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg>فرشات التنظيف<span class="q">×2</span></li>
-      </ul>
-    </div>
-    <div class="card pad rv">
-      <div class="sec-h"><h2>المواصفات</h2></div>
-      <table class="spec">
-        <tr><td>المادة</td><td>بلاستيك ABS / PP وشفرات ستانلس ستيل</td></tr>
-        <tr><td>اللون</td><td>رمادي مع أخضر</td></tr>
-        <tr><td>حجم العلبة</td><td dir="ltr" style="text-align:right">26.8 × 16 × 14.9 cm</td></tr>
-        <tr><td>الوزن</td><td>حوالي 1.3 كيلو</td></tr>
-        <tr><td>عدد الشفرات</td><td>13 شفرة</td></tr>
-        <tr><td>مناسبة لـ</td><td>البصل، الماطيشة، الخيار، الجزر، البطاطا، البيض، الفواكه، الفرماج</td></tr>
-      </table>
-    </div>
+    <div class="card pad rv"><div class="sec-h"><h2>شنو كاين فالعلبة</h2></div><ul class="box-list"><li><svg class="i"><use href="#i-box"/></svg>القطاعة مع العلبة الشفافة والغطا<span class="q">×1</span></li><li><svg class="i"><use href="#i-grid"/></svg>شفرات ستانلس قابلة للتبديل<span class="q">×13</span></li><li><svg class="i"><use href="#i-drop"/></svg>سلة التصفية مع الفاصل<span class="q">×1</span></li><li><svg class="i"><use href="#i-hand"/></svg>واقي اليدين<span class="q">×1</span></li><li><svg class="i"><use href="#i-sparkle"/></svg>مقشرة + فاصل البيض<span class="q">×2</span></li><li><svg class="i"><use href="#i-check"/></svg>فرشات التنظيف<span class="q">×2</span></li></ul></div>
+    <div class="card pad rv"><div class="sec-h"><h2>المواصفات</h2></div><table class="spec"><tr><td>المادة</td><td>بلاستيك ABS / PP وشفرات ستانلس ستيل</td></tr><tr><td>اللون</td><td>رمادي مع أخضر</td></tr><tr><td>حجم العلبة</td><td>26.8 × 16 × 14.9 cm</td></tr><tr><td>الوزن</td><td>حوالي 1.3 كيلو</td></tr><tr><td>عدد الشفرات</td><td>13 شفرة</td></tr><tr><td>مناسبة لـ</td><td>البصل، الماطيشة، الخيار، الجزر، البطاطا، البيض، الفواكه، الفرماج</td></tr></table></div>
   </section>
+<section class="sec"><div class="alert red rv"><svg class="i"><use href="#i-alert"/></svg><div><b>تنبيه السلامة:</b> الشفرات حادة بزاف. ديما خدم بواقي اليدين، ردّ البال ملي كتغسلها، وخبّيها فالعلبة بعيد على الدراري الصغار.</div></div></section>
 
-  <section class="sec">
-    <div class="alert red rv"><svg class="i"><use href="#i-alert"/></svg><div><b>تنبيه السلامة:</b> الشفرات حادة بزاف. ديما خدم بواقي اليدين، ردّ البال ملي كتغسلها، وخبّيها فالعلبة بعيد على الدراري الصغار.</div></div>
-  </section>
-
-  <!-- ===== Order ===== -->
   <section class="sec" id="order">
     <div class="sec-h rv"><h2>عمّر المعلومات ديالك — والدفع عند الاستلام</h2></div>
     <div class="order">
@@ -404,11 +365,10 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
         <button class="btn btn-buy w100" id="submit" type="submit"><svg class="i"><use href="#i-check"/></svg> <span>تأكيد الطلب</span></button>
         <div class="secure"><svg class="i"><use href="#i-lock"/></svg> معلوماتك كتستعمل غير باش نوصلو ليك الطلب</div>
       </form>
-
       <aside class="card pad summary rv">
         <div class="sec-h"><h2>ملخص الطلب</h2></div>
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
-          <img src="../media/cl-tg6.webp" alt="" width="64" height="64" style="border-radius:10px;width:64px;height:64px;object-fit:cover">
+          <img src="../media/cl-in-use.webp" alt="" width="64" height="64" style="border-radius:10px;width:64px;height:64px;object-fit:cover">
           <div><b>قطاعة الخضرة 16 في 1</b><div style="color:var(--mute);font-size:13px" id="sumQ">الكمية: 1</div></div>
         </div>
         <div class="line"><span>المجموع الفرعي</span><span id="sumSub">199 درهم</span></div>
@@ -420,17 +380,15 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
     </div>
   </section>
 
-  <!-- ===== FAQ ===== -->
   <section class="sec faq">
     <div class="sec-h rv"><h2>أسئلة كتتعاود</h2></div>
     <details class="rv"><summary>كيفاش كنخلص؟<svg class="i"><use href="#i-chev"/></svg></summary><p>الدفع عند الاستلام: كتخلص للموزع نقداً ملي توصلك السلعة. ما كاين لا بطاقة بنكية لا تحويل.</p></details>
     <details class="rv"><summary>شحال كياخد التوصيل؟<svg class="i"><use href="#i-chev"/></svg></summary><p>من بعد ما نأكدو معاك الطلب فالتيليفون، كنرسلوه مباشرة. المدة كتختلف حسب المدينة، والموزع كيتصل بيك قبل ما يجي.</p></details>
     <details class="rv"><summary>واش التوصيل مجاني؟<svg class="i"><use href="#i-chev"/></svg></summary><p>إيه، التوصيل مجاني لجميع المدن. الثمن اللي كتشوف هو اللي غادي تخلص.</p></details>
     <details class="rv"><summary>واش ساهلة فالتنظيف؟<svg class="i"><use href="#i-chev"/></svg></summary><p>إيه، كتفكك وكتغسل بالماء والصابون، وكاينين فرشات صغار مع العلبة باش تنقي الشفرات.</p></details>
-    <details class="rv"><summary>نقدر نطلب أكثر من وحدة؟<svg class="i"><use href="#i-chev"/></svg></summary><p>طبعاً. عرض جوج قطع بـ 299 درهم — وحدة ليك ووحدة هدية للماما ولا الأخت.</p></details>
+    <details class="rv"><summary>نقدر نطلب أكثر من وحدة؟<svg class="i"><use href="#i-chev"/></svg></summary><p>طبعاً. عرض جوج قطع بـ 299 درهم بدل 398.</p></details>
   </section>
 
-  <!-- ===== More products (store) ===== -->
   <section class="sec">
     <div class="sec-h rv"><h2>منتجات أخرى فالمتجر</h2><a href="../" style="color:var(--deal);font-weight:700;font-size:14px">شوف الكل</a></div>
     <div class="more" id="more"></div>
@@ -492,27 +450,11 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
 <div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg><span></span></div>
 <canvas class="confetti" id="confetti"></canvas>
 
+<script src="../assets/catalog.js"></script>
 <script>
-/* ================= CONFIG — edit here ================= */
-const CONFIG = {
-  sheetUrl: "https://script.google.com/macros/s/AKfycbwi3-6a24i4xl1mtEeyAqoZ9Maifs71V0mSAWwrEYSLpnPXQL3pWch044vZC7E8fvmp/exec",
-  whatsapp: "212618439834",   // 0618439834
-  phone: "0618439834",
-  email: "",                  // support email — add when ready
-  pixelId: "1143718545031365", // Meta Pixel
-  product: "قطاعة الخضرة 16 في 1",
-  offers: [
-    {qty:1, price:199, label:"قطعة وحدة", note:"تجربة أولى"},
-    {qty:2, price:299, label:"جوج قطع", note:"وحدة ليك ووحدة هدية", ribbon:"أفضل قيمة — وفّر 99 درهم"}
-  ],
-  unit: 199,
-  currency: "درهم"
-};
-const IMGS = ["cl-in-use","cl-tg6","cl-all-parts","cl-hero","cl-diced","cl-blades-sizes","cl-how-to","cl-tg1","cl-potato","cl-cucumber","cl-egg-slice","cl-details"].map(n => `../media/${n}.webp`);
-const USES = [
-  ["cl-diced","مكعبات للسلاطة والطاجين"],["cl-potato","بطاطا مقلية مشبكة ومتموجة"],["cl-cucumber","أصابع الخيار والجزر"],
-  ["cl-egg-slice","البيض والخيار بشرائح"],["cl-basket-steps","سلة الغسيل والفاصل"],["cl-blades13","13 شفرة لكل استعمال"],["cl-details","يدّة للحمل وعلبة تخزين"]
-];
+/* ================= CONFIG (generated by tools/matjar/build.py) ================= */
+const CONFIG = {"sheetUrl": "https://script.google.com/macros/s/AKfycbwi3-6a24i4xl1mtEeyAqoZ9Maifs71V0mSAWwrEYSLpnPXQL3pWch044vZC7E8fvmp/exec", "whatsapp": "212618439834", "phone": "0618439834", "email": "", "pixelId": "1143718545031365", "currency": "درهم", "slug": "coupe-legumes", "sku": "coupe-légumes-16/25-en-1", "product": "قطاعة الخضرة 16 في 1", "unit": 199, "imgs": ["cl-in-use", "cl-all-parts", "cl-hero", "cl-details", "cl-diced", "cl-basket-steps", "cl-potato", "cl-cucumber", "cl-egg-slice", "cl-blades-sizes"], "thumb": "cl-in-use", "offers": [{"qty": 1, "price": 199, "label": "قطعة وحدة", "note": "تجربة أولى"}, {"qty": 2, "price": 299, "label": "جوج قطع", "note": "وحدة ليك ووحدة هدية", "ribbon": "أفضل قيمة — وفّر 99 درهم"}]};
+const IMGS = CONFIG.imgs.map(n => `../media/${n}.webp`);
 const CITIES = ["الدار البيضاء","الرباط","سلا","تمارة","القنيطرة","المحمدية","مراكش","فاس","مكناس","طنجة","تطوان","أكادير","إنزكان","آيت ملول","وجدة","الناظور","بني ملال","خريبكة","الجديدة","آسفي","سطات","برشيد","العرائش","القصر الكبير","تازة","الحسيمة","الخميسات","ورزازات","الراشيدية","تارودانت","كلميم","العيون","الداخلة","الصويرة","سيدي قاسم","سيدي سليمان","خنيفرة","تيزنيت","الفنيدق","المضيق","بركان","الفقيه بن صالح","قلعة السراغنة","وزان","شفشاون","يوسفية","ابن جرير","إفران","أزرو","ميدلت","زاكورة","طانطان"];
 
 /* ================= helpers ================= */
@@ -539,7 +481,8 @@ $("#cities").innerHTML = CITIES.map(c => `<option value="${c}">`).join("");
 
 /* ================= gallery ================= */
 const slides = $("#slides"), thumbs = $("#thumbs");
-slides.innerHTML = IMGS.map((s, i) => `<img src="${s}" alt="قطاعة الخضرة 16 في 1 — صورة ${i+1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="836" height="836" data-i="${i}">`).join("");
+slides.innerHTML = IMGS.map((s, i) => `<img src="${s}" alt="${CONFIG.product} — صورة ${i+1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="836" height="836" data-i="${i}">`).join("");
+$("#dots").innerHTML = IMGS.map(() => "<i></i>").join("");
 thumbs.innerHTML = IMGS.map((s, i) => `<button type="button" data-i="${i}" aria-label="صورة ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join("");
 let gi = 0;
 const goG = i => { gi = (i + IMGS.length) % IMGS.length; slides.scrollTo({left: gi * slides.clientWidth}); };
@@ -547,6 +490,7 @@ const syncG = () => {
   const i = Math.round(slides.scrollLeft / slides.clientWidth); gi = i;
   $("#gCount").textContent = `${i+1} / ${IMGS.length}`;
   $$("#thumbs button").forEach((b, k) => b.classList.toggle("on", k === i));
+  $$("#dots i").forEach((d, k) => d.classList.toggle("on", k === i));
   const on = thumbs.children[i]; if (on) thumbs.scrollTo({left: on.offsetLeft - thumbs.clientWidth/2 + 32, behavior:"smooth"});
 };
 slides.addEventListener("scroll", () => { cancelAnimationFrame(syncG.r); syncG.r = requestAnimationFrame(syncG); }, {passive:true});
@@ -568,12 +512,9 @@ $("#lbP").onclick = () => { lbI = (lbI - 1 + lbList.length) % lbList.length; $("
 $("#lbN").onclick = () => { lbI = (lbI + 1) % lbList.length; $("#lbImg").src = lbList[lbI]; };
 addEventListener("keydown", e => { if (!$("#lb").classList.contains("on")) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") $("#lbN").click(); if (e.key === "ArrowRight") $("#lbP").click(); });
 
-/* uses carousel */
-const rail = $("#car1 .rail"), useImgs = USES.map(u => `../media/${u[0]}.webp`);
-rail.innerHTML = USES.map((u, i) => `<figure class="it" data-i="${i}" style="margin:0"><img src="../media/${u[0]}.webp" alt="${u[1]}" loading="lazy" width="836" height="836"><figcaption><svg class="i"><use href="#i-check"/></svg>${u[1]}</figcaption></figure>`).join("");
-rail.addEventListener("click", e => { const f = e.target.closest(".it"); if (f) openLb(useImgs, +f.dataset.i); });
-$("#car1 .p").onclick = () => rail.scrollBy({left: rail.clientWidth * .8});
-$("#car1 .n").onclick = () => rail.scrollBy({left: -rail.clientWidth * .8});
+/* uses mosaic */
+const useImgs = [...$$("#mosaic figure")].map(f => f.querySelector("img").getAttribute("src"));
+$("#mosaic") && $("#mosaic").addEventListener("click", e => { const f = e.target.closest("figure"); if (f) openLb(useImgs, +f.dataset.i); });
 
 /* ================= offers / qty / price ================= */
 let qty = 1;
@@ -583,11 +524,11 @@ offersEl.innerHTML = CONFIG.offers.map((o, k) => `
   <button type="button" class="offer" role="radio" data-q="${o.qty}" aria-checked="false">
     ${o.ribbon ? `<span class="rib">${o.ribbon}</span>` : ""}
     <span class="rd"></span>
-    <span class="im"><img src="../media/cl-tg6.webp" alt="">${o.qty > 1 ? `<span class="x2">×${o.qty}</span>` : ""}</span>
+    <span class="im"><img src="../media/${CONFIG.thumb}.webp" alt="">${o.qty > 1 ? `<span class="x2">×${o.qty}</span>` : ""}</span>
     <span class="tx"><b>${o.label}</b><small>${o.note}</small></span>
     <span class="pr"><b>${fmt(o.price)}</b><small>${o.qty > 1 ? `${Math.round(o.price / o.qty)} درهم للقطعة` : "توصيل مجاني"}</small></span>
   </button>`).join("");
-offersEl.addEventListener("click", e => { const b = e.target.closest(".offer"); if (b){ setQty(+b.dataset.q); toast(b.dataset.q === "2" ? "اخترتي عرض جوج قطع — وفّرتي 99 درهم" : "اخترتي قطعة وحدة"); } });
+offersEl.addEventListener("click", e => { const b = e.target.closest(".offer"); if (b){ setQty(+b.dataset.q); toast(b.dataset.q === "2" ? `اخترتي عرض جوج قطع — وفّرتي ${2*CONFIG.unit - CONFIG.offers[1].price} درهم` : "اخترتي قطعة وحدة"); } });
 function setQty(q){
   qty = Math.max(1, Math.min(10, q));
   const tot = priceFor(qty), save = qty * CONFIG.unit - tot;
@@ -603,10 +544,9 @@ $("#qPlus").onclick = () => setQty(qty + 1);
 setQty(1);
 $("#ctaMain").addEventListener("click", () => track("InitiateCheckout", {value: priceFor(qty), currency: "MAD"}));
 
-/* store teaser */
-$("#more").innerHTML = `
-  <a class="pc" href="./"><div class="ph"><img src="../media/cl-tg6.webp" alt="" loading="lazy"></div><div class="bd"><b>قطاعة الخضرة 16 في 1</b><div class="pp">199 درهم</div></div></a>
-  ${[1,2,3].map(() => `<div class="pc soon"><div class="ph"><svg class="i"><use href="#i-box"/></svg></div><div class="bd"><b>منتج جديد قريباً</b><div class="pp" style="color:var(--mute);font-size:14px">ترقبونا</div></div></div>`).join("")}`;
+/* store teaser (catalog in ../assets/catalog.js) */
+const others = (window.CATALOG || []).filter(p => p.slug !== CONFIG.slug).slice(0, 4);
+$("#more").innerHTML = others.map(p => `<a class="pc" href="../${p.slug}/"><div class="ph"><img src="../media/${p.img}.webp" alt="" loading="lazy"></div><div class="bd"><b>${p.name}</b><div class="pp">${p.price} درهم</div></div></a>`).join("");
 
 /* ================= form ================= */
 const form = $("#form");
@@ -629,7 +569,7 @@ form.addEventListener("submit", async e => {
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> كنسجلو الطلب…`;
   const phone = $("#fphone").value.replace(/[\s.-]/g, "").replace(/^(\+212|00212|212)/, "0");
   const total = priceFor(qty);
-  const d = {name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
+  const d = {name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, sku: CONFIG.sku, product: CONFIG.product, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
   let sent = false;
   try {
     await fetch(CONFIG.sheetUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(Object.entries(d).map(([k, v]) => [k, String(v)]))});

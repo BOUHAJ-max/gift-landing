@@ -95,3 +95,4 @@ footer.ft{background:var(--navy);color:#c9d0dc;margin-top:40px;padding:34px 0 11
 .fab-wa:hover{transform:scale(1.08)}
 .fab-wa .i{width:28px;height:28px}
 @media(min-width:900px){.fab-wa{bottom:24px}}
+[hidden]{display:none!important}
