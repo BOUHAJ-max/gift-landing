@@ -39,7 +39,7 @@ jobs:
           else
             FILES=$(git ls-files '*.html')
           fi
-          URLS=$(printf '%s\n' $FILES | grep -vE '^(offline|maintenance|404)\.html$' \
+          URLS=$(printf '%s\n' $FILES | grep -vE '^(offline|maintenance|404)\.html$' | grep -vE '^(matjar|elora)/' \
             | sed -E 's#(^|/)index\.html$#\1#; s#^#https://go.bouhaj.com/#' | sort -u)
           [ -z "$URLS" ] && { echo "No page changes"; exit 0; }
           echo "$URLS"

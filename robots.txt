@@ -3,5 +3,6 @@
 User-agent: *
 Allow: /
 Disallow: /elora/
+Disallow: /matjar/
 
 Sitemap: https://go.bouhaj.com/sitemap.xml
